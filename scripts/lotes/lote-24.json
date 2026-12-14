@@ -1,0 +1,402 @@
+[
+{
+"slug": "en-busca-del-contentamiento",
+"doc": 2085
+},
+{
+"slug": "creados-y-creadores",
+"doc": 2104
+},
+{
+"slug": "sal-en-un-mundo-cambiante",
+"doc": 2098
+},
+{
+"slug": "predica-a-cristo-desde-toda-la-escritura",
+"doc": 2096
+},
+{
+"slug": "servir-a-la-iglesia-alcanzar-al-mundo",
+"doc": 2100
+},
+{
+"slug": "las-controversias-de-jesus-2",
+"doc": 2090
+},
+{
+"slug": "pasion-sin-agotamiento",
+"doc": 2078
+},
+{
+"slug": "sencillamente-predica",
+"doc": 2101
+},
+{
+"slug": "cristo-el-incomparable-2",
+"doc": 2102
+},
+{
+"slug": "formar-para-transformar",
+"doc": 189844
+},
+{
+"slug": "renacimiento",
+"doc": 2099
+},
+{
+"slug": "puede-la-ciencia-explicarlo-todo",
+"doc": 2097
+},
+{
+"slug": "hasta-que-ruja-el-leon",
+"doc": 2089
+},
+{
+"slug": "nubes-oscuras-misericordia-profunda",
+"doc": 2095
+},
+{
+"slug": "madurez-espiritual",
+"doc": 2094
+},
+{
+"slug": "dictador-del-futuro",
+"doc": 2083
+},
+{
+"slug": "culto-cultura-y-cultivo",
+"doc": 2079
+},
+{
+"slug": "el-mundo-invisible",
+"doc": 2084
+},
+{
+"slug": "el-descanso-eterno-de-los-creyentes",
+"doc": 2082
+},
+{
+"slug": "la-copa-y-la-gloria",
+"doc": 2091
+},
+{
+"slug": "una-iglesia-conforme-al-corazon-de-dios",
+"doc": 2103
+},
+{
+"slug": "griego-y-exegesis",
+"doc": 2088
+},
+{
+"slug": "un-corazon-nuevo",
+"doc": 2001
+},
+{
+"slug": "la-trinidad-olvidada",
+"doc": 1968
+},
+{
+"slug": "la-iglesia-como-grupo",
+"doc": 1960
+},
+{
+"slug": "el-profeta-prodigo",
+"doc": 1955
+},
+{
+"slug": "la-predicacion",
+"doc": 1965
+},
+{
+"slug": "el-significado-del-matrimonio-2",
+"doc": 1956
+},
+{
+"slug": "la-oracion",
+"doc": 1966
+},
+{
+"slug": "una-fe-logica",
+"doc": 1978
+},
+{
+"slug": "la-serpiente-y-el-que-mata-a-la-serpiente",
+"doc": 1970
+},
+{
+"slug": "toda-buena-obra",
+"doc": 1977
+},
+{
+"slug": "la-ciudad-de-dios",
+"doc": 1969
+},
+{
+"slug": "el-matrimonio-y-el-misterio-del-evangelio",
+"doc": 1957
+},
+{
+"slug": "orando-la-biblia",
+"doc": 1953
+},
+{
+"slug": "habitos-de-gracia",
+"doc": 1963
+},
+{
+"slug": "nuestra-adoracion-importa",
+"doc": 1952
+},
+{
+"slug": "repensar-la-escatologia",
+"doc": 1958
+},
+{
+"slug": "bibliologia",
+"doc": 1975
+},
+{
+"slug": "cristologia",
+"doc": 1976
+},
+{
+"slug": "una-mente-apacible",
+"doc": 1979
+},
+{
+"slug": "el-lider-cristiano",
+"doc": 1954
+},
+{
+"slug": "teologia-pop-21",
+"doc": 1972
+},
+{
+"slug": "mitos-que-los-cristianos-creen-y-comparten",
+"doc": 1973
+},
+{
+"slug": "las-fuentes-griegas",
+"doc": 1971
+},
+{
+"slug": "genesis-creacion-eden-y-diluvio",
+"doc": 1961
+},
+{
+"slug": "pastores-que-generan-pastores",
+"doc": 1974
+},
+{
+"slug": "la-sensatez-de-creer",
+"doc": 1967
+},
+{
+"slug": "textos-fuera-de-contexto",
+"doc": 1964
+},
+{
+"slug": "como-leer-tu-biblia",
+"doc": 1962
+},
+{
+"slug": "guerra-espiritual-quin-sherrer",
+"doc": 1692
+},
+{
+"slug": "cuando-no-encuentras-palabras-para-orar-libro-digital",
+"doc": 1656
+},
+{
+"slug": "temas-judios-en-el-nuevo-testamento",
+"doc": 1711
+},
+{
+"slug": "consejos-para-hablar-bien",
+"doc": 1714
+},
+{
+"slug": "el-arte-de-aconsejar-biblicamente",
+"doc": 1717
+},
+{
+"slug": "pneumatologia",
+"doc": 1720
+},
+{
+"slug": "etica-cristiana",
+"doc": 1719
+},
+{
+"slug": "capacitados-para-restaurar",
+"doc": 1716
+},
+{
+"slug": "estudios-de-las-evidencias-cristianas",
+"doc": 1718
+},
+{
+"slug": "se-lider",
+"doc": 1721
+},
+{
+"slug": "introduccion-a-la-apologetica-cristiana",
+"doc": 1834
+},
+{
+"slug": "fuego-extrano",
+"doc": 1835
+},
+{
+"slug": "que-esta-fallando-con-la-predicacion-de-hoy",
+"doc": 1836
+},
+{
+"slug": "las-siete-palabras-del-salvador",
+"doc": 1837
+},
+{
+"slug": "doce-heroes-inconcebibles",
+"doc": 1838
+},
+{
+"slug": "las-siete-fiestas-de-jehova",
+"doc": 1839
+},
+{
+"slug": "los-profetas-menores",
+"doc": 1840
+},
+{
+"slug": "hermanos-no-somos-profesionales",
+"doc": 1841
+},
+{
+"slug": "a-dios-sea-la-gloria",
+"doc": 1842
+},
+{
+"slug": "piense",
+"doc": 1843
+},
+{
+"slug": "tecnicas-de-analisis-e-investigacion-de-la-biblia",
+"doc": 1844
+},
+{
+"slug": "fe-razonable",
+"doc": 1845
+},
+{
+"slug": "el-libro-de-hechos",
+"doc": 1846
+},
+{
+"slug": "manual-de-predicacion-expositiva",
+"doc": 1847
+},
+{
+"slug": "evangelismo-dinamico",
+"doc": 1848
+},
+{
+"slug": "consejeria-biblica-cristo-centrica",
+"doc": 189590
+},
+{
+"slug": "nuevo-diccionario-ilustrado-de-la-biblia",
+"doc": 1870
+},
+{
+"slug": "como-preparar-y-predicar-mejores-sermones",
+"doc": 1713
+},
+{
+"slug": "1000-bosquejos-para-predicadores",
+"doc": 1875
+},
+{
+"slug": "doctrina-biblica",
+"doc": 1864
+},
+{
+"slug": "la-administracion-en-la-iglesia-cristiana",
+"doc": 1860
+},
+{
+"slug": "de-pastor-a-pastor-etica-pastoral-practica",
+"doc": 3457
+},
+{
+"slug": "el-pentateuco",
+"doc": 1872
+},
+{
+"slug": "psicologia-pastoral-de-la-iglesia",
+"doc": 1873
+},
+{
+"slug": "el-pastor-como-consejero",
+"doc": 1871
+},
+{
+"slug": "500-ideas-para-el-ministerio-juvenil",
+"doc": 1859
+},
+{
+"slug": "como-entender-y-explicar-los-numeros-de-la-biblia",
+"doc": 1865
+},
+{
+"slug": "falacias-exegeticas",
+"doc": 1867
+},
+{
+"slug": "teologia-sistematica",
+"doc": 1868
+},
+{
+"slug": "apocalipsis-interpretacion-eficaz-hoy",
+"doc": 1874
+},
+{
+"slug": "desafios-del-liderazgo-cristiano",
+"doc": 1869
+},
+{
+"slug": "bosquejos-selectos-para-predicar-al-corazon",
+"doc": 1654
+},
+{
+"slug": "comentario-biblico-de-william-macdonald",
+"doc": 1861
+},
+{
+"slug": "el-dia-de-reposo",
+"doc": 1866
+},
+{
+"slug": "teologia-biblica-y-sistematica",
+"doc": 1887
+},
+{
+"slug": "comentario-al-texto-griego-del-nt",
+"doc": 1881
+},
+{
+"slug": "sermones-y-bosquejos-de-toda-la-biblia",
+"doc": 1652
+},
+{
+"slug": "teologia-sistematica-de-grudem",
+"doc": 1888
+},
+{
+"slug": "eventos-del-porvenir",
+"doc": 3817
+},
+{
+"slug": "los-manuscritos-del-mar-muerto",
+"doc": 1886
+}
+]
