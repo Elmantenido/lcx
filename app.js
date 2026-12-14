@@ -14,7 +14,7 @@ let B=[],CATS=[],AUTS=[],cfg={},groups='',shown=48;
 let st={q:'',cat:'',aut:''};
 function render_groups(){groups=`<a class="btn wa" href="${esc(okUrl(cfg.whatsapp))}" target="_blank" rel="noopener">${ic.wa}Grupo de WhatsApp</a><a class="btn tg" href="${esc(okUrl(cfg.telegram))}" target="_blank" rel="noopener">${ic.tg}Canal de Telegram</a>`;}
 function nav(cur){const it=[['','Inicio',ic.home],['categorias','Categorías',ic.grid],['autores','Autores',ic.users]];
- const h=it.map(([k,l,i])=>`<a href="#${k}" data-k="${k}" class="nv${k===cur?' on':''}"${k===cur?' aria-current="page"':''}>${i}<span>${l}</span></a>`).join('');
+ const h=it.map(([k,l,i])=>`<a href="#${k}" data-k="${k}" class="nv${k===cur?' on':''}"${k===cur?' aria-current="page"':''}>${l}</a>`).join('');
  $('nav1').innerHTML=h;
  document.querySelectorAll('.nv').forEach(a=>a.onclick=e=>{if(!a.dataset.k){e.preventDefault();st={q:'',cat:'',aut:''};$('q').value='';history.pushState(null,'',location.pathname);route()}});}
 function pick(kind){
