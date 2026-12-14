@@ -54,6 +54,10 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mut);font-siz
 .note{font-size:13px;color:var(--mut)}
 .ln{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
+.search input{padding-right:50px}.search input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.search .clr{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:999px;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.search .clr[hidden]{display:none}.search .clr:hover{background:#eef1f0}
+.search .clr svg{position:static;transform:none;width:20px;height:20px;fill:#5b6762}
 .ptitle{font-size:26px;margin:22px 0 12px}.search.small{max-width:420px;margin-bottom:14px}.search.small input{padding-left:16px}
 .menu{background:#fff;border-bottom:1px solid #E3E6EA;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 .nav1{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none}.nav1::-webkit-scrollbar{display:none}
@@ -68,12 +72,12 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mut);font-siz
 @media(max-width:700px){.book{grid-template-columns:1fr}.book img{max-width:220px;margin:0 auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.card img{transition:none}}
 </style></head><body>
-<nav class="menu" aria-label="Secciones"><div class="wrap nav1" id="nav1"></div></nav>
 <header><div class="wrap">
 <div class="top"><a class="logo" href="#" id="logo">Libros Cristianos X</a></div>
 <div class="hero" id="hero"><h1 id="h1">Libros cristianos en español</h1><p id="intro"></p>
-<label class="search"><svg viewBox="0 0 24 24"><path d="M10 2a8 8 0 1 0 4.9 14.3l5.4 5.4 1.4-1.4-5.4-5.4A8 8 0 0 0 10 2zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/></svg><input id="q" type="search" placeholder="Buscar por título, autor o tema" aria-label="Buscar libros" autocomplete="off"></label></div>
+<label class="search"><svg viewBox="0 0 24 24"><path d="M10 2a8 8 0 1 0 4.9 14.3l5.4 5.4 1.4-1.4-5.4-5.4A8 8 0 0 0 10 2zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/></svg><input id="q" type="search" placeholder="Buscar por título, autor o tema" aria-label="Buscar libros" autocomplete="off"><button type="button" class="clr" id="qx" aria-label="Borrar búsqueda" hidden><svg viewBox="0 0 24 24"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z"/></svg></button></label></div>
 </div></header>
+<nav class="menu" aria-label="Secciones"><div class="wrap nav1" id="nav1"></div></nav>
 <main class="wrap" id="main"><p class="load">Cargando libros…</p></main>
 <footer><div class="wrap" id="foot"></div></footer>
 <script src="app.js"></script></body></html>

@@ -44,7 +44,7 @@ function results(){
  return sc.sort((x,y)=>y[0]-x[0]).map(x=>x[1]);
 }
 function list(keep){
- $('hero').hidden=false; if(!keep) shown=48;
+ $('hero').hidden=false; $('qx').hidden=!$('q').value; if(!keep) shown=48;
  const r=results();
  const label=st.aut?`Libros de ${esc(st.aut)}`:st.cat?`Categoría: ${esc(st.cat)}`:'';
  $('main').innerHTML=`<div class="filters">
@@ -84,7 +84,8 @@ async function book(slug){
  document.querySelectorAll('.tags .chip').forEach(x=>x.onclick=()=>{st={q:'',cat:x.dataset.cat,aut:''};$('q').value='';location.hash=''});
 }
 function route(){const s=decodeURIComponent(location.hash.slice(1));nav(s==='categorias'||s==='autores'?s:s?'x':'');if(s==='categorias'||s==='autores')pick(s);else if(s)book(s);else{document.title=`${cfg.nombre||'Libros'}: catálogo de libros cristianos`;list(true)}}
-$('q').addEventListener('input',()=>{st.q=$('q').value;if(location.hash.length>1)history.replaceState(null,'',location.pathname);list()});
+$('qx').onclick=()=>{$('q').value='';st.q='';$('qx').hidden=true;list();$('q').focus()};
+$('q').addEventListener('input',()=>{st.q=$('q').value;$('qx').hidden=!st.q;if(location.hash.length>1)history.replaceState(null,'',location.pathname);list()});
 $('logo').onclick=e=>{e.preventDefault();st={q:'',cat:'',aut:''};$('q').value='';history.replaceState(null,'',location.pathname);list()};
 addEventListener('hashchange',route);
 (async()=>{
