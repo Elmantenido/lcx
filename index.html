@@ -31,15 +31,15 @@ header{background:var(--band);color:#f1f7f3;padding:22px 0 26px}
 select{min-height:44px;font:inherit;font-size:16px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .count{color:var(--mut);font-size:14px;margin:8px 0 14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 18px;padding-bottom:40px}
-.card{cursor:pointer;text-decoration:none;display:block}
-.card img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px;box-shadow:0 6px 18px rgb(0 0 0/.18);display:block;transition:transform .15s}
+.card{cursor:pointer;text-decoration:none;display:block;text-align:center}
+.card img{width:100%;height:auto;margin:0 auto;aspect-ratio:2/3;object-fit:cover;border-radius:8px;box-shadow:0 6px 18px rgb(0 0 0/.18);display:block;transition:transform .15s}
 .card:hover img,.card:focus-visible img{transform:translateY(-3px)}
 .card h3{font-size:16px;margin:10px 0 3px}
 .card span{font-size:14px;color:var(--mut)}
 .empty{padding:40px 0;color:var(--mut)}
 mark{background:#fde68a;color:#17201c;border-radius:3px}
 .book{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:36px;padding:28px 0 50px}
-.book img{width:100%;border-radius:10px;box-shadow:0 12px 30px rgb(0 0 0/.25)}
+.book>div:first-child{text-align:center}.book img{width:100%;height:auto;max-width:320px;margin:0 auto;display:block;border-radius:10px;box-shadow:0 12px 30px rgb(0 0 0/.25)}
 .back{background:none;border:0;color:var(--acc);font:inherit;font-weight:600;cursor:pointer;min-height:44px;padding:0;margin-top:14px}
 .book h2{font-size:clamp(30px,4vw,44px);margin:4px 0 10px}
 .by{font-size:17px;margin:0 0 12px}.by button{background:none;border:0;padding:0;color:var(--acc);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline}
@@ -52,7 +52,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mut);font-siz
 .more{display:block;margin:0 auto 40px;min-height:44px;padding:10px 22px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
 .load{padding:40px 0;color:var(--mut)}
 .note{font-size:13px;color:var(--mut)}
-@media(max-width:700px){.book{grid-template-columns:1fr}.book img{max-width:220px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.book{grid-template-columns:1fr}.book img{max-width:220px;margin:0 auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.card img{transition:none}}
 </style></head><body>
 <header><div class="wrap">
