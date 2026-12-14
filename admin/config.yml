@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: Elmantenido/lcx
+  repo: libroscristianosx/libroscristianosx.github.io
   branch: main
 media_folder: covers
 public_folder: covers
@@ -23,6 +23,8 @@ collections:
       - {name: categorias, label: Categorías, widget: list, required: false, hint: "Escribe el nombre exacto de la categoría, separado por comas"}
       - {name: resumen, label: Resumen, widget: text, required: false, hint: "Un párrafo por línea. Empieza la línea con '- ' para una viñeta."}
       - {name: descripcion, label: Descripción larga, widget: text, required: false}
+      - {name: pdf, label: Enlace del PDF, widget: string, required: false, hint: "Se llena solo al subir el PDF a GitHub."}
+      - {name: pdf_mb, label: Tamaño del PDF (MB), widget: number, value_type: float, required: false}
   - name: ajustes
     label: Ajustes
     files:

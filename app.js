@@ -1,5 +1,6 @@
 {
 const ic={wa:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>',
+dl:'<svg viewBox="0 0 24 24"><path d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg>',
 tg:'<svg viewBox="0 0 24 24"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.8-7.9c.4-.3-.1-.5-.6-.2L6.6 13.3 1.9 11.8c-1-.3-1-1 .2-1.5L20.5 3.2c.9-.3 1.6.2 1.4 1.1z"/></svg>'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -37,6 +38,7 @@ function list(keep){
  if($('clr'))$('clr').onclick=()=>{st.cat='';st.aut='';list()};
  if($('more'))$('more').onclick=()=>{shown+=48;list(true)};
 }
+function okPdf(u){return typeof u==='string'&&/^https:\/\/github\.com\/[^/]+\/[^/]+\/releases\/download\//.test(u)}
 function para(t){
  const out=[];let ul=[];
  for(const line of String(t||'').split(/\n+/)){const l=line.trim();if(!l)continue;
@@ -56,7 +58,7 @@ async function book(slug){
  <h2>${esc(b.titulo)}</h2>${(b.autores||[]).length?`<p class="by">de ${(b.autores||[]).map(a=>`<button class="au" data-a="${esc(a)}">${esc(a)}</button>`).join(', ')}</p>`:''}
  <div class="tags">${(b.categorias||[]).map(c=>`<button class="chip" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}</div>
  ${para(b.resumen)}${b.descripcion?para(b.descripcion):''}
- <div class="join"><h3>¿Quieres este libro?</h3><p>Pídelo y recibe los nuevos títulos en nuestros grupos.</p><div class="groups">${groups}</div></div></div></article>`;
+ <div class="join"><h3>¿Quieres este libro?</h3><p>${okPdf(b.pdf)?'Descárgalo directo o pídelo en nuestros grupos.':'Pídelo y recibe los nuevos títulos en nuestros grupos.'}</p><div class="groups">${okPdf(b.pdf)?`<a class="btn dl" href="${esc(b.pdf)}" rel="noopener">${ic.dl}Descargar directo${b.pdf_mb?` (PDF, ${esc(String(b.pdf_mb).replace('.',','))} MB)`:' (PDF)'}</a>`:''}${groups}</div></div></div></article>`;
  $('bk').onclick=()=>{location.hash=''};
  document.querySelectorAll('.au').forEach(x=>x.onclick=()=>{st={q:'',cat:'',aut:x.dataset.a};$('q').value='';location.hash=''});
  document.querySelectorAll('.tags .chip').forEach(x=>x.onclick=()=>{st={q:'',cat:x.dataset.cat,aut:''};$('q').value='';location.hash=''});
