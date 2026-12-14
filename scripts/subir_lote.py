@@ -40,6 +40,10 @@ for k in range(0, len(ids), 100):
         for m in json.load(r):
             urls[m["id"]] = m["source_url"]
 
+# Los PDF de la carpeta protegida de WooCommerce no salen en la API pública.
+for k, v in json.load(open("scripts/pdf_privados.json", encoding="utf-8")).items():
+    urls.setdefault(int(k), f"{SITIO}/wp-content/uploads/woocommerce_uploads/{v}")
+
 ya = {a["name"] for a in json.loads(gh("release", "view", TAG, "-R", REPO, "--json", "assets").stdout)["assets"]}
 os.makedirs("/tmp/pdf", exist_ok=True)
 fallos = []
