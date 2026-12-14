@@ -46,7 +46,7 @@ function results(){
 // Pagefind busca también dentro de las descripciones completas. Mientras carga,
 // o si falla, se usa la búsqueda local (título, autor, categoría y resumen).
 let PF,pfTok=0;
-async function pfLoad(){if(PF===undefined){try{PF=await import('./pagefind/pagefind.js');await PF.options({basePath:'./pagefind/',excerptLength:0});PF.init()}catch(e){PF=null}}return PF}
+async function pfLoad(){if(PF===undefined){try{PF=await import('./pagefind/pagefind.js');await PF.options({basePath:new URL('pagefind/',location.href.split('#')[0]).href,excerptLength:0});PF.init()}catch(e){PF=null}}return PF}
 function list(keep){
  $('hero').hidden=false; $('qx').hidden=!$('q').value; if(!keep) shown=48;
  const tok=++pfTok;

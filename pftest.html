@@ -4,7 +4,7 @@ const o=document.getElementById('o');const log=t=>o.textContent+='\n'+t;
 (async()=>{try{
  log('app.js tiene pfLoad: '+(await (await fetch('app.js',{cache:'no-store'})).text()).includes('pfLoad'));
  const PF=await import('./pagefind/pagefind.js');log('importado');
- await PF.options({basePath:'./pagefind/',excerptLength:0});log('opciones');
+ await PF.options({basePath:new URL('pagefind/',location.href.split('#')[0]).href,excerptLength:0});log('opciones');
  await PF.init();log('init');
  const r=await PF.search('triquetra');log('resultados '+(r&&r.results.length));
  if(r&&r.results[0]){const d=await r.results[0].data();log(JSON.stringify(d.meta))}
