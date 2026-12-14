@@ -1,0 +1,20 @@
+{
+ "libros": 2739,
+ "categorias": 81,
+ "autores": 1469,
+ "sin_portada": [
+  "fundamentos-filosoficos-para-una-cosmovision-cristiana",
+  "que-es-la-oscuridad-exterior-zane-c-hodges",
+  "esgrima-biblica",
+  "cuidado-con-esa-boca-por-tony-evans",
+  "globalismo",
+  "libro-el-desafio-del-amor-para-cada-dia",
+  "conocer-y-hacer",
+  "estamos-juntos-en-verdad",
+  "que-ensena-la-biblia-homosexualidad",
+  "dile-al-diablo-escrito-esta",
+  "como-criar-a-nuestros-hijos-en-el-siglo-xxi",
+  "es-razonable-creer-en-dios"
+ ],
+ "sin_descripcion": []
+}

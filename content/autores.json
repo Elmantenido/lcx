@@ -1,0 +1,8816 @@
+[
+ {
+  "nombre": "A. B. Bruce",
+  "slug": "a-b-bruce",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "A. L. Byers",
+  "slug": "a-l-byers",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "A. T. Robertson",
+  "slug": "a-t-robertson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "A. W. Pink",
+  "slug": "a-w-pink",
+  "descripcion": "",
+  "libros": 5
+ },
+ {
+  "nombre": "A. W. Tozer",
+  "slug": "a-w-tozer",
+  "descripcion": "",
+  "libros": 41
+ },
+ {
+  "nombre": "Abbie Halberstadt",
+  "slug": "abbie-halberstadt",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Abdul Saleeb",
+  "slug": "abdul-saleeb",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Abel Flores Acevedo",
+  "slug": "abel-flores-acevedo",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Abigail Dodds",
+  "slug": "abigail-dodds",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Adolfo D. Roitman",
+  "slug": "adolfo-d-roitman",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Adolfo Jeronimo Dominguez Monedero",
+  "slug": "adolfo-jeronimo-dominguez-monedero",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Adrián Intrieri",
+  "slug": "adrian-intrieri",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Adrian Rogers",
+  "slug": "adrian-rogers",
+  "descripcion": "",
+  "libros": 5
+ },
+ {
+  "nombre": "Agustin Laje",
+  "slug": "agustin-laje",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Aixa de Lopez",
+  "slug": "aixa-de-lopez",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Ajith Fernando",
+  "slug": "ajith-fernando",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Alan Hirsch",
+  "slug": "alan-hirsch",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Albert H. van den Heuvel",
+  "slug": "albert-h-van-den-heuvel",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Albert N. Martin",
+  "slug": "albert-n-martin",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Albert Simpson",
+  "slug": "albert-simpson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Alberto Barrientos",
+  "slug": "alberto-barrientos",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Alberto Bernabé",
+  "slug": "alberto-bernabe",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Alberto F. Roldan",
+  "slug": "alberto-f-roldan",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Alberto Mottesi",
+  "slug": "alberto-mottesi",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Alberto Valdes",
+  "slug": "alberto-valdes",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Aldo Broda",
+  "slug": "aldo-broda",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ale Gomez",
+  "slug": "ale-gomez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Alec Motyer",
+  "slug": "alec-motyer",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Alejandra Stamateas",
+  "slug": "alejandra-stamateas",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Alejandra Sura",
+  "slug": "alejandra-sura",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Alejandro Escobedo",
+  "slug": "alejandro-escobedo",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Alex Kendrick",
+  "slug": "alex-kendrick",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Alex Lopez",
+  "slug": "alex-lopez",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Alex Montoya",
+  "slug": "alex-montoya",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Alex Sampedro",
+  "slug": "alex-sampedro",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Alexander Strauch",
+  "slug": "alexander-strauch",
+  "descripcion": "",
+  "libros": 6
+ },
+ {
+  "nombre": "Alfonso Lockward",
+  "slug": "alfonso-lockward",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Alfonso Perez Ranchal",
+  "slug": "alfonso-perez-ranchal",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Alfonso Perote",
+  "slug": "alfonso-perote",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Alfonso Ropero",
+  "slug": "alfonso-ropero",
+  "descripcion": "",
+  "libros": 8
+ },
+ {
+  "nombre": "Alfred Edersheim",
+  "slug": "alfred-edersheim",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Alfred Kuen",
+  "slug": "alfred-kuen",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Alfredo Lerin",
+  "slug": "alfredo-lerin",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Alice E. Luce",
+  "slug": "alice-e-luce",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Alistair Begg",
+  "slug": "alistair-begg",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Alister McGrath",
+  "slug": "alister-mcgrath",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Amanda Jenkins",
+  "slug": "amanda-jenkins",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Amber Nogueras",
+  "slug": "amber-nogueras",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Amos Yong",
+  "slug": "amos-yong",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ana Avila",
+  "slug": "ana-avila",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Ana María Vientos",
+  "slug": "ana-maria-vientos",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Anagi Reyes",
+  "slug": "anagi-reyes",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Andreas J. Köstenberger",
+  "slug": "andreas-j-kostenberger",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Andres Bisonni",
+  "slug": "andres-bisonni",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Andres Corson",
+  "slug": "andres-corson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Andres Messmer",
+  "slug": "andres-messmer",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Andrés Panasiuk",
+  "slug": "andres-panasiuk",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Andrew David Naselli",
+  "slug": "andrew-david-naselli",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Andrew Fuller",
+  "slug": "andrew-fuller",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Andrew Murray",
+  "slug": "andrew-murray",
+  "descripcion": "",
+  "libros": 5
+ },
+ {
+  "nombre": "Andrew T. Walker",
+  "slug": "andrew-t-walker",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Andy Crouch",
+  "slug": "andy-crouch",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Andy Johnson",
+  "slug": "andy-johnson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Andy Stanley",
+  "slug": "andy-stanley",
+  "descripcion": "",
+  "libros": 5
+ },
+ {
+  "nombre": "Angela Kellenberger",
+  "slug": "angela-kellenberger",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Anita Henriques",
+  "slug": "anita-henriques",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Anita Phillips",
+  "slug": "anita-phillips",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ann Spangler",
+  "slug": "ann-spangler",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Anna Grellert",
+  "slug": "anna-grellert",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Anne Punton",
+  "slug": "anne-punton",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Anonimo",
+  "slug": "anonimo",
+  "descripcion": "",
+  "libros": 8
+ },
+ {
+  "nombre": "Anselm Grün",
+  "slug": "anselm-grun",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Anthony D. Palma",
+  "slug": "anthony-d-palma",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Anthony Hoekema",
+  "slug": "anthony-hoekema",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Antonio Cruz",
+  "slug": "antonio-cruz",
+  "descripcion": "",
+  "libros": 8
+ },
+ {
+  "nombre": "Antonio Gilberto",
+  "slug": "antonio-gilberto",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Armando Alducin",
+  "slug": "armando-alducin",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Armando Di Pardo",
+  "slug": "armando-di-pardo",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Arnold G. Fruchtenbaum",
+  "slug": "arnold-g-fruchtenbaum",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Artemio G. Colque",
+  "slug": "artemio-g-colque",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Arthur J. Wainwright",
+  "slug": "arthur-j-wainwright",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Arturo Ivan Rojas",
+  "slug": "arturo-ivan-rojas",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Asher Intrater",
+  "slug": "asher-intrater",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Asher Wilson",
+  "slug": "asher-wilson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Aubrey Malphurs",
+  "slug": "aubrey-malphurs",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Augusto Cury",
+  "slug": "augusto-cury",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Avery T. Willis",
+  "slug": "avery-t-willis",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Aviva Nuestros Corazones",
+  "slug": "aviva-nuestros-corazones",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "B&H Español",
+  "slug": "bh-espanol",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "B&H Español Editorial Staff",
+  "slug": "bh-espanol-editorial-staff",
+  "descripcion": "",
+  "libros": 17
+ },
+ {
+  "nombre": "Barb Larimore",
+  "slug": "barb-larimore",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Barbara R. Duguid",
+  "slug": "barbara-r-duguid",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Barbara Thompson",
+  "slug": "barbara-thompson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Barnabas Piper",
+  "slug": "barnabas-piper",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Barry J. Beitzel",
+  "slug": "barry-j-beitzel",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Bart D. Ehrman",
+  "slug": "bart-d-ehrman",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ben Gutierrez",
+  "slug": "ben-gutierrez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ben Shapiro",
+  "slug": "ben-shapiro",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ben Stuart",
+  "slug": "ben-stuart",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Benedicto Hernandez",
+  "slug": "benedicto-hernandez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Beni Johnson",
+  "slug": "beni-johnson",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Benjamin B. Warfield",
+  "slug": "benjamin-b-warfield",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Benjamin Blayney",
+  "slug": "benjamin-blayney",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Benjamin L. Gladd",
+  "slug": "benjamin-l-gladd",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Benjamin L. Merkle",
+  "slug": "benjamin-l-merkle",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Benny Hinn",
+  "slug": "benny-hinn",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Bernard L. Ramm",
+  "slug": "bernard-l-ramm",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Bernard Sesboué",
+  "slug": "bernard-sesboue",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Bernardo Campos",
+  "slug": "bernardo-campos",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Bernardo Stamateas",
+  "slug": "bernardo-stamateas",
+  "descripcion": "",
+  "libros": 8
+ },
+ {
+  "nombre": "Bery Gomez",
+  "slug": "bery-gomez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Besty Corning",
+  "slug": "besty-corning",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Beth Allison Barr",
+  "slug": "beth-allison-barr",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Beth LaNeel Tanner",
+  "slug": "beth-laneel-tanner",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Beth Moore",
+  "slug": "beth-moore",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Bethany Beal",
+  "slug": "bethany-beal",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Betsy Childs Howard",
+  "slug": "betsy-childs-howard",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Betty Jane Grams",
+  "slug": "betty-jane-grams",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Bevely LaHaye",
+  "slug": "bevely-lahaye",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Bill Bright",
+  "slug": "bill-bright",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Bill Donahue",
+  "slug": "bill-donahue",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Bill Hamon",
+  "slug": "bill-hamon",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Bill Hull",
+  "slug": "bill-hull",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Bill Hybels",
+  "slug": "bill-hybels",
+  "descripcion": "",
+  "libros": 6
+ },
+ {
+  "nombre": "Bill Johnson",
+  "slug": "bill-johnson",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Bill Mowry",
+  "slug": "bill-mowry",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Bill Perkins",
+  "slug": "bill-perkins",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Billy Graham",
+  "slug": "billy-graham",
+  "descripcion": "",
+  "libros": 5
+ },
+ {
+  "nombre": "Billy Saint",
+  "slug": "billy-saint",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Bob Barnes",
+  "slug": "bob-barnes",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Bob Burns",
+  "slug": "bob-burns",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Bob George",
+  "slug": "bob-george",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Bob Hartman",
+  "slug": "bob-hartman",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Bob Hostetler",
+  "slug": "bob-hostetler",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Bob Kauflin",
+  "slug": "bob-kauflin",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Bob Kirkland",
+  "slug": "bob-kirkland",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Bob Moffitt",
+  "slug": "bob-moffitt",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Bob Sorge",
+  "slug": "bob-sorge",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Bonnidell Clouse",
+  "slug": "bonnidell-clouse",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Booby Jamieson",
+  "slug": "booby-jamieson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Boyd Bailey",
+  "slug": "boyd-bailey",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Brad Long",
+  "slug": "brad-long",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Brand Powell",
+  "slug": "brand-powell",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Brandon D. Smith",
+  "slug": "brandon-d-smith",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Brennan Manning",
+  "slug": "brennan-manning",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Brett McCracken",
+  "slug": "brett-mccracken",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Brian Croft",
+  "slug": "brian-croft",
+  "descripcion": "",
+  "libros": 8
+ },
+ {
+  "nombre": "Brian J. Bailey",
+  "slug": "brian-j-bailey",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Brian Zahnd",
+  "slug": "brian-zahnd",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "BroadStreet Publishing Group LLC",
+  "slug": "broadstreet-publishing-group-llc",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Brodersen Cheryl",
+  "slug": "brodersen-cheryl",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Bruce Hebel",
+  "slug": "bruce-hebel",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Bruce Mawhinney",
+  "slug": "bruce-mawhinney",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Bruce Wilkinson",
+  "slug": "bruce-wilkinson",
+  "descripcion": "",
+  "libros": 5
+ },
+ {
+  "nombre": "Bryan Chapell",
+  "slug": "bryan-chapell",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Bryan Spoon",
+  "slug": "bryan-spoon",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Bryce Butler",
+  "slug": "bryce-butler",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Buddy Harrison",
+  "slug": "buddy-harrison",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Byron Forrest Yawn",
+  "slug": "byron-forrest-yawn",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "C René Padilla",
+  "slug": "c-rene-padilla",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "C. F. Keil",
+  "slug": "c-f-keil",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "C. Fred Dickason",
+  "slug": "c-fred-dickason",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "C. J. Mahaney",
+  "slug": "c-j-mahaney",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "C. S. Lewis",
+  "slug": "c-s-lewis",
+  "descripcion": "",
+  "libros": 12
+ },
+ {
+  "nombre": "C. Stephen Evans",
+  "slug": "c-stephen-evans",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Carig A. Blaising",
+  "slug": "carig-a-blaising",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Carina Valerga",
+  "slug": "carina-valerga",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Carl R. Trueman",
+  "slug": "carl-r-trueman",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Carlos Erazo",
+  "slug": "carlos-erazo",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Carlos Llambés",
+  "slug": "carlos-llambes",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Carlos Navas",
+  "slug": "carlos-navas",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Carlos P. Denyer",
+  "slug": "carlos-p-denyer",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Carlos Puyol Buil",
+  "slug": "carlos-puyol-buil",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Carmen Bernabé Ubieta",
+  "slug": "carmen-bernabe-ubieta",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Carol Cornish",
+  "slug": "carol-cornish",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Carol Sue Merkh",
+  "slug": "carol-sue-merkh",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Carol Trahan",
+  "slug": "carol-trahan",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Caroline Leaf",
+  "slug": "caroline-leaf",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Carolyn Mahaney",
+  "slug": "carolyn-mahaney",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Carter Conlon",
+  "slug": "carter-conlon",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Casa Bautista De Publicaciones",
+  "slug": "casa-bautista-de-publicaciones",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Casa Creacion",
+  "slug": "casa-creacion",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Casiodoro de Reina",
+  "slug": "casiodoro-de-reina",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Catherine Scheraldi de Núñez",
+  "slug": "catherine-scheraldi-de-nunez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Censa Planaguma",
+  "slug": "censa-planaguma",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Cesar Vidal",
+  "slug": "cesar-vidal",
+  "descripcion": "",
+  "libros": 13
+ },
+ {
+  "nombre": "Chad Bird",
+  "slug": "chad-bird",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Chad Van Dixhoorn",
+  "slug": "chad-van-dixhoorn",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Chap Clark",
+  "slug": "chap-clark",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Charles Bridges",
+  "slug": "charles-bridges",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Charles C. Ryrie",
+  "slug": "charles-c-ryrie",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Charles Colson",
+  "slug": "charles-colson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Charles D. Hodges",
+  "slug": "charles-d-hodges",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Charles F. Pfeiffer",
+  "slug": "charles-f-pfeiffer",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Charles G. Finney",
+  "slug": "charles-g-finney",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Charles L. Allen",
+  "slug": "charles-l-allen",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Charles L. Feinberg",
+  "slug": "charles-l-feinberg",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Charles L. Quarles",
+  "slug": "charles-l-quarles",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Charles Leiter",
+  "slug": "charles-leiter",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Charles R. Swindoll",
+  "slug": "charles-r-swindoll",
+  "descripcion": "",
+  "libros": 23
+ },
+ {
+  "nombre": "Charles Spurgeon",
+  "slug": "charles-spurgeon",
+  "descripcion": "",
+  "libros": 11
+ },
+ {
+  "nombre": "Charles Stanley",
+  "slug": "charles-stanley",
+  "descripcion": "",
+  "libros": 17
+ },
+ {
+  "nombre": "Charles Taylor",
+  "slug": "charles-taylor",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Chepe Putzu",
+  "slug": "chepe-putzu",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Cheryl Brodersen",
+  "slug": "cheryl-brodersen",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Chip Ingram",
+  "slug": "chip-ingram",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Chris Du-Pond",
+  "slug": "chris-du-pond",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Chris Thurman",
+  "slug": "chris-thurman",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Chris Tiegreen",
+  "slug": "chris-tiegreen",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Christian A. Schwarz",
+  "slug": "christian-a-schwarz",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Christina Fox",
+  "slug": "christina-fox",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Christopher A. Beeley",
+  "slug": "christopher-a-beeley",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Christopher A. Hall",
+  "slug": "christopher-a-hall",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Christopher Ash",
+  "slug": "christopher-ash",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Christopher J. H. Wright",
+  "slug": "christopher-j-h-wright",
+  "descripcion": "",
+  "libros": 6
+ },
+ {
+  "nombre": "Christopher Paez",
+  "slug": "christopher-paez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Christopher Shaw",
+  "slug": "christopher-shaw",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Christy Muller",
+  "slug": "christy-muller",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Chuck DeGroat",
+  "slug": "chuck-degroat",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Chuck Lawless",
+  "slug": "chuck-lawless",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Cindy Jacobs",
+  "slug": "cindy-jacobs",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Cipriano de Valera",
+  "slug": "cipriano-de-valera",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Clarence Hale",
+  "slug": "clarence-hale",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Claude V. King",
+  "slug": "claude-v-king",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Claudio de Castro",
+  "slug": "claudio-de-castro",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Cole Brown",
+  "slug": "cole-brown",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Colin Marshall",
+  "slug": "colin-marshall",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Colleen Sell",
+  "slug": "colleen-sell",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Collin Hansen",
+  "slug": "collin-hansen",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Concilium",
+  "slug": "concilium",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Conrad Mbewe",
+  "slug": "conrad-mbewe",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Constance M. Cherry",
+  "slug": "constance-m-cherry",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Cornelia Hernandez de Matos",
+  "slug": "cornelia-hernandez-de-matos",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Cornelius Plantinga",
+  "slug": "cornelius-plantinga",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Cornelius Van Til",
+  "slug": "cornelius-van-til",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Corrie ten Boom",
+  "slug": "corrie-ten-boom",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Craig A. Carter",
+  "slug": "craig-a-carter",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Craig G. Bartholomew",
+  "slug": "craig-g-bartholomew",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Craig Groeschel",
+  "slug": "craig-groeschel",
+  "descripcion": "Libros de Craig Groeschel",
+  "libros": 14
+ },
+ {
+  "nombre": "Craig Hill",
+  "slug": "craig-hill",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Craig L. Blomberg",
+  "slug": "craig-l-blomberg",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Craig S. Keener",
+  "slug": "craig-s-keener",
+  "descripcion": "",
+  "libros": 5
+ },
+ {
+  "nombre": "Craig Tackett",
+  "slug": "craig-tackett",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Cristina Martin Jimenez",
+  "slug": "cristina-martin-jimenez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Crystal Bowman",
+  "slug": "crystal-bowman",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "D. James Kennedy",
+  "slug": "d-james-kennedy",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Dafne Sabanes de Plou",
+  "slug": "dafne-sabanes-de-plou",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Dag Heward-Mills",
+  "slug": "dag-heward-millos",
+  "descripcion": "",
+  "libros": 12
+ },
+ {
+  "nombre": "Dale C. Allison Jr.",
+  "slug": "dale-c-allison-jr",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Dale Carnegie",
+  "slug": "dale-carnegie",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Dallas Jenkins",
+  "slug": "dallas-jenkins",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Dallas Willard",
+  "slug": "dallas-willard",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "DAmaris Carbaugh",
+  "slug": "damaris-carbaugh",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Dan Kimball",
+  "slug": "dan-kimball",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Dane C. Ortlund",
+  "slug": "dane-c-ortlund",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Daniel Aanderud",
+  "slug": "daniel-aanderud",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Daniel B Lancaster",
+  "slug": "daniel-b-lancaster",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Daniel G. Caram",
+  "slug": "daniel-g-caram",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Daniel G. Hummel",
+  "slug": "daniel-g-hummel",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Daniel Goicochea",
+  "slug": "daniel-goicochea",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Daniel I. Block",
+  "slug": "daniel-i-block",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Daniel J. Siegel",
+  "slug": "daniel-j-siegel",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Daniel Kolenda",
+  "slug": "daniel-kolenda",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Daniel M. Doriani",
+  "slug": "daniel-m-doriani",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Daniel Partner",
+  "slug": "daniel-partner",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Daniel Puerto",
+  "slug": "daniel-puerto",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Daniel Rebolledo",
+  "slug": "daniel-rebolledo",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Daniel Rota",
+  "slug": "daniel-rota",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Daniel S. Schipani",
+  "slug": "daniel-s-schipani",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Daniel Strange",
+  "slug": "daniel-strange",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Daniel Tomasini",
+  "slug": "daniel-tomasini",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Danilo Montero",
+  "slug": "danilo-montero",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Dannah Gresh",
+  "slug": "dannah-gresh",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Darby A. Strickland",
+  "slug": "darby-a-strickland",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Dario Lopez",
+  "slug": "dario-lopez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Darío Silva-Silva",
+  "slug": "dario-silva-silva",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Darlene Zschech",
+  "slug": "darlene-zschech",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Darrell L. Bock",
+  "slug": "darrell-l-bock",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Darrow L. Miller",
+  "slug": "darrow-l-miller",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Dave Harvey",
+  "slug": "dave-harvey",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Dave Hunt",
+  "slug": "dave-hunt",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "David A. Croteau",
+  "slug": "david-a-croteau",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "David A. deSilva",
+  "slug": "david-a-desilva",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "David Alan Black",
+  "slug": "david-alan-black",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "David Álvarez Cineira",
+  "slug": "david-alvarez-cineira",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "David Barcelo",
+  "slug": "david-barcelo",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "David Brainerd",
+  "slug": "david-brainerd",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "David F. Wells",
+  "slug": "david-f-wells",
+  "descripcion": "Autor de Libros Cristianos David F. Wells",
+  "libros": 1
+ },
+ {
+  "nombre": "David Firman",
+  "slug": "david-firman",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "David G. Myers",
+  "slug": "david-g-myers",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "David Gómez Ramírez",
+  "slug": "david-gomez-ramirez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "David Gooding",
+  "slug": "david-gooding",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "David Guzik",
+  "slug": "david-guzik",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "David Haines",
+  "slug": "david-haines",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "David Hawkins",
+  "slug": "david-hawkins",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "David Helm",
+  "slug": "david-helm",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "David Hormachea",
+  "slug": "david-hormachea",
+  "descripcion": "",
+  "libros": 8
+ },
+ {
+  "nombre": "David Instone-Brewer",
+  "slug": "david-instone-brewer",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "David Jeremiah",
+  "slug": "david-jeremiah",
+  "descripcion": "",
+  "libros": 8
+ },
+ {
+  "nombre": "David Joel Hamilton",
+  "slug": "david-joel-hamilton",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "David Johnson",
+  "slug": "david-johnson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "David L. Allen",
+  "slug": "david-l-allen",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "David Lawrence",
+  "slug": "david-lawrence",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "David Lipsy",
+  "slug": "david-lipsy",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "David Lyon",
+  "slug": "david-lyon",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "David Mathis",
+  "slug": "david-mathis",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "David Merkh",
+  "slug": "david-merkh",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "David Murray",
+  "slug": "david-murray",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "David Noboa",
+  "slug": "david-noboa",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "David Peterson",
+  "slug": "david-peterson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "David Platt",
+  "slug": "david-platt",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "David Powlison",
+  "slug": "david-powlison",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "David S. Dockery",
+  "slug": "david-s-dockery",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "David Scarpeta",
+  "slug": "david-scarpeta",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "David Seamands",
+  "slug": "david-seamands",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "David Suazo Jiménez",
+  "slug": "david-suazo-jimenez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "David Swanvely",
+  "slug": "david-swanvely",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "David W. Bercot",
+  "slug": "david-w-bercot",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "David W. Daniels",
+  "slug": "david-w-daniels",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "David W. Jones",
+  "slug": "david-w-jones",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "David W. Wiersbe",
+  "slug": "david-w-wiersbe",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "David Wilkerson",
+  "slug": "david-wilkerson",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "David Yonggi Cho",
+  "slug": "david-yonggi-cho",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "DC Talk",
+  "slug": "dc-talk",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Dean Inserra",
+  "slug": "dean-inserra",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Debbie Morris",
+  "slug": "debbie-morris",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Debby Jones",
+  "slug": "debby-jones",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Debi Pearl",
+  "slug": "debi-pearl",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Debora Bühne",
+  "slug": "debora-buhne",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Debora M. Coty",
+  "slug": "debora-m-coty",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Deborah Pegues",
+  "slug": "deborah-pegues",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Debra Laaser",
+  "slug": "debra-laaser",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Deepak Reju",
+  "slug": "deepak-reju",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Derek Prince",
+  "slug": "derek-prince",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Deutsche Bibelgesellschaft",
+  "slug": "deutsche-bibelgesellschaft",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Diana Baker",
+  "slug": "diana-baker",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Diane Langberg",
+  "slug": "diane-langberg",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Dianna Booher",
+  "slug": "dianna-booher",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Diego Golombek",
+  "slug": "diego-golombek",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Dietrich Bonhoeffer",
+  "slug": "dietrich-bonhoeffer",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Dinesh D’Souza",
+  "slug": "dinesh-dsouza",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Dino Alreich",
+  "slug": "dino-alreich",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Dionisio Byler",
+  "slug": "dionisio-byler",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Dominick S. Hernandez",
+  "slug": "dominick-s-hernandez",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Don Colbert",
+  "slug": "don-colbert",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Don Colbert M.D",
+  "slug": "don-colbert-m-d",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Don Gossett",
+  "slug": "don-gossett",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Don Piper",
+  "slug": "don-piper",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Don Richardson",
+  "slug": "don-richardson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Donald A. Carson",
+  "slug": "donald-a-carson",
+  "descripcion": "",
+  "libros": 10
+ },
+ {
+  "nombre": "Donald C. Guthrie",
+  "slug": "donald-c-guthrie",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Donald C. Stamps",
+  "slug": "donald-c-stamps",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Donald Fairbairn",
+  "slug": "donald-fairbairn",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Donald Franz",
+  "slug": "donald-franz",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Donald S. Whitney",
+  "slug": "donald-s-whitney",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Donna K. Maltese",
+  "slug": "donna-k-maltese",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Dorothy Kelley Patterson",
+  "slug": "dorothy-kelley-patterson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Dorren Irvine",
+  "slug": "dorren-irvine",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Doug Fields",
+  "slug": "doug-fields",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Douglas Stuart",
+  "slug": "douglas-stuart",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Douglas Weiss",
+  "slug": "douglas-weiss",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Douglas Wilson",
+  "slug": "douglas-wilson",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Drew Macintyre",
+  "slug": "drew-macintyre",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Duane A. Garrett",
+  "slug": "duane-a-garrett",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Duke Lamastra",
+  "slug": "duke-lamastra",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Dwight L. Moody",
+  "slug": "dwight-l-moody",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "E. W. Bullinger",
+  "slug": "e-w-bullinger",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "e625",
+  "slug": "e625",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "ECCAD",
+  "slug": "eccad",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ed Cole",
+  "slug": "ed-cole",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ed Stewart",
+  "slug": "ed-stewart",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ed Wheat",
+  "slug": "ed-wheat",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ed Young",
+  "slug": "ed-young",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Edgar Pacheco",
+  "slug": "edgar-pacheco",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Edgardo Mancini",
+  "slug": "edgardo-mancini",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ediberto López",
+  "slug": "ediberto-lopez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Edith Vilamajo Sanchis",
+  "slug": "edith-vilamajo-sanchis",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Editorial CLIE",
+  "slug": "editorial-clie",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Editorial Mundo Hispano",
+  "slug": "editorial-mundo-hispano",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Editorial Natzratim Chile",
+  "slug": "editorial-natzratim-chile",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Editorial Vida",
+  "slug": "editorial-vida",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Edmund Calamy",
+  "slug": "edmund-calamy",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Edmund Hamer Broadbent",
+  "slug": "edmund-hamer-broadbent",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Edmund P. Clowney",
+  "slug": "edmund-p-clowney",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Eduardo Cartea Millos",
+  "slug": "eduardo-cartea-millos",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Eduardo Delas Segura",
+  "slug": "eduardo-delas-segura",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Eduardo S. Cañas Estrada",
+  "slug": "eduardo-s-canas-estrada",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Edward M. Bounds",
+  "slug": "edward-m-bounds",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Edward T. Welch",
+  "slug": "edward-t-welch",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Edward William Fudge",
+  "slug": "edward-william-fudge",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Edwin Bello",
+  "slug": "edwin-bello",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Edyah Barragan",
+  "slug": "edyah-barragan",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Edyah Ramos",
+  "slug": "edyah-ramos",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Elaine Cruz",
+  "slug": "elaine-cruz",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Elaine Pagels",
+  "slug": "elaine-pagels",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Elienai Cabral",
+  "slug": "elienai-cabral",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Elis Amancio",
+  "slug": "elis-amancio",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Elisabeth A. Nesbit",
+  "slug": "elisabeth-a-nesbit",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Elisabeth Elliot",
+  "slug": "elisabeth-elliot",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Eliseo Casal",
+  "slug": "eliseo-casal",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Eliseo Valoy",
+  "slug": "eliseo-valoy",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Elizabeth Alves",
+  "slug": "elizabeth-alves",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Elizabeth George",
+  "slug": "elizabeth-george",
+  "descripcion": "",
+  "libros": 13
+ },
+ {
+  "nombre": "Elmer L. Towns",
+  "slug": "elmer-l-towns",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Elsa Tamez",
+  "slug": "elsa-tamez",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Elyse Fitzpatrick",
+  "slug": "elyse-fitzpatrick",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Emanuel Elizondo",
+  "slug": "emanuel-elizondo",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Emerson Eggerichs",
+  "slug": "emerson-eggerichs",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Emily Jensen",
+  "slug": "emily-jensen",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Emir Caner",
+  "slug": "emir-caner",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Emmanuel Buch",
+  "slug": "emmanuel-buch",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Emmanuel Elizondo",
+  "slug": "emmanuel-elizondo",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Encin Flores",
+  "slug": "encin-flores",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Enrique Pérez Escrich",
+  "slug": "enrique-perez-escrich",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ergun Caner",
+  "slug": "ergun-caner",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Eric Geiger",
+  "slug": "eric-geiger",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Eric J. Bargerhuff",
+  "slug": "eric-j-bargerhuff",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Eric Ludy",
+  "slug": "eric-ludy",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Erich Sauer",
+  "slug": "erich-sauer",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Erick Raymond",
+  "slug": "erick-raymond",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ericsson Aguilar",
+  "slug": "ericsson-aguilar",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ernest Klassen",
+  "slug": "ernest-klassen",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ernesto Trenchard",
+  "slug": "ernesto-trenchard",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Erwin Raphael McManus",
+  "slug": "erwin-raphael-mcmanus",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Erwin W. Lutzer",
+  "slug": "erwin-w-lutzer",
+  "descripcion": "",
+  "libros": 13
+ },
+ {
+  "nombre": "Esau Peñaflor",
+  "slug": "esau-penaflor",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Esmeralda Sánchez",
+  "slug": "esmeralda-sanchez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Esteban Borghetti",
+  "slug": "esteban-borghetti",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Esteban Montero",
+  "slug": "esteban-montero",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Esteban Obando",
+  "slug": "esteban-obando",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Esther González",
+  "slug": "esther-gonzalez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Esther Smith",
+  "slug": "esther-smith",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ethiopian Orthodox Tewahedo Church",
+  "slug": "ethiopian-orthodox-tewahedo-church",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Eugenio Danyans",
+  "slug": "eugenio-danyans",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Eunice Faith Priddy",
+  "slug": "eunice-faith-priddy",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Eusebio de Cesarea",
+  "slug": "eusebio-de-cesarea",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Everett Ferguson",
+  "slug": "everett-ferguson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Evis Carballosa",
+  "slug": "evis-carballosa",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "F. F. Bruce",
+  "slug": "f-f-bruce",
+  "descripcion": "",
+  "libros": 8
+ },
+ {
+  "nombre": "F. J. Delitzsch",
+  "slug": "f-j-delitzsch",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "F. LaGard Smith",
+  "slug": "f-lagard-smith",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "F. W. Krummacher",
+  "slug": "f-w-krummacher",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Fabian Liendo",
+  "slug": "fabian-liendo",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Facundo Manes",
+  "slug": "facundo-manes",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Felipe Cortes",
+  "slug": "felipe-cortes",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Felix Angel Palacios",
+  "slug": "felix-angel-palacios",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Félix Muñoz",
+  "slug": "felix-munoz",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Felix Ortiz",
+  "slug": "felix-ortiz",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Fer FrancoZ",
+  "slug": "fer-francoz",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Fermin IV",
+  "slug": "fermin-iv",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Fernando A. Muñoz M",
+  "slug": "fernando-a-munoz-m",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Findley B. Edge",
+  "slug": "findley-b-edge",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Finis J. Dake",
+  "slug": "finis-j-dake",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Flavio Josefo",
+  "slug": "flavio-josefo",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Fleming Rutledge",
+  "slug": "fleming-rutledge",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Florentino Garcia Martinez",
+  "slug": "florentino-garcia-martinez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Floyd C. Woodworth",
+  "slug": "floyd-c-woodworth",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Frances J. Roberts",
+  "slug": "frances-j-roberts",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Francesc Ramis Darder",
+  "slug": "francesc-ramis-darder",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Francine Rivers",
+  "slug": "francine-rivers",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Francis Chan",
+  "slug": "francis-chan",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Francis Collins",
+  "slug": "francis-collins",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Francis Frangipane",
+  "slug": "francis-frangipane",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Francis Schaeffer",
+  "slug": "francis-schaeffer",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Francisco González de Posada",
+  "slug": "francisco-gonzalez-de-posada",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Francisco Lacueva",
+  "slug": "francisco-lacueva",
+  "descripcion": "",
+  "libros": 5
+ },
+ {
+  "nombre": "Frank Bartleman",
+  "slug": "frank-bartleman",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Frank E. Peretti",
+  "slug": "frank-e-peretti",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Frank Hammon",
+  "slug": "frank-hammon",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Frank Hechavarria",
+  "slug": "frank-hechavarria",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Frank Stagg",
+  "slug": "frank-stagg",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Frank Turek",
+  "slug": "frank-turek",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Frank Viola",
+  "slug": "frank-viola",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Fred A. Hartley",
+  "slug": "fred-a-hartley",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Fred A. Malone",
+  "slug": "fred-a-malone",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Fred H. Wight",
+  "slug": "fred-h-wight",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Fred Smith",
+  "slug": "fred-smith",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Fred Stoeker",
+  "slug": "fred-stoeker",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Freddy Noble",
+  "slug": "freddy-noble",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "G. Campbell Morgan",
+  "slug": "g-campbell-morgan",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "G. K. Beale",
+  "slug": "g-k-beale",
+  "descripcion": "",
+  "libros": 5
+ },
+ {
+  "nombre": "G. K. Chesterton",
+  "slug": "g-k-chesterton",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Gabriel Etzel",
+  "slug": "gabriel-etzel",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Gabriel Fackre",
+  "slug": "gabriel-fackre",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Gabriel Gil",
+  "slug": "gabriel-gil",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Gabriel Le Senne",
+  "slug": "gabriel-le-senne",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Gardiner Spring",
+  "slug": "gardiner-spring",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Gary Chapman",
+  "slug": "gary-chapman",
+  "descripcion": "",
+  "libros": 14
+ },
+ {
+  "nombre": "Gary Demar",
+  "slug": "gary-demar",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Gary E. Yates",
+  "slug": "gary-e-yates",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Gary O. Bredfeldt",
+  "slug": "gary-o-bredfeldt",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Gary R. Collins",
+  "slug": "gary-r-collins",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Gary Rosberg",
+  "slug": "gary-rosberg",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Gary S. Shogren",
+  "slug": "gary-s-shogren",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Gary Smalley",
+  "slug": "gary-smalley",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Gary Teja",
+  "slug": "gary-teja",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Gary Thomas",
+  "slug": "gary-thomas",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Gary V. Smith",
+  "slug": "gary-v-smith",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Gary W. Kuhne",
+  "slug": "gary-w-kuhne",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Gary Wilson",
+  "slug": "gary-wilson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Geerhardus Vos",
+  "slug": "geerhardus-vos",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Gene Edward Veith",
+  "slug": "gene-edward-veith",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Gene Edwards",
+  "slug": "gene-edwards",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Gene Sanford",
+  "slug": "gene-sanford",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Gennen Roth",
+  "slug": "gennen-roth",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Geoff New",
+  "slug": "geoff-new",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "George A. Mather",
+  "slug": "george-a-mather",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "George Barna",
+  "slug": "george-barna",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "George Eldon Ladd",
+  "slug": "george-eldon-ladd",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "George Grayling",
+  "slug": "george-grayling",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "George Müller",
+  "slug": "george-muller",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "George O. Wood",
+  "slug": "george-o-wood",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "George Pardington",
+  "slug": "george-pardington",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "George Rawlinson",
+  "slug": "george-rawlinson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "George W. Braswell",
+  "slug": "george-w-braswell",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "George W. Knight",
+  "slug": "george-w-knight",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "George W. Marston",
+  "slug": "george-w-marston",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Gerald Nyenhuis",
+  "slug": "gerald-nyenhuis",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Gerald Nyenhuts",
+  "slug": "gerald-nyenhuts",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Gerardo y Diana Aristizábal",
+  "slug": "gerardo-y-diana-aristizabal",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "German Ortiz",
+  "slug": "german-ortiz",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Getz Gene",
+  "slug": "getz-gene",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Gia Moretti",
+  "slug": "gia-moretti",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Giancarlo Montemayor",
+  "slug": "giancarlo-montemayor",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Gilbert Bilezikian",
+  "slug": "gilbert-bilezikian",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Gilberto Cordero Jaramillo",
+  "slug": "gilberto-cordero-jaramillo",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Gilles Emery O. P.",
+  "slug": "gilles-emery-o-p",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ginger Hubbard",
+  "slug": "ginger-hubbard",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Gleason L. Archer",
+  "slug": "gleason-l-archer",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Glen Berteau",
+  "slug": "glen-berteau",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Gloria Furman",
+  "slug": "gloria-furman",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Gonzalo Sanabria",
+  "slug": "gonzalo-sanabria",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Gordon D. Fee",
+  "slug": "gordon-d-fee",
+  "descripcion": "",
+  "libros": 6
+ },
+ {
+  "nombre": "Gordon D. Pike",
+  "slug": "gordon-d-pike",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Gordon MacDonald",
+  "slug": "gordon-macdonald",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Graeme Goldsworthy",
+  "slug": "graeme-goldsworthy",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Graham A. Cole",
+  "slug": "graham-a-cole",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Granger E. Westberg",
+  "slug": "granger-e-westberg",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Grant R Osborne",
+  "slug": "grant-r-osborne",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Greg Gilbert",
+  "slug": "greg-gilbert",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Greg Harris",
+  "slug": "greg-harris",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Greg L. Bahnsen",
+  "slug": "greg-l-bahnsen",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Greg Lanier",
+  "slug": "greg-lainer",
+  "descripcion": "Greg Lanier",
+  "libros": 2
+ },
+ {
+  "nombre": "Greg McKeown",
+  "slug": "greg-mckeown",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Greg Nichols",
+  "slug": "greg-nichols",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Greg Smalley",
+  "slug": "greg-smalley",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Gregorio Taumaturgo",
+  "slug": "gregorio-taumaturgo",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Gregory A. Boyd",
+  "slug": "gregory-a-boyd",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Gregory J. Ogden",
+  "slug": "gregory-j-ogden",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Gregory Koukl",
+  "slug": "gregory-koukl",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Gretchen Saffles",
+  "slug": "gretchen-saffles",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Grupo Nelson",
+  "slug": "grupo-nelson",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Guillermo E. de Lama",
+  "slug": "guillermo-e-de-lama",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Guillermo Jünemann",
+  "slug": "guillermo-junemann",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Guy Duty",
+  "slug": "guy-duty",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Guy Prentiss Waters",
+  "slug": "guy-prentiss-waters",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "H. A. Ironside",
+  "slug": "h-a-ironside",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "H. B. London",
+  "slug": "h-b-london",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "H. F. Kerfoot",
+  "slug": "h-f-kerfoot",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "H. Rossier",
+  "slug": "h-rossier",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "H. Wayne House",
+  "slug": "h-wayne-house",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "H.C. Ball",
+  "slug": "h-c-ball",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Haddon W. Robinson",
+  "slug": "haddon-w-robinson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Haley Escuain",
+  "slug": "haley-escuain",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Hank Hanegraaff",
+  "slug": "hank-hanegraaff",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Hanna Hurnad",
+  "slug": "hanna-hurnad",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Hannah Brencher",
+  "slug": "hannah-brencher",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Harold A. Kime",
+  "slug": "harold-a-kime",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Harold L. Willmington",
+  "slug": "harold-l-willmington",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Harold S. Kushner",
+  "slug": "harold-s-kushner",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Harold Segura",
+  "slug": "harold-segura",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Harry L. Reeder III",
+  "slug": "harry-l-reeder-iii",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Harry R. Boer",
+  "slug": "harry-r-boer",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Heath Lambert",
+  "slug": "heath-lambert",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Heather Harpham",
+  "slug": "heather-harpham",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Heberto J. Becerra",
+  "slug": "heberto-j-becerra",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Hector Hermosillo",
+  "slug": "hector-hermosillo",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Hector Salcedo",
+  "slug": "hector-salcedo",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Hector Torres",
+  "slug": "hector-torres",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Hemir Ángel Ochoa Ruiz",
+  "slug": "hemir-angel-ochoa-ruiz",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Hendricks Swindoll",
+  "slug": "hendricks-swindoll",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Henrietta C. Mears",
+  "slug": "henrietta-c-mears",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Henry Blackaby",
+  "slug": "henry-blackaby",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Henry Cloud",
+  "slug": "henry-cloud",
+  "descripcion": "",
+  "libros": 11
+ },
+ {
+  "nombre": "Henry H. Halley",
+  "slug": "henry-h-halley",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Henry Law",
+  "slug": "henry-law",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Henry M. Morris",
+  "slug": "henry-m-morris",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Henry Scougal",
+  "slug": "henry-scougal",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Henry Scudder",
+  "slug": "henry-scudder",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Hensworth Jonas",
+  "slug": "hensworth-jonas",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Herbert Lockyer",
+  "slug": "herbert-lockyer",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Herman Bavinck",
+  "slug": "herman-bavinck",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Hermano Andrés",
+  "slug": "hermano-andres",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Herminio Díaz",
+  "slug": "herminio-diaz",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Hernando Guevara",
+  "slug": "hernando-guevara",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Holly Pivec",
+  "slug": "holly-pivec",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Homero García",
+  "slug": "homero-garcia",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Horacio A. Alonso",
+  "slug": "horacio-a-alonso",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Howard A. Eyrich",
+  "slug": "howard-a-eyrich",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Howard Andruejol",
+  "slug": "howard-andruejol",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Howard F. Vos",
+  "slug": "howard-f-vos",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Howard Hendricks",
+  "slug": "howard-hendricks",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Howard Katz",
+  "slug": "howard-katz",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Howard Rice",
+  "slug": "howard-rice",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Howard Taylor",
+  "slug": "howard-taylor",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Hubert Valverde",
+  "slug": "hubert-valverde",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Hugh Binning",
+  "slug": "hugh-binning",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Hugo Martínez",
+  "slug": "hugo-martinez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Humberto Perez",
+  "slug": "humberto-perez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Iain M. Duguid",
+  "slug": "iain-m-duguid",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ian Morgan Cron",
+  "slug": "ian-morgan-cron",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ines J. Figueroa",
+  "slug": "ines-j-figueroa",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Inés Lovelli",
+  "slug": "ines-lovelli",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Inmaculada Delgado Jara",
+  "slug": "inmaculada-delgado-jara",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Instituto Internaccional Por Correspondencia",
+  "slug": "instituto-internaccional-por-correspondencia",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Irene Foulkes",
+  "slug": "irene-foulkes",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Iris Delgado",
+  "slug": "iris-delgado",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Isaac Adams",
+  "slug": "isaac-adams",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Israel Finkelstein",
+  "slug": "israel-finkelstein",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Israel Wayne",
+  "slug": "israel-wayne",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Itiel Arroyo",
+  "slug": "itiel-arroyo",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Ivan Barchuk",
+  "slug": "ivan-barchuk",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ivan Mesa",
+  "slug": "ivan-mesa",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "J. C. Ryle",
+  "slug": "j-c-ryle",
+  "descripcion": "",
+  "libros": 6
+ },
+ {
+  "nombre": "J. Daniel Hays",
+  "slug": "j-daniel-hays",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "J. Dwight Pentecost",
+  "slug": "j-dwight-pentecost",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "J. Garrett Kell",
+  "slug": "j-garrett-kell",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "J. I. Packer",
+  "slug": "j-i-packer",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "J. Lee Grady",
+  "slug": "j-lee-grady",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "J. Lozano Diez",
+  "slug": "j-lozano-diez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "J. Mack Stiles",
+  "slug": "j-mack-stiles",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "J. Mathew Pinson",
+  "slug": "j-mathew-pinson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "J. Nicholas Reid",
+  "slug": "j-nicholas-reid",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "J. Oswald Sanders",
+  "slug": "j-oswald-sanders",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "J. P. Moreland",
+  "slug": "j-p-moreland",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "J. R. Williamson",
+  "slug": "j-r-williamson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "J. Richard Middleton",
+  "slug": "j-richard-middleton",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "J. Ryan Davidson",
+  "slug": "j-ryan-davidson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "J. V. Fesko",
+  "slug": "j-v-fesko",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "J. Vernon McGee",
+  "slug": "j-vernon-mcgee",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "J. W. Bramhall",
+  "slug": "j-w-bramhall",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "J. Warner Wallace",
+  "slug": "j-warner-wallace",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jack B. Scott",
+  "slug": "jack-b-scott",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jack Cottrell",
+  "slug": "jack-cottrell",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jack Frost",
+  "slug": "jack-frost",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jack W. Hayford",
+  "slug": "jack-w-hayford",
+  "descripcion": "",
+  "libros": 5
+ },
+ {
+  "nombre": "Jackie Hill Perry",
+  "slug": "jackie-hill-perry",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Jackson Barker",
+  "slug": "jackson-barker",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jacob Bock",
+  "slug": "jacob-bock",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jacobo Ramos",
+  "slug": "jacobo-ramos",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jaime Fasold",
+  "slug": "jaime-fasold",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Jaime Fernandez Garrido",
+  "slug": "jaime-fernandez-garrido",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Jaime Miron",
+  "slug": "jaime-miron",
+  "descripcion": "",
+  "libros": 5
+ },
+ {
+  "nombre": "Jairo Carbajal",
+  "slug": "jairo-carbajal",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jairo E. Torres",
+  "slug": "jairo-e-torres",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jairo Namnun",
+  "slug": "jairo-namnun",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "James Braga",
+  "slug": "james-braga",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "James Buchanan",
+  "slug": "james-buchanan",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "James C. Wilhoit",
+  "slug": "james-c-wilhoit",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "James Clean",
+  "slug": "james-clean",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "James D. Crane",
+  "slug": "james-d-crane",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "James D. G. Dunn",
+  "slug": "james-d-g-dunn",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "James D. Hernando",
+  "slug": "james-d-hernando",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "James Dobson",
+  "slug": "james-dobson",
+  "descripcion": "",
+  "libros": 11
+ },
+ {
+  "nombre": "James E. Carter",
+  "slug": "james-e-carter",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "James E. Giles",
+  "slug": "james-e-giles",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "James G. McCarthy",
+  "slug": "james-g-mccarthy",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "James M. Hamilton",
+  "slug": "james-m-hamilton",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "James M. Renihan",
+  "slug": "james-m-renihan",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "James Macdonald",
+  "slug": "james-macdonald",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "James P. Eckman",
+  "slug": "james-p-eckman",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "James P. Gills",
+  "slug": "james-p-gills",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "James R. White",
+  "slug": "james-r-white",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "James Smith",
+  "slug": "james-smith",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "James Strong",
+  "slug": "james-strong",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "James T. Bradford",
+  "slug": "james-t-bradford",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "James W. Goll",
+  "slug": "james-w-goll",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jane Atkins Vásquez",
+  "slug": "jane-atkins-vasquez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Janet Pope",
+  "slug": "janet-pope",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jared C. Wilson",
+  "slug": "jared-c-wilson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jared E. Alcantara",
+  "slug": "jared-e-alcantara",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jason Adkins",
+  "slug": "jason-adkins",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jason DeRouchie",
+  "slug": "jason-derouchie",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jason E. Vickers",
+  "slug": "jason-e-vickers",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Javier García Blanco",
+  "slug": "javier-garcia-blanco",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jay Dennis",
+  "slug": "jay-dennis",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jay E. Adams",
+  "slug": "jay-e-adams",
+  "descripcion": "",
+  "libros": 5
+ },
+ {
+  "nombre": "Jayson Georges",
+  "slug": "jayson-georges",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jean E. Syswerda",
+  "slug": "jean-e-syswerda",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jean-Louis Ska",
+  "slug": "jean-louis-ska",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jeanine Martinez",
+  "slug": "jeanine-martinez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jeanne Guyon",
+  "slug": "jeanne-guyon",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jeannine K. Brown",
+  "slug": "jeannine-k-brown",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jeff Pollard",
+  "slug": "jeff-pollard",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jeff VanVonderen",
+  "slug": "jeff-vanvonderen",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jeffery Smith",
+  "slug": "jeffery-smith",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jeffrey D. Arthurs",
+  "slug": "jeffrey-d-arthurs",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jeffrey D. Johnson",
+  "slug": "jeffrey-d-johnson",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Jeffrey De León",
+  "slug": "jeffrey-de-leon",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jeffrey P. Greenman",
+  "slug": "jeffrey-p-greenman",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jen Wilkin",
+  "slug": "jen-wilkin",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Jennie Allen",
+  "slug": "jennie-allen",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jennifer Tucker",
+  "slug": "jennifer-tucker",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jentezen Franklin",
+  "slug": "jentezen-franklin",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Jeramie Rinne",
+  "slug": "jeramie-rinne",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jeremiah Burroughs",
+  "slug": "jeremiah-burroughs",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Jeremy Pierre",
+  "slug": "jeremy-pierre",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Jerry B. Jenkins",
+  "slug": "jerry-b-jenkins",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jerry Bridges",
+  "slug": "jerry-bridges",
+  "descripcion": "",
+  "libros": 8
+ },
+ {
+  "nombre": "Jerry Cook",
+  "slug": "jerry-cook",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jerry L. Walls",
+  "slug": "jerry-l-walls",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jesse Lyman Hurbut",
+  "slug": "jesse-lyman-hurbut",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jesse Scheumann",
+  "slug": "jesse-scheumann",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jessica Ibarbalz",
+  "slug": "jessica-ibarbalz",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jesus Fernandez Gonzalez",
+  "slug": "jesus-fernandez-gonzalez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jill Savage",
+  "slug": "jill-savage",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Jim Burns",
+  "slug": "jim-burns",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Jim Cymbala",
+  "slug": "jim-cymbala",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jim George",
+  "slug": "jim-george",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Jim Hampton",
+  "slug": "jim-hampton",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jim Hancock",
+  "slug": "jim-hancock",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jim Hewheiser",
+  "slug": "jim-hewheiser",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Jim Logan",
+  "slug": "jim-logan",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jim Newheiser",
+  "slug": "jim-newheiser",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Jim Vander Spek",
+  "slug": "jim-vander-spek",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jim Wall",
+  "slug": "jim-wall",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jim Wilcox",
+  "slug": "jim-wilcox",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jim Wilson",
+  "slug": "jim-wilson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jimmy Evans",
+  "slug": "jimmy-evans",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Joachim Jeremias",
+  "slug": "joachim-jeremias",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Joan Darcy Dunnam",
+  "slug": "joan-darcy-dunnam",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Joanna Weaver (",
+  "slug": "joanna-weaver",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jocelyn Wallace",
+  "slug": "jocelyn-wallace",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jodie Berndt",
+  "slug": "jodie-berndt",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Joe E. Trull",
+  "slug": "joe-e-trull",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Joe Stowell",
+  "slug": "joe-stowell",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Joel B. Green",
+  "slug": "joel-b-green",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Joel Comiskey",
+  "slug": "joel-comiskey",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Joel R. Beeke",
+  "slug": "joel-r-beeke",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Joel Richardson",
+  "slug": "joel-richardson",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Johann Christoph Arnold",
+  "slug": "johann-christoph-arnold",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Johanna Michaelsen",
+  "slug": "johanna-michaelsen",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "John A. Copper",
+  "slug": "john-a-copper",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "John Anthony McGuckin",
+  "slug": "john-anthony-mcguckin",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "John Baker",
+  "slug": "john-baker",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "John Bevere",
+  "slug": "john-bevere",
+  "descripcion": "",
+  "libros": 8
+ },
+ {
+  "nombre": "John Bunyan",
+  "slug": "john-bunyan",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "John C. Broger",
+  "slug": "john-c-broger",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "John C. Lennox",
+  "slug": "john-c-lennox",
+  "descripcion": "",
+  "libros": 7
+ },
+ {
+  "nombre": "John C. Maxwell",
+  "slug": "john-c-maxwell",
+  "descripcion": "",
+  "libros": 55
+ },
+ {
+  "nombre": "John C. Whitcomb",
+  "slug": "john-c-whitcomb",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "John Canne",
+  "slug": "john-canne",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "John Coblentz",
+  "slug": "john-coblentz",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "John D. Gillespie",
+  "slug": "john-d-gillespie",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "John D. Street",
+  "slug": "john-d-street",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "John Dickson",
+  "slug": "john-dickson",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "John Edmund Haggai",
+  "slug": "john-edmund-haggai",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "John Eldredge",
+  "slug": "john-eldredge",
+  "descripcion": "",
+  "libros": 5
+ },
+ {
+  "nombre": "John F Walvoord",
+  "slug": "john-f-walvoord",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "John Flavel",
+  "slug": "john-flavel",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "John Fox",
+  "slug": "john-fox",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "John Goldingay",
+  "slug": "john-goldingay",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "John H. Walton",
+  "slug": "john-h-walton",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "John Hagee",
+  "slug": "john-hagee",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "John L. Mason",
+  "slug": "john-l-mason",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "John Loftness",
+  "slug": "john-loftness",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "John M. Frame",
+  "slug": "john-m-frame",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "John MacArthur",
+  "slug": "john-macarthur",
+  "descripcion": "",
+  "libros": 53
+ },
+ {
+  "nombre": "John Mark Comer",
+  "slug": "john-mark-comer",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "John McQuoid",
+  "slug": "john-mcquoid",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "John Murray",
+  "slug": "john-murray",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "John Owen",
+  "slug": "john-owen",
+  "descripcion": "",
+  "libros": 6
+ },
+ {
+  "nombre": "John Piper",
+  "slug": "john-piper",
+  "descripcion": "",
+  "libros": 25
+ },
+ {
+  "nombre": "John R. Muether",
+  "slug": "john-r-muether",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "John R. Rice",
+  "slug": "john-r-rice",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "John S. Feingberg",
+  "slug": "john-s-feingberg",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "John Sanders",
+  "slug": "john-sanders",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "John Stott",
+  "slug": "john-stott",
+  "descripcion": "",
+  "libros": 12
+ },
+ {
+  "nombre": "John Townsend",
+  "slug": "john-townsend",
+  "descripcion": "",
+  "libros": 9
+ },
+ {
+  "nombre": "John Trent",
+  "slug": "john-trent",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "John W. Cooper",
+  "slug": "john-w-cooper",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "John Weerstra",
+  "slug": "john-weerstra",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Johnny Hunt",
+  "slug": "johnny-hunt",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jonathan Edwards",
+  "slug": "jonathan-edwards",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Jonathan Leeman",
+  "slug": "jonathan-leeman",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Jonathan McKee",
+  "slug": "jonathan-mckee",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jonathan Rehfeldt",
+  "slug": "jonathan-rehfeldt",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jonathan Welton",
+  "slug": "jonathan-welton",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jorge A. Leon",
+  "slug": "jorge-a-leon",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jorge A. Ponce",
+  "slug": "jorge-a-ponce",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jorge Atiencia",
+  "slug": "jorge-atiencia",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jorge Erdely",
+  "slug": "jorge-erdely",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jorge G. Parker",
+  "slug": "jorge-g-parker",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jorge Lozano",
+  "slug": "jorge-lozano",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jorge Ostos",
+  "slug": "jorge-ostos",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jorge Sobarzo",
+  "slug": "jorge-sobarzo",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "José A. Cable",
+  "slug": "jose-a-cable",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "José Carlos González-Hurtado",
+  "slug": "jose-carlos-gonzalez-hurtado",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Jose Daniel Espinosa Contreras",
+  "slug": "jose-daniel-espinosa-contreras",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "José Grau",
+  "slug": "jose-grau",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jose H. Rivero",
+  "slug": "jose-h-rivero",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jose L. Gonzalez",
+  "slug": "jose-l-gonzalez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jose Luis Cinalli",
+  "slug": "jose-luis-cinalli",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "José Luis del Ángel",
+  "slug": "jose-luis-del-angel",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jose Luis Martinez",
+  "slug": "jose-luis-martinez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jose Luis Montecillos",
+  "slug": "jose-luis-montecillos",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jose Luis Navajo",
+  "slug": "jose-luis-navajo",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Jose M Baena Acebal",
+  "slug": "jose-m-baena-acebal",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Jose M. Castillo",
+  "slug": "jose-m-castillo",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "José Manuel Sierra",
+  "slug": "jose-manuel-sierra",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jose Pascual Gonzalez",
+  "slug": "jose-pascual-gonzalez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jose Silva Delgado",
+  "slug": "jose-silva-delgado",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jose Uwe Hutter",
+  "slug": "jose-uwe-hutter",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Jose Zapico",
+  "slug": "jose-zapico",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Joselo Mercado",
+  "slug": "joselo-mercado",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Joseph Alleine",
+  "slug": "joseph-alleine",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Joseph Klaus",
+  "slug": "joseph-klaus",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Josh Buice",
+  "slug": "josh-buice",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Josh McDowell",
+  "slug": "josh-mcdowell",
+  "descripcion": "",
+  "libros": 13
+ },
+ {
+  "nombre": "Joshua D. Chatraw",
+  "slug": "joshua-d-chatraw",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Joshua Harris",
+  "slug": "joshua-harris",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Josiah Grauman",
+  "slug": "josiah-grauman",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Josias Garcia",
+  "slug": "josias-garcia",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Josue Barrios",
+  "slug": "josue-barrios",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Josué Pineda Dale",
+  "slug": "josue-pineda-dale",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Josué Valdez Vargas",
+  "slug": "josue-valdez-vargas",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Josue Yrion",
+  "slug": "josue-yrion",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "JovenesAPM",
+  "slug": "jovenesapm",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Joy Dawson",
+  "slug": "joy-dawson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Joyce Meyer",
+  "slug": "joyce-meyer",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Juan Antonio Monroy Martinez",
+  "slug": "juan-antonio-monroy-martinez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Juan Antonio Robles",
+  "slug": "juan-antonio-robles",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Juan C. de la Cruz",
+  "slug": "juan-c-de-la-cruz",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Juan José Ayán (Calvo)",
+  "slug": "juan-jose-ayan-calvo",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Juan Martinez",
+  "slug": "juan-martinez",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Juan R. Cruz",
+  "slug": "juan-r-cruz",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Juan Sanchez",
+  "slug": "juan-sanchez",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Juan Valdes",
+  "slug": "juan-valdes",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Juan Varela",
+  "slug": "juan-varela",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Juan Wagenveld",
+  "slug": "juan-wagenveld",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Judy Brown",
+  "slug": "judy-brown",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Juli Slattery",
+  "slug": "juli-slattery",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Julia Bonillo",
+  "slug": "julia-bonillo",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Julio Cesar Benitez",
+  "slug": "julio-cesar-benitez",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "June Hunt",
+  "slug": "june-hunt",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Justin A. Irving",
+  "slug": "justin-a-irving",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Justin Burkholder",
+  "slug": "justin-burkholder",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Justin Buzzard",
+  "slug": "justin-buzzard",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Justo Anderson",
+  "slug": "justo-anderson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Justo L. Gonzalez",
+  "slug": "justo-l-gonzalez",
+  "descripcion": "",
+  "libros": 11
+ },
+ {
+  "nombre": "Justyn Terry",
+  "slug": "justyn-terry",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "K. A. Kitchen",
+  "slug": "k-a-kitchen",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Kara Powell",
+  "slug": "kara-powell",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Karen Lacota",
+  "slug": "karen-lacota",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Karen Myers",
+  "slug": "karen-myers",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Karen Quiroz",
+  "slug": "karen-quiroz",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Kari Clewett",
+  "slug": "kari-clewett",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Kathryn Kuhlman",
+  "slug": "kathryn-kuhlman",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Keila Ochoa Harris",
+  "slug": "keila-ochoa-harris",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Keith Phillips",
+  "slug": "keith-phillips",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Kelly Spyker",
+  "slug": "kelly-spyker",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ken Anderson",
+  "slug": "ken-anderson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ken Davis",
+  "slug": "ken-davis",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ken Hemphill",
+  "slug": "ken-hemphill",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ken Mbugua",
+  "slug": "ken-mbugua",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ken Sande",
+  "slug": "ken-sande",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Kendell H. Easley",
+  "slug": "kendell-h-easley",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Kenneth Boa",
+  "slug": "kenneth-boa",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Kenneth E. Bailey",
+  "slug": "kenneth-e-bailey",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Kenneth E. Hagin",
+  "slug": "kenneth-e-hagin",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Kenneth L. Gentry Jr.",
+  "slug": "kenneth-l-gentry-jr",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Kent Hughes",
+  "slug": "kent-hughes",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Kenton C. Anderson",
+  "slug": "kenton-c-anderson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Kerry Clarensau",
+  "slug": "kerry-clarensau",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Kevin Deyoung",
+  "slug": "kevin-deyoung",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Kevin G. Harney",
+  "slug": "kevin-g-harney",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Kevin J. Vanhoozer",
+  "slug": "kevin-j-vanhoozer",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Kevin Leman",
+  "slug": "kevin-leman",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Khaled Anatolios",
+  "slug": "khaled-anatolios",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Kharol Joseph",
+  "slug": "kharol-joseph",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Kike Torres",
+  "slug": "kike-torres",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Kittim Silva",
+  "slug": "kittim-silva",
+  "descripcion": "",
+  "libros": 6
+ },
+ {
+  "nombre": "Kris Lundgaard",
+  "slug": "kris-lundgaard",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Kristen Clark",
+  "slug": "kristen-clark",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Kristen Hendricks",
+  "slug": "kristen-hendricks",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Kyle Idleman",
+  "slug": "kyle-idleman",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Kyle M. Yates",
+  "slug": "kyle-m-yates",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "L. Scott Kellum",
+  "slug": "l-scott-kellum",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Lais Oliveira",
+  "slug": "lais-oliveira",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Larry A. Nichols",
+  "slug": "larry-a-nichols",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Larry Burkett",
+  "slug": "larry-burkett",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Larry Crabb",
+  "slug": "larry-crabb",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Larry D. Pate",
+  "slug": "larry-d-pate",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Larry E. McCall",
+  "slug": "larry-e-mccall",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Larry Lea",
+  "slug": "larry-lea",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Larry Osborne",
+  "slug": "larry-osborne",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Larry Skrant",
+  "slug": "larry-skrant",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Laura González de Chávez",
+  "slug": "laura-gonzalez-de-chavez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Laura Wifler",
+  "slug": "laura-wifler",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Lawrence O. Richards",
+  "slug": "lawrence-o-richards",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Leadership Min Worldwide",
+  "slug": "leadership-min-worldwide",
+  "descripcion": "",
+  "libros": 11
+ },
+ {
+  "nombre": "Lee Gatiss",
+  "slug": "lee-gatiss",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Lee Martin McDonald",
+  "slug": "lee-martin-mcdonald",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Lee Strobel",
+  "slug": "lee-strobel",
+  "descripcion": "",
+  "libros": 11
+ },
+ {
+  "nombre": "Leighton C. Flowers",
+  "slug": "leighton-c-flowers",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Leland Ryken",
+  "slug": "leland-ryken",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Leon Morris",
+  "slug": "leon-morris",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Leon Uris",
+  "slug": "leon-uris",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Leonard Ravenhill",
+  "slug": "leonard-ravenhill",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Leonardo Boff",
+  "slug": "leonardo-boff",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Leopoldo Orellana A.",
+  "slug": "leopoldo-orellana-a",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "LeRoy Eims",
+  "slug": "leroy-eims",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Leroy Ford",
+  "slug": "leroy-ford",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Les Christie",
+  "slug": "les-christie",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Les Parrott",
+  "slug": "les-parrott",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Les Thompson",
+  "slug": "les-thompson",
+  "descripcion": "",
+  "libros": 7
+ },
+ {
+  "nombre": "Leslie Parrott",
+  "slug": "leslie-parrott",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Leslie Vernick",
+  "slug": "leslie-vernick",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Levi Lusko",
+  "slug": "levi-lusko",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Lewis Sperry Chafer",
+  "slug": "lewis-sperry-chafer",
+  "descripcion": "",
+  "libros": 6
+ },
+ {
+  "nombre": "Liao Yiwu",
+  "slug": "liao-yiwu",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Liber Aguilar",
+  "slug": "liber-aguilar",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Life Church",
+  "slug": "life-church",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Linda Dillow",
+  "slug": "linda-dillow",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Lis Milland",
+  "slug": "lis-milland",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Lisa Bevere",
+  "slug": "lisa-bevere",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Lise Bourbeau",
+  "slug": "lise-bourbeau",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Lisney de Font",
+  "slug": "lisney-de-font",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Literature And Teaching Ministries",
+  "slug": "literature-and-teaching-ministries",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Liz Curtis Higgs",
+  "slug": "liz-curtis-higgs",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Lockman Foundation",
+  "slug": "lockman-foundation",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Logos",
+  "slug": "logos",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Lois Tverberg",
+  "slug": "lois-tverberg",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Loraine Boettner",
+  "slug": "loraine-boettner",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Loren Cunnincham",
+  "slug": "loren-cunnincham",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Lorena Peterson",
+  "slug": "lorena-peterson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Lorraine Pintus",
+  "slug": "lorraine-pintus",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Lou Priolo",
+  "slug": "lou-priolo",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Louie Giglio",
+  "slug": "louie-giglio",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Louis Berkhof",
+  "slug": "louis-berkhof",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Love God Greatly",
+  "slug": "love-god-greatly",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Lucas Aleman",
+  "slug": "lucas-aleman",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Lucas Leys",
+  "slug": "lucas-leys",
+  "descripcion": "",
+  "libros": 7
+ },
+ {
+  "nombre": "Lucas Magnin",
+  "slug": "lucas-magnin",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Lucas Marin",
+  "slug": "lucas-marin",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Lucille Lavender",
+  "slug": "lucille-lavender",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Lucretia B. Yaghjian",
+  "slug": "lucretia-b-yaghjian",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Luiciano Jaramillo Cardenas",
+  "slug": "luiciano-jaramillo-cardenas",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Luis Alonso Schökel",
+  "slug": "luis-alonso-schokel",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Luis Angel Diaz-Pabon",
+  "slug": "luis-angel-diaz-pabon",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Luis Castañeda",
+  "slug": "luis-castaneda",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Luis David Marin",
+  "slug": "luis-david-marin",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Luis de Miguel",
+  "slug": "luis-de-miguel",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Luis Lopez",
+  "slug": "luis-lopez",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Luis M. Contreras",
+  "slug": "luis-m-contreras",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Luis Méndez",
+  "slug": "luis-mendez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Luis Palau",
+  "slug": "luis-palau",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Luis Rojas Marcos",
+  "slug": "luis-rojas-marcos",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Luisa Jeter de Walker",
+  "slug": "luisa-jeter-de-walker",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Lydia Brownback",
+  "slug": "lydia-brownback",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Lyle A. Thompson",
+  "slug": "lyle-a-thompson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Lysa Terkeurst",
+  "slug": "lysa-terkeurst",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Magie de Cano",
+  "slug": "magie-de-cano",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Maija Nyman",
+  "slug": "maija-nyman",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Majo Solis",
+  "slug": "majo-solis",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Makoto Fujimura",
+  "slug": "makoto-fujimura",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Manfred Svensson",
+  "slug": "manfred-svensson",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Manfred T. Brauch",
+  "slug": "manfred-t-brauch",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Marcel Ponton",
+  "slug": "marcel-ponton",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Marcelo Márquez",
+  "slug": "marcelo-marquez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Marcelo Wall",
+  "slug": "marcelo-wall",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Marcos Antonio Ramos",
+  "slug": "marcos-antonio-ramos",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Marcos Brunet",
+  "slug": "marcos-brunet",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Marcos Witt",
+  "slug": "marcos-witt",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "María Belen Brezmes Alonso",
+  "slug": "maria-belen-brezmes-alonso",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "María Mercedes Belli",
+  "slug": "maria-mercedes-belli",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Mariam Neff",
+  "slug": "mariam-neff",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Mariano Sennewald",
+  "slug": "mariano-sennewald",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Marilyn Jensen",
+  "slug": "marilyn-jensen",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Mario Cely",
+  "slug": "mario-cely",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Mario Escobar",
+  "slug": "mario-escobar",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Mario Fumero",
+  "slug": "mario-fumero",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Mario Llerena",
+  "slug": "mario-llerena",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Mario Vega",
+  "slug": "mario-vega",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Maritza Moya Noriega",
+  "slug": "maritza-moya-noriega",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Mark Batterson",
+  "slug": "mark-batterson",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Mark Branson",
+  "slug": "mark-branson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Mark Clark",
+  "slug": "mark-clark",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Mark Dever",
+  "slug": "mark-dever",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Mark Henry",
+  "slug": "mark-henry",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Mark Hitchcock",
+  "slug": "mark-hitchcock",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Mark Jones",
+  "slug": "mark-jones",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Mark Laaser",
+  "slug": "mark-laaser",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Mark Mittelberg",
+  "slug": "mark-mittelberg",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Mark R. McMinn",
+  "slug": "mark-r-mcminn",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Mark Sayers",
+  "slug": "mark-sayers",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Mark Vroegop",
+  "slug": "mark-vroegop",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Marlene LeFever",
+  "slug": "marlene-lefever",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Marshall Segal",
+  "slug": "marshall-segal",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Marshall Shelley",
+  "slug": "marshall-shelley",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Martha Peace",
+  "slug": "martha-peace",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Martin Bobgan",
+  "slug": "martin-bobgan",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Martin Hengel",
+  "slug": "martin-hengel",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Martin Lutero",
+  "slug": "martin-lutero",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Martin Manser",
+  "slug": "martin-manser",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Martin Oren",
+  "slug": "martin-oren",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Martin Stendal",
+  "slug": "martin-stendal",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Martyn Lloyd-Jones",
+  "slug": "martyn-lloyd-jones",
+  "descripcion": "",
+  "libros": 13
+ },
+ {
+  "nombre": "Marvin Paredes",
+  "slug": "marvin-paredes",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Mary A. Kassian",
+  "slug": "mary-a-kassian",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Mary Ann-Cox",
+  "slug": "mary-ann-cox",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Mary Beeke",
+  "slug": "mary-beeke",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Mathew Flannagan",
+  "slug": "mathew-flannagan",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Matt Chandler",
+  "slug": "matt-chandler",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Matt Schmucker",
+  "slug": "matt-schmucker",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Matthew Barrett",
+  "slug": "matthew-barrett",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Matthew Henry",
+  "slug": "matthew-henry",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Matthew Levering",
+  "slug": "matthew-levering",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Matthew Mead",
+  "slug": "matthew-mead",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Mauricio de Jiménez",
+  "slug": "mauricio-de-jimenez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Max Anders",
+  "slug": "max-anders",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Max Lucado",
+  "slug": "max-lucado",
+  "descripcion": "",
+  "libros": 40
+ },
+ {
+  "nombre": "Mel Tari",
+  "slug": "mel-tari",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Melvin L. Hodges",
+  "slug": "melvin-l-hodges",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Mez McConnell",
+  "slug": "mez-mcconnell",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Michael Catt",
+  "slug": "michael-catt",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Michael F. Bird",
+  "slug": "michael-f-bird",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Michael G. Brown",
+  "slug": "michael-g-brown",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Michael Green",
+  "slug": "michael-green",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Michael J. Anthony",
+  "slug": "michael-j-anthony",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Michael J. Vlach",
+  "slug": "michael-j-vlach",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Michael L. Brown",
+  "slug": "michael-l-brown",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Michael Lawrence",
+  "slug": "michael-lawrence",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Michael Maura",
+  "slug": "michael-maura",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Michael Pearl",
+  "slug": "michael-pearl",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Michael Reeves",
+  "slug": "michael-reeves",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Michael S. Heiser",
+  "slug": "michael-s-heiser",
+  "descripcion": "",
+  "libros": 7
+ },
+ {
+  "nombre": "Michael W. Goheen",
+  "slug": "michael-w-goheen",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Michael Wells",
+  "slug": "michael-wells",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Michael Wilkins",
+  "slug": "michael-wilkins",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Michael Youssef",
+  "slug": "michael-youssef",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Michelle Espinoza de Mejia",
+  "slug": "michelle-espinoza-de-mejia",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Michelle Kelso Kafer",
+  "slug": "michelle-kelso-kafer",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Miguel Angel Nuñez",
+  "slug": "miguel-angel-nunez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Miguel Ángel Torres Gallardo",
+  "slug": "miguel-angel-torres-gallardo",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Miguel Contreras",
+  "slug": "miguel-contreras",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Miguel Núñez",
+  "slug": "miguel-nunez",
+  "descripcion": "",
+  "libros": 17
+ },
+ {
+  "nombre": "Miguel Perlado",
+  "slug": "miguel-perlado",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Mike Fabarez",
+  "slug": "mike-fabarez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Mike Mazzalongo",
+  "slug": "mike-mazzalongo",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Mike McKinley",
+  "slug": "mike-mckinley",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Mike Novothy",
+  "slug": "mike-novothy",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Mike Tucker",
+  "slug": "mike-tucker",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Miles V. Van Pelt",
+  "slug": "miles-v-van-pelt",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Millard J. Erickson",
+  "slug": "millard-j-erickson",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Miroslav Volf",
+  "slug": "miroslav-volf",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Mithu M. Sanyal",
+  "slug": "mithu-m-sanyal",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Moisés Chávez",
+  "slug": "moises-chavez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Monica Diaz",
+  "slug": "monica-diaz",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Monika Kustra",
+  "slug": "monika-kustra",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Muriel L. Cook",
+  "slug": "muriel-l-cook",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Murray J. Harris",
+  "slug": "murray-j-harris",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Myer Pearlman",
+  "slug": "myer-pearlman",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Myles Munroe",
+  "slug": "myles-munroe",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "N. T. Wright",
+  "slug": "n-t-wright",
+  "descripcion": "",
+  "libros": 5
+ },
+ {
+  "nombre": "Nabeel Qureshi",
+  "slug": "nabeel-qureshi",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Nadya Williams",
+  "slug": "nadya-williams",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Nancy C. Anderson",
+  "slug": "nancy-c-anderson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Nancy DeMoss Wolgemuth",
+  "slug": "nancy-demoss-wolgemuth",
+  "descripcion": "",
+  "libros": 26
+ },
+ {
+  "nombre": "Nancy Guthrie",
+  "slug": "nancy-guthrie",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Nancy Pearcey",
+  "slug": "nancy-pearcey",
+  "descripcion": "",
+  "libros": 5
+ },
+ {
+  "nombre": "Nancy Van Pelt",
+  "slug": "nancy-van-pelt",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Nathan Busenitz",
+  "slug": "nathan-busenitz",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Nathan Díaz",
+  "slug": "nathan-diaz",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Nathan Knight",
+  "slug": "nathan-knight",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Nathaniel Van Cleave",
+  "slug": "nathaniel-van-cleave",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Neale Donald Walsch",
+  "slug": "neale-donald-walsch",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Neil Asher Silberman",
+  "slug": "neil-asher-silberman",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Neil B. Wiseman",
+  "slug": "neil-b-wiseman",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Neil T. Anderson",
+  "slug": "neil-t-anderson",
+  "descripcion": "",
+  "libros": 8
+ },
+ {
+  "nombre": "Nestle Aland",
+  "slug": "nestle-aland",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Nestor Moreno",
+  "slug": "nestor-moreno",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Netta Kemp de Money",
+  "slug": "netta-kemp-de-money",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Nicholas Perrin",
+  "slug": "nicholas-perrin",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Nicki Koziarz",
+  "slug": "nicki-koziarz",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Nicky Cruz",
+  "slug": "nicky-cruz",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Nicolás Tranchini",
+  "slug": "nicolas-tranchini",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Nöel Piper",
+  "slug": "noel-piper",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Norma Pinzon",
+  "slug": "norma-pinzon",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Norman L. Geisler",
+  "slug": "norman-l-geisler",
+  "descripcion": "",
+  "libros": 8
+ },
+ {
+  "nombre": "Norman Wright",
+  "slug": "norman-wright",
+  "descripcion": "",
+  "libros": 6
+ },
+ {
+  "nombre": "O. J. Gibson",
+  "slug": "o-j-gibson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Odette Armaza",
+  "slug": "odette-armaza",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Odile Wattel",
+  "slug": "odile-wattel",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Omayra Font",
+  "slug": "omayra-font",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Orlando Boyer",
+  "slug": "orlando-boyer",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Os Guinness",
+  "slug": "os-guinness",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Oscar Garcia-Johnson",
+  "slug": "oscar-garcia-johnson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Osias Segura Guzman",
+  "slug": "osias-segura-guzman",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Oswald D. Chambers",
+  "slug": "oswald-d-chambers",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Oswald J. Smith",
+  "slug": "oswald-j-smith",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Otto Sanchez",
+  "slug": "otto-sanchez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Pablo A. Deiros",
+  "slug": "pablo-a-deiros",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Pablo A. Jimenez",
+  "slug": "pablo-a-jimenez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Pablo Esquivel",
+  "slug": "pablo-esquivel",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Pablo Hoff",
+  "slug": "pablo-hoff",
+  "descripcion": "",
+  "libros": 7
+ },
+ {
+  "nombre": "Pablo Martinez Vila",
+  "slug": "pablo-martinez-vila",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Pablo Marzilli",
+  "slug": "pablo-marzilli",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Pablo Muñoz Iturrieta",
+  "slug": "pablo-munoz-iturrieta",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Pablo Zamora Calvo",
+  "slug": "pablo-zamora-calvo",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Pam Morrison",
+  "slug": "pam-morrison",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Pamela L. McQuade",
+  "slug": "pamela-l-mcquade",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Panayotis Coutsoumpos",
+  "slug": "panayotis-coutsoumpos",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Paolo Lacota",
+  "slug": "paolo-lacota",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Patricia Namnun",
+  "slug": "patricia-namnun",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Patrick Fairbaira",
+  "slug": "patrick-fairbaira",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Patrick Fairbairn DD.",
+  "slug": "patrick-fairbairn-dd",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Patrick Morley",
+  "slug": "patrick-morley",
+  "descripcion": "",
+  "libros": 5
+ },
+ {
+  "nombre": "Paty Namnum",
+  "slug": "paty-namnum",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Pau Figueras Pala",
+  "slug": "pau-figueras-pala",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Paul Copan",
+  "slug": "paul-copan",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Paul D. Feinberg",
+  "slug": "paul-d-feinberg",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Paul David Tripp",
+  "slug": "paul-david-tripp",
+  "descripcion": "",
+  "libros": 17
+ },
+ {
+  "nombre": "Paul Davies",
+  "slug": "paul-davies",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Paul E. Billheimer",
+  "slug": "paul-e-billheimer",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Paul Enns",
+  "slug": "paul-enns",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Paul G. Caram",
+  "slug": "paul-g-caram",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Paul Joüon",
+  "slug": "paul-jouon",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Paul Lawrence",
+  "slug": "paul-lawrence",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Paul Morris",
+  "slug": "paul-morris",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Paul N. Benware",
+  "slug": "paul-n-benware",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Paul Rhodes Eddy",
+  "slug": "paul-rhodes-eddy",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Paul Tautges",
+  "slug": "paul-tautges",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Paul Tournier",
+  "slug": "paul-tournier",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Paul Washer",
+  "slug": "paul-washer",
+  "descripcion": "",
+  "libros": 6
+ },
+ {
+  "nombre": "Paul White",
+  "slug": "paul-white",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Pedro Alamo Carrasco",
+  "slug": "pedro-alamo-carrasco",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Pedro Fuentes",
+  "slug": "pedro-fuentes",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Pepe Mendoza",
+  "slug": "pepe-mendoza",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Peter A. Lillback",
+  "slug": "peter-a-lillback",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Peter H. Davids",
+  "slug": "peter-h-davids",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Peter James Putney",
+  "slug": "peter-james-putney",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Peter Jones",
+  "slug": "peter-jones",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Peter Kreeft",
+  "slug": "peter-kreeft",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Peter Lüling",
+  "slug": "peter-luling",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Peter Scazzero",
+  "slug": "peter-scazzero",
+  "descripcion": "",
+  "libros": 6
+ },
+ {
+  "nombre": "Peter W. Stoner",
+  "slug": "peter-w-stoner",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Peter Wagner",
+  "slug": "peter-wagner",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Phil A. Newton",
+  "slug": "phil-a-newton",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Phil Davis",
+  "slug": "phil-davis",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Philip W. Comfort",
+  "slug": "philip-w-comfort",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Philip Wingeier-Rayo",
+  "slug": "philip-wingeier-rayo",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Philip Yancey",
+  "slug": "philip-yancey",
+  "descripcion": "",
+  "libros": 8
+ },
+ {
+  "nombre": "Philipp Vielhauer",
+  "slug": "philipp-vielhauer",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Phillip Cary",
+  "slug": "phillip-cary",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Pierangelo Sequeri",
+  "slug": "pierangelo-sequeri",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Pius-Ramón Tragan",
+  "slug": "pius-ramon-tragan",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Priscilla Shirer",
+  "slug": "priscilla-shirer",
+  "descripcion": "",
+  "libros": 5
+ },
+ {
+  "nombre": "Publicaciones Faro de Gracia",
+  "slug": "publicaciones-faro-de-gracia",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Quin Sherrer",
+  "slug": "quin-sherrer",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "R. A. Torrey",
+  "slug": "r-a-torrey",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "R. Albert Mohler",
+  "slug": "r-albert-mohler",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "R. Alberto Altina",
+  "slug": "r-alberto-altina",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "R. C. Sproul",
+  "slug": "r-c-sproul",
+  "descripcion": "",
+  "libros": 17
+ },
+ {
+  "nombre": "R. Estaban Montilla",
+  "slug": "r-estaban-montilla",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "R. Larry Overstreet",
+  "slug": "r-larry-overstreet",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "R. T. Kendall",
+  "slug": "r-t-kendall",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Rab Dan ben Avraham",
+  "slug": "rab-dan-ben-avraham",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Rafael A. Serrano",
+  "slug": "rafael-a-serrano",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Rafael Aguirre Monasterio",
+  "slug": "rafael-aguirre-monasterio",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Ralph Earle",
+  "slug": "ralph-earle",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ralph Gower",
+  "slug": "ralph-gower",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ralph Martin",
+  "slug": "ralph-martin",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ralph P. Martin",
+  "slug": "ralph-p-martin",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ralph Riggs",
+  "slug": "ralph-riggs",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ralph W. Neighbour",
+  "slug": "ralph-w-neighbour",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ralph Williams",
+  "slug": "ralph-williams",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Randy Alcorn",
+  "slug": "randy-alcorn",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Randy Frazee",
+  "slug": "randy-frazee",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Raúl Ernesto Salas Silva",
+  "slug": "raul-ernesto-salas-silva",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Raul Ferrero",
+  "slug": "raul-ferrero",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Raul Zaldivar",
+  "slug": "raul-zaldivar",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Ravi Zacharias",
+  "slug": "ravi-zacharias",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ray Comfort",
+  "slug": "ray-comfort",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ray Ortlund",
+  "slug": "ray-ortlund",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Rebecca Manley Pippert",
+  "slug": "rebecca-manley-pippert",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Rebecca McLaughlin",
+  "slug": "rebecca-mclaughlin",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Rebekah Merkle",
+  "slug": "rebekah-merkle",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Reggie Joyner",
+  "slug": "reggie-joyner",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Reinhard Bonnke",
+  "slug": "reinhard-bonnke",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Rey Matos",
+  "slug": "rey-matos",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Rhoda de Cumming",
+  "slug": "rhoda-de-cumming",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ricardo Crane",
+  "slug": "ricardo-crane",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ricardo Ibáñez",
+  "slug": "ricardo-ibanez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Rice Broocks",
+  "slug": "rice-broocks",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Rich Wilkerson",
+  "slug": "rich-wilkerson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Richard B. Gaffin Jr.",
+  "slug": "richard-b-gaffin-jr",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Richard B. Ramsay",
+  "slug": "richard-b-ramsay",
+  "descripcion": "",
+  "libros": 5
+ },
+ {
+  "nombre": "Richard Barcellos",
+  "slug": "richard-barcellos",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Richard Bauckham",
+  "slug": "richard-bauckham",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Richard Baxter",
+  "slug": "richard-baxter",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Richard Bennett",
+  "slug": "richard-bennett",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Richard Benson",
+  "slug": "richard-benson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Richard Blackaby",
+  "slug": "richard-blackaby",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Richard Chenevix Trench",
+  "slug": "richard-chenevix-trench",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Richard Coekin",
+  "slug": "richard-coekin",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Richard Cohen",
+  "slug": "richard-cohen",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Richard D. Phillips",
+  "slug": "richard-d-phillips",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Richard J. Foster",
+  "slug": "richard-j-foster",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Richard L. Pratt Jr.",
+  "slug": "richard-l-pratt-jr",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Richard M. Cunningham",
+  "slug": "richard-m-cunningham",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Richard Steele",
+  "slug": "richard-steele",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Richard Wurmbrand",
+  "slug": "richard-wurmbrand",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Richards O. Lawrence",
+  "slug": "richards-o-lawrence",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Rick C. Howard",
+  "slug": "rick-c-howard",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Rick Jones",
+  "slug": "rick-jones",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Rick Joyner",
+  "slug": "rick-joyner",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Rick Warren",
+  "slug": "rick-warren",
+  "descripcion": "",
+  "libros": 5
+ },
+ {
+  "nombre": "Rigoberto Galvez",
+  "slug": "rigoberto-galvez",
+  "descripcion": "",
+  "libros": 5
+ },
+ {
+  "nombre": "Rigoberto Hidalgo",
+  "slug": "rigoberto-hidalgo",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Rob Haskell",
+  "slug": "rob-haskell",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Rob Hoskins",
+  "slug": "rob-hoskins",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Robert A. J. Gagnon",
+  "slug": "robert-a-j-gagnon",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Robert Banks",
+  "slug": "robert-banks",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Robert Barriger",
+  "slug": "robert-barriger",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Robert C. Roberts",
+  "slug": "robert-c-roberts",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Robert D. Jones",
+  "slug": "robert-d-jones",
+  "descripcion": "",
+  "libros": 6
+ },
+ {
+  "nombre": "Robert E. Coleman",
+  "slug": "robert-e-coleman",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Robert G. Clouse",
+  "slug": "robert-g-clouse",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Robert Green",
+  "slug": "robert-green",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Robert H. Mounce",
+  "slug": "robert-h-mounce",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Robert H. Stein",
+  "slug": "robert-h-stein",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Robert J. Morgan",
+  "slug": "robert-j-morgan",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Robert L. Peterson",
+  "slug": "robert-l-peterson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Robert L. Plummer",
+  "slug": "robert-l-plummer",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Robert L. Thomas",
+  "slug": "robert-l-thomas",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Robert M. Bowman",
+  "slug": "robert-m-bowman",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Robert P. Menzies",
+  "slug": "robert-p-menzies",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Robert S. McGee",
+  "slug": "robert-s-mcgee",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Robert Shank",
+  "slug": "robert-shank",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Robert Spencer",
+  "slug": "robert-spencer",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Robert Wolgemuth",
+  "slug": "robert-wolgemuth",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Roberto Azzati",
+  "slug": "roberto-azzati",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Roberto Hanna",
+  "slug": "roberto-hanna",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Roberto Tinoco",
+  "slug": "roberto-tinoco",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Roberts Liardon",
+  "slug": "roberts-liardon",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Robin Johnston",
+  "slug": "robin-johnston",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Rodney Stark",
+  "slug": "rodney-stark",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Rogelio Archilla",
+  "slug": "rogelio-archilla",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Roger E. Olson",
+  "slug": "roger-e-olson",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Roger Ellsworth",
+  "slug": "roger-ellsworth",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Roger Stronstad",
+  "slug": "roger-stronstad",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Roland Buck",
+  "slug": "roland-buck",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ron Citlau",
+  "slug": "ron-citlau",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ron Hawkins",
+  "slug": "ron-hawkins",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ron McIntosh",
+  "slug": "ron-mcintosh",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Ron Rhodes",
+  "slug": "ron-rhodes",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Ronald H. Nash",
+  "slug": "ronald-h-nash",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ronni Kurtz",
+  "slug": "ronni-kurtz",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ronny Oliveira",
+  "slug": "ronny-oliveira",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Rose Publishing",
+  "slug": "rose-publishing",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Ross Anderson",
+  "slug": "ross-anderson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Roy A. Clouser",
+  "slug": "roy-a-clouser",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Roy Hession",
+  "slug": "roy-hession",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ruben Bernal Pavon",
+  "slug": "ruben-bernal-pavon",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ruben Gil",
+  "slug": "ruben-gil",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ruben Gomez",
+  "slug": "ruben-gomez",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Ruben Rodriguez",
+  "slug": "ruben-rodriguez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ruben Zimmermann",
+  "slug": "ruben-zimmermann",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Russell Moore",
+  "slug": "russell-moore",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Russell S. Woodbridge",
+  "slug": "russell-s-woodbridge",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ruth Ost de Martinez",
+  "slug": "ruth-ost-de-martinez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ryan Fullerton",
+  "slug": "ryan-fullerton",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ryan Holiday",
+  "slug": "ryan-holiday",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ryan M. McGraw",
+  "slug": "ryan-m-mcgraw",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "S. Zambrano",
+  "slug": "s-zambrano",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Sabina Wurmbrand",
+  "slug": "sabina-wurmbrand",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Sal Terrae",
+  "slug": "sal-terrae",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Sally Lloyd-Jones",
+  "slug": "sally-lloyd-jones",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Sally Michael",
+  "slug": "sally-michael",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Salomón Michán",
+  "slug": "salomon-michan",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Salvador Dellutri",
+  "slug": "salvador-dellutri",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Sam Allberry",
+  "slug": "sam-allberry",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Samuel Bolton",
+  "slug": "samuel-bolton",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Samuel D. Renihan",
+  "slug": "samuel-d-renihan",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Samuel E. Waldron",
+  "slug": "samuel-e-waldron",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Samuel Escobar",
+  "slug": "samuel-escobar",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Samuel J. Schultz",
+  "slug": "samuel-j-schultz",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Samuel Pagan",
+  "slug": "samuel-pagan",
+  "descripcion": "",
+  "libros": 18
+ },
+ {
+  "nombre": "Samuel Perez Millos",
+  "slug": "samuel-perez-millos",
+  "descripcion": "",
+  "libros": 25
+ },
+ {
+  "nombre": "Samuel R. Chand",
+  "slug": "samuel-r-chand",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Samuel Rodriguez",
+  "slug": "samuel-rodriguez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Samuel Vila",
+  "slug": "samuel-vila",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Samuel Whitefield",
+  "slug": "samuel-whitefield",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Sandra Elizabeth Núñez",
+  "slug": "sandra-elizabeth-nunez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Sandra Riveros",
+  "slug": "sandra-riveros",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Santiago Montaño",
+  "slug": "santiago-montano",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Sarah Young",
+  "slug": "sarah-young",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Scarlet Hiltibidal",
+  "slug": "scarlet-hiltibidal",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Scott Aniol",
+  "slug": "scott-aniol",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Scott T. Brown",
+  "slug": "scott-t-brown",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Sean McDowell",
+  "slug": "sean-mcdowell",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Sebastian Andres Golluscio",
+  "slug": "sebastian-andres-golluscio",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Sebastian Franz",
+  "slug": "sebastian-franz",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Sérgio Franco y Anderson Paz",
+  "slug": "sergio-franco-y-anderson-paz",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Sergio Valerga",
+  "slug": "sergio-valerga",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Shannon Ethridge",
+  "slug": "shannon-ethridge",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Shannon Popkin",
+  "slug": "shannon-popkin",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Sharon Dirckx",
+  "slug": "sharon-dirckx",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Sharon Jaynes",
+  "slug": "sharon-jaynes",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Sharon W. Betters",
+  "slug": "sharon-w-betters",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Shaunti Feldhahn",
+  "slug": "shaunti-feldhahn",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Shawn Smucker",
+  "slug": "shawn-smucker",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Shealtiel Duran Badillo",
+  "slug": "shealtiel-duran-badillo",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Sheila Walsh",
+  "slug": "sheila-walsh",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Sheri Rose Shepherd",
+  "slug": "sheri-rose-shepherd",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Sidney Greidanus",
+  "slug": "sidney-greidanus",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Simon Edwards",
+  "slug": "simon-edwards",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Simon Sinek",
+  "slug": "simon-sinek",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Sinclair B. Ferguson",
+  "slug": "sinclair-b-ferguson",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Sixto Porras",
+  "slug": "sixto-porras",
+  "descripcion": "",
+  "libros": 6
+ },
+ {
+  "nombre": "Skip Heitzing",
+  "slug": "skip-heitzing",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Sociedades Biblicas",
+  "slug": "sociedades-biblicas",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Soren Kierkegaard",
+  "slug": "soren-kierkegaard",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Stan Reeves",
+  "slug": "stan-reeves",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Stanley C. Baldwin",
+  "slug": "stanley-c-baldwin",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Stanley M. Horton",
+  "slug": "stanley-m-horton",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Stasi Eldredge",
+  "slug": "stasi-eldredge",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Stephanie Jeffs",
+  "slug": "stephanie-jeffs",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Stephen Arterburn",
+  "slug": "stephen-arterburn",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Stephen Backhouse",
+  "slug": "stephen-backhouse",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Stephen Charles Mott",
+  "slug": "stephen-charles-mott",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Stephen F. Olford",
+  "slug": "stephen-f-olford",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Stephen J. Shoemaker",
+  "slug": "stephen-j-shoemaker",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Stephen J. Wellum",
+  "slug": "stephen-j-wellum",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Stephen Kendrick",
+  "slug": "stephen-kendrick",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Stephen M. Miller",
+  "slug": "stephen-m-miller",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Stephen Miller",
+  "slug": "stephen-miller",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Stephen R. Covey",
+  "slug": "stephen-r-covey",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Stephen Smallman",
+  "slug": "stephen-smallman",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Stephen T. Um",
+  "slug": "stephen-t-um",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Stephen Viars",
+  "slug": "stephen-viars",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Steve Carter",
+  "slug": "steve-carter",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Steve Stephens",
+  "slug": "steve-stephens",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Steven Gladen",
+  "slug": "steven-gladen",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Steven J. Duby",
+  "slug": "steven-j-duby",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Steven J. Lawson",
+  "slug": "steven-j-lawson",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Steven Morales",
+  "slug": "steven-morales",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Stormie Omartian",
+  "slug": "stormie-omartian",
+  "descripcion": "",
+  "libros": 8
+ },
+ {
+  "nombre": "Stuart Olyott",
+  "slug": "stuart-olyott",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Stuart Scott",
+  "slug": "stuart-scott",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Sugel Michelen",
+  "slug": "sugel-michelen",
+  "descripcion": "Libros de Sugel Michelen",
+  "libros": 5
+ },
+ {
+  "nombre": "Susan hunt",
+  "slug": "susan-hunt",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Suzanne Stabile",
+  "slug": "suzanne-stabile",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "T. D. Jakes",
+  "slug": "t-d-jakes",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "T. Desmond Alexander",
+  "slug": "t-desmond-alexander",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "T. G. Morrow",
+  "slug": "t-g-morrow",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "T. L. Osborn",
+  "slug": "t-l-osborn",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "T. W. Hunt",
+  "slug": "t-w-hunt",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Tasha D. Chapman",
+  "slug": "tasha-d-chapman",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ted Turnau",
+  "slug": "ted-turnau",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Ted W. Engstrom",
+  "slug": "ted-w-engstrom",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Tedd Tripp",
+  "slug": "tedd-tripp",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Tertuliano",
+  "slug": "tertuliano",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Theo G. Donner",
+  "slug": "theo-g-donner",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Thielman Jans van Braght",
+  "slug": "thielman-jans-van-braght",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Thom S. Rainer",
+  "slug": "thom-s-rainer",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Thomas Brooks",
+  "slug": "thomas-brooks",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Thomas E. Schmidt",
+  "slug": "thomas-e-schmidt",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Thomas Goodwin",
+  "slug": "thomas-goodwin",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Thomas H. McCall",
+  "slug": "thomas-h-mccall",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Thomas Ice",
+  "slug": "thomas-ice",
+  "descripcion": "",
+  "libros": 9
+ },
+ {
+  "nombre": "Thomas K. Ascol",
+  "slug": "thomas-k-ascol",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Thomas Nelson",
+  "slug": "thomas-nelson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Thomas Scott",
+  "slug": "thomas-scott",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Thomas Watson",
+  "slug": "thomas-watson",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Tim Challies",
+  "slug": "tim-challies",
+  "descripcion": "",
+  "libros": 8
+ },
+ {
+  "nombre": "Tim Chester",
+  "slug": "tim-chester",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Tim Clinton",
+  "slug": "tim-clinton",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Tim Crosby",
+  "slug": "tim-crosby",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Tim Koster",
+  "slug": "tim-koster",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Tim Lahaye",
+  "slug": "tim-lahaye",
+  "descripcion": "",
+  "libros": 10
+ },
+ {
+  "nombre": "Tim Stanfford",
+  "slug": "tim-stanfford",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Timothy Demy",
+  "slug": "timothy-demy",
+  "descripcion": "",
+  "libros": 9
+ },
+ {
+  "nombre": "Timothy Keller",
+  "slug": "timothy-keller",
+  "descripcion": "",
+  "libros": 30
+ },
+ {
+  "nombre": "Timothy M. Warner",
+  "slug": "timothy-m-warner",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Timothy R. Jennings",
+  "slug": "timothy-r-jennings",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Timothy Z. Witmer",
+  "slug": "timothy-z-witmer",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Tom Nelson",
+  "slug": "tom-nelson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Tom Wells",
+  "slug": "tom-wells",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Tomás de Kempis",
+  "slug": "tomas-de-kempis",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Tomas de la Fuente",
+  "slug": "tomas-de-la-fuente",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Tommy Tenney",
+  "slug": "tommy-tenney",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Toni Hebel",
+  "slug": "toni-hebel",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Tony Dungy",
+  "slug": "tony-dungy",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Tony Evans",
+  "slug": "tony-evans",
+  "descripcion": "",
+  "libros": 16
+ },
+ {
+  "nombre": "Tony Payne",
+  "slug": "tony-payne",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Tony Reinke",
+  "slug": "tony-reinke",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Tony Segar",
+  "slug": "tony-segar",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Tony Suárez",
+  "slug": "tony-suarez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Tremper Logman III",
+  "slug": "tremper-logman-iii",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Tremper Longman III",
+  "slug": "tremper-longman-iii",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Tyndale",
+  "slug": "tyndale",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Vaughan Roberts",
+  "slug": "vaughan-roberts",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Vern S. Poythress",
+  "slug": "vern-s-poythress",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Vianney Bouyer",
+  "slug": "vianney-bouyer",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Vision Publishers",
+  "slug": "vision-publishers",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Viviana Obermann",
+  "slug": "viviana-obermann",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Vladimir Rodriguez",
+  "slug": "vladimir-rodriguez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Vladimir Savchuk",
+  "slug": "vladimir-savchuk",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Voddie Baucham",
+  "slug": "voddie-baucham",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "W. E. Best",
+  "slug": "w-e-best",
+  "descripcion": "",
+  "libros": 7
+ },
+ {
+  "nombre": "W. E. Vine",
+  "slug": "w-e-vine",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "W. Oscar Thompson",
+  "slug": "w-oscar-thompson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "W. Phillip Keller",
+  "slug": "w-phillip-keller",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Waldemar Mercado",
+  "slug": "waldemar-mercado",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Wally De Smet",
+  "slug": "wally-de-smet",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Walt Larimore MD",
+  "slug": "walt-larimore-md",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Walter A. Henrichsen",
+  "slug": "walter-a-henrichsen",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Walter C. Kaiser",
+  "slug": "walter-c-kaiser",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Walter Riso",
+  "slug": "walter-riso",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Warren W. Wiersbe",
+  "slug": "warren-w-wiersbe",
+  "descripcion": "",
+  "libros": 9
+ },
+ {
+  "nombre": "Watchman Nee",
+  "slug": "watchman-nee",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Wayde Goodall",
+  "slug": "wayde-goodall",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Wayne A. Mack",
+  "slug": "wayne-a-mack",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Wayne Grudem",
+  "slug": "wayne-grudem",
+  "descripcion": "",
+  "libros": 8
+ },
+ {
+  "nombre": "Wendy Bello",
+  "slug": "wendy-bello",
+  "descripcion": "",
+  "libros": 6
+ },
+ {
+  "nombre": "Werner Gitt",
+  "slug": "werner-gitt",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Werner Keller",
+  "slug": "werner-keller",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Wesley L. Duewel",
+  "slug": "wesley-l-duewel",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Wilfredo Calderon",
+  "slug": "wilfredo-calderon",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Will McRaney",
+  "slug": "will-mcraney",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "William Arana",
+  "slug": "william-arana",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "William B. Scott",
+  "slug": "william-b-scott",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "William Backus",
+  "slug": "william-backus",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "William Barclay",
+  "slug": "william-barclay",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "William Bridge",
+  "slug": "william-bridge",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "William D. Hendricks",
+  "slug": "william-d-hendricks",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "William Dembski",
+  "slug": "william-dembski",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "William E. Nix",
+  "slug": "william-e-nix",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "William Edgar",
+  "slug": "william-edgar",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "William Fay",
+  "slug": "william-fay",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "William Foxwell Albright",
+  "slug": "william-foxwell-albright",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "William Gurnall",
+  "slug": "william-gurnall",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "William Hendriksen",
+  "slug": "william-hendriksen",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "William J. Abraham",
+  "slug": "william-j-abraham",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "William Lane Craig",
+  "slug": "william-lane-craig",
+  "descripcion": "",
+  "libros": 6
+ },
+ {
+  "nombre": "William MacDonald",
+  "slug": "william-macdonald",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "William P. Smith",
+  "slug": "william-p-smith",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "William Pentak",
+  "slug": "william-pentak",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "William Sanford LaSor",
+  "slug": "william-sanford-lasor",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "William Schnoebelen",
+  "slug": "william-schnoebelen",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "William Steuart McBirnie",
+  "slug": "william-steuart-mcbirnie",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "William Still",
+  "slug": "william-still",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "William Whitaker",
+  "slug": "william-whitaker",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Willie A. Alvarenga",
+  "slug": "willie-a-alvarenga",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Willy Gomez",
+  "slug": "willy-gomez",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Wilton M. Nelson",
+  "slug": "wilton-m-nelson",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Winfried Corduan",
+  "slug": "winfried-corduan",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Wm. Paul Young",
+  "slug": "wm-paul-young",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Wolfgang Bühne",
+  "slug": "wolfgang-buhne",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Wolfgang Vondey",
+  "slug": "wolfgang-vondey",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Xabier Pikaza",
+  "slug": "xabier-pikaza",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Yiye Avila",
+  "slug": "yiye-avila",
+  "descripcion": "",
+  "libros": 6
+ },
+ {
+  "nombre": "Zach Keele",
+  "slug": "zach-keele",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Zach Neese",
+  "slug": "zach-neese",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Zach Windahl",
+  "slug": "zach-windahl",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Zane C. Hodges",
+  "slug": "zane-c-hodges",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Zondervan",
+  "slug": "zondervan",
+  "descripcion": "",
+  "libros": 5
+ }
+]

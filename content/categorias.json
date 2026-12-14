@@ -1,0 +1,488 @@
+[
+ {
+  "nombre": "Adicciones / Drogas",
+  "slug": "drogas",
+  "descripcion": "",
+  "libros": 23
+ },
+ {
+  "nombre": "Administración",
+  "slug": "administracion",
+  "descripcion": "Libros de Administracion Cristiana",
+  "libros": 26
+ },
+ {
+  "nombre": "Adoración",
+  "slug": "adoracion",
+  "descripcion": "Libros de Adoracion",
+  "libros": 47
+ },
+ {
+  "nombre": "Adulto Mayor",
+  "slug": "adulto-mayor",
+  "descripcion": "Libros de Adulto Mayor",
+  "libros": 4
+ },
+ {
+  "nombre": "Amor",
+  "slug": "amor",
+  "descripcion": "",
+  "libros": 56
+ },
+ {
+  "nombre": "Ángeles / Demonios",
+  "slug": "angeles-demonios",
+  "descripcion": "",
+  "libros": 20
+ },
+ {
+  "nombre": "Apologética",
+  "slug": "apologetica",
+  "descripcion": "Libros de Apologetica",
+  "libros": 173
+ },
+ {
+  "nombre": "Arqueología",
+  "slug": "arqueologia",
+  "descripcion": "",
+  "libros": 14
+ },
+ {
+  "nombre": "Autismo",
+  "slug": "autismo",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Ayuno",
+  "slug": "ayuno",
+  "descripcion": "",
+  "libros": 4
+ },
+ {
+  "nombre": "Biblias",
+  "slug": "biblias",
+  "descripcion": "Lista de Biblias",
+  "libros": 46
+ },
+ {
+  "nombre": "Biografía",
+  "slug": "biografia",
+  "descripcion": "",
+  "libros": 31
+ },
+ {
+  "nombre": "Bosquejos y Sermones para Predicar",
+  "slug": "bosquejos-sermones",
+  "descripcion": "",
+  "libros": 30
+ },
+ {
+  "nombre": "Carácter / Crecimiento Personal",
+  "slug": "caracter",
+  "descripcion": "Libros Sobre el Carácter y Crecimiento Espiritual",
+  "libros": 429
+ },
+ {
+  "nombre": "Citas",
+  "slug": "citas",
+  "descripcion": "",
+  "libros": 2
+ },
+ {
+  "nombre": "Comentarios Bíblicos",
+  "slug": "comentarios-biblicos",
+  "descripcion": "Libros Comentarios Bíblicos",
+  "libros": 317
+ },
+ {
+  "nombre": "Concordancia",
+  "slug": "concordancia",
+  "descripcion": "",
+  "libros": 8
+ },
+ {
+  "nombre": "Consejería",
+  "slug": "consejeria",
+  "descripcion": "",
+  "libros": 199
+ },
+ {
+  "nombre": "Creación",
+  "slug": "creacion",
+  "descripcion": "",
+  "libros": 31
+ },
+ {
+  "nombre": "Cultura",
+  "slug": "cultura",
+  "descripcion": "",
+  "libros": 98
+ },
+ {
+  "nombre": "Devocional",
+  "slug": "devocional",
+  "descripcion": "Libros de Devocional",
+  "libros": 284
+ },
+ {
+  "nombre": "Diccionario",
+  "slug": "diccionario",
+  "descripcion": "",
+  "libros": 18
+ },
+ {
+  "nombre": "Discipulado",
+  "slug": "discipulado",
+  "descripcion": "",
+  "libros": 58
+ },
+ {
+  "nombre": "Divorcio",
+  "slug": "divorcio",
+  "descripcion": "",
+  "libros": 7
+ },
+ {
+  "nombre": "Duelo y Pérdida",
+  "slug": "duelo-perdida",
+  "descripcion": "",
+  "libros": 9
+ },
+ {
+  "nombre": "Emociones",
+  "slug": "emociones",
+  "descripcion": "",
+  "libros": 109
+ },
+ {
+  "nombre": "Enciclopedia",
+  "slug": "enciclopedia",
+  "descripcion": "",
+  "libros": 12
+ },
+ {
+  "nombre": "Esperanza en las Dificultades",
+  "slug": "esperanza",
+  "descripcion": "",
+  "libros": 186
+ },
+ {
+  "nombre": "Espíritu Santo",
+  "slug": "espiritu-santo",
+  "descripcion": "Libros Espíritu Santo",
+  "libros": 68
+ },
+ {
+  "nombre": "Ética Cristiana y Bioética",
+  "slug": "etica-bioetica",
+  "descripcion": "",
+  "libros": 15
+ },
+ {
+  "nombre": "Evangelismo",
+  "slug": "evangelismo",
+  "descripcion": "Libros de Evangelismo",
+  "libros": 130
+ },
+ {
+  "nombre": "Familia",
+  "slug": "familia",
+  "descripcion": "Libros Familia",
+  "libros": 119
+ },
+ {
+  "nombre": "Fe",
+  "slug": "fe",
+  "descripcion": "Libros Sobre La Fe",
+  "libros": 174
+ },
+ {
+  "nombre": "Filosofía Cristiana",
+  "slug": "filosofia-cristiana",
+  "descripcion": "",
+  "libros": 53
+ },
+ {
+  "nombre": "Finanzas",
+  "slug": "finanzas",
+  "descripcion": "",
+  "libros": 17
+ },
+ {
+  "nombre": "Griego",
+  "slug": "griego",
+  "descripcion": "",
+  "libros": 40
+ },
+ {
+  "nombre": "Guerra Espiritual",
+  "slug": "guerra-espiritual",
+  "descripcion": "",
+  "libros": 79
+ },
+ {
+  "nombre": "Hebreo",
+  "slug": "hebreo",
+  "descripcion": "",
+  "libros": 12
+ },
+ {
+  "nombre": "Himnario",
+  "slug": "himnario",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Historia",
+  "slug": "historia",
+  "descripcion": "",
+  "libros": 108
+ },
+ {
+  "nombre": "Hombres",
+  "slug": "hombres",
+  "descripcion": "",
+  "libros": 58
+ },
+ {
+  "nombre": "Homosexualidad",
+  "slug": "homosexualidad",
+  "descripcion": "",
+  "libros": 18
+ },
+ {
+  "nombre": "Iglesia",
+  "slug": "iglesia",
+  "descripcion": "",
+  "libros": 255
+ },
+ {
+  "nombre": "Ilustraciones",
+  "slug": "ilustraciones",
+  "descripcion": "Libros de Ilustraciones Cristianas",
+  "libros": 27
+ },
+ {
+  "nombre": "Interpretación / Explicación Bíblica",
+  "slug": "interpretacion-explicacion-biblica",
+  "descripcion": "",
+  "libros": 124
+ },
+ {
+  "nombre": "Islam",
+  "slug": "islam",
+  "descripcion": "",
+  "libros": 5
+ },
+ {
+  "nombre": "Israel",
+  "slug": "israel",
+  "descripcion": "",
+  "libros": 44
+ },
+ {
+  "nombre": "Jesús",
+  "slug": "jesus",
+  "descripcion": "Libros Sobre Jesus",
+  "libros": 165
+ },
+ {
+  "nombre": "Jóvenes",
+  "slug": "jovenes",
+  "descripcion": "",
+  "libros": 134
+ },
+ {
+  "nombre": "Ley",
+  "slug": "ley",
+  "descripcion": "",
+  "libros": 11
+ },
+ {
+  "nombre": "Liderazgo",
+  "slug": "liderazgo",
+  "descripcion": "",
+  "libros": 227
+ },
+ {
+  "nombre": "Manuscritos",
+  "slug": "manuscritos",
+  "descripcion": "",
+  "libros": 24
+ },
+ {
+  "nombre": "Mapas/Atlas",
+  "slug": "atlas",
+  "descripcion": "",
+  "libros": 17
+ },
+ {
+  "nombre": "Matrimonio",
+  "slug": "matrimonio",
+  "descripcion": "",
+  "libros": 111
+ },
+ {
+  "nombre": "Medicina",
+  "slug": "medicina",
+  "descripcion": "",
+  "libros": 3
+ },
+ {
+  "nombre": "Mente y Pensamiento",
+  "slug": "pensamientos",
+  "descripcion": "",
+  "libros": 135
+ },
+ {
+  "nombre": "Milagros y Dones",
+  "slug": "milagros",
+  "descripcion": "",
+  "libros": 21
+ },
+ {
+  "nombre": "Misiones",
+  "slug": "misiones",
+  "descripcion": "Libro de Misiones",
+  "libros": 25
+ },
+ {
+  "nombre": "Mujeres",
+  "slug": "mujeres",
+  "descripcion": "Libros Mujeres",
+  "libros": 154
+ },
+ {
+  "nombre": "Navidad y Adviento",
+  "slug": "navidad-adviento",
+  "descripcion": "",
+  "libros": 8
+ },
+ {
+  "nombre": "Niños",
+  "slug": "ninos",
+  "descripcion": "",
+  "libros": 56
+ },
+ {
+  "nombre": "Novela Cristiana",
+  "slug": "novela-cristiana",
+  "descripcion": "",
+  "libros": 18
+ },
+ {
+  "nombre": "Oración",
+  "slug": "oracion",
+  "descripcion": "",
+  "libros": 73
+ },
+ {
+  "nombre": "Parábolas",
+  "slug": "parabolas",
+  "descripcion": "",
+  "libros": 5
+ },
+ {
+  "nombre": "Pastoral",
+  "slug": "pastoral",
+  "descripcion": "",
+  "libros": 165
+ },
+ {
+  "nombre": "Pecado",
+  "slug": "pecado",
+  "descripcion": "",
+  "libros": 39
+ },
+ {
+  "nombre": "Perdón",
+  "slug": "perdon",
+  "descripcion": "",
+  "libros": 22
+ },
+ {
+  "nombre": "Predicador y Maestro",
+  "slug": "predicador",
+  "descripcion": "",
+  "libros": 136
+ },
+ {
+  "nombre": "Preguntas Difíciles",
+  "slug": "preguntas-dificiles",
+  "descripcion": "",
+  "libros": 121
+ },
+ {
+  "nombre": "Profecía",
+  "slug": "profecia",
+  "descripcion": "",
+  "libros": 75
+ },
+ {
+  "nombre": "Promesas",
+  "slug": "promesas",
+  "descripcion": "",
+  "libros": 27
+ },
+ {
+  "nombre": "Psicología Cristiana",
+  "slug": "psicologia",
+  "descripcion": "Libros De Psicologia Cristiana",
+  "libros": 52
+ },
+ {
+  "nombre": "Religiones y Sectas",
+  "slug": "sectas",
+  "descripcion": "",
+  "libros": 58
+ },
+ {
+  "nombre": "Salvación",
+  "slug": "salvacion",
+  "descripcion": "",
+  "libros": 120
+ },
+ {
+  "nombre": "Santidad",
+  "slug": "santidad",
+  "descripcion": "",
+  "libros": 94
+ },
+ {
+  "nombre": "Sermones",
+  "slug": "sermones",
+  "descripcion": "",
+  "libros": 26
+ },
+ {
+  "nombre": "Sexualidad",
+  "slug": "sexualidad",
+  "descripcion": "",
+  "libros": 68
+ },
+ {
+  "nombre": "Software",
+  "slug": "software",
+  "descripcion": "",
+  "libros": 1
+ },
+ {
+  "nombre": "Soltería",
+  "slug": "solteria",
+  "descripcion": "",
+  "libros": 38
+ },
+ {
+  "nombre": "Tabernáculo",
+  "slug": "tabernaculo",
+  "descripcion": "",
+  "libros": 9
+ },
+ {
+  "nombre": "Teología y Doctrina",
+  "slug": "teologia",
+  "descripcion": "",
+  "libros": 223
+ }
+]
