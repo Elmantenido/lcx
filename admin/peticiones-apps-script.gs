@@ -30,7 +30,7 @@ function hojaMetricas_() {
 }
 
 function norm_(s) {
-  return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+  return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
     .replace(/[^a-z0-9]+/g, ' ').trim();
 }
 function limpio_(s, n) {
