@@ -135,6 +135,10 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
 <div class="row" style="margin-top:12px"><button class="b" id="aguardar" style="flex:0 0 auto">Guardar</button><span id="amsg"></span></div>
 <details style="margin-top:16px"><summary><b>Cómo crear la hoja de peticiones (gratis, una sola vez)</b></summary><div id="pasos"></div></details>
 </div>
+<div class="card"><h2>Visitas (GoatCounter)</h2>
+<p>Código de tu sitio en GoatCounter: lo que va antes de <b>.goatcounter.com</b>. Déjalo vacío para volver a contar en la hoja.</p>
+<label class="l" for="agc">Código de GoatCounter</label><input id="agc" type="text" placeholder="libroscristianosx" autocomplete="off">
+<div class="row" style="margin-top:12px"><button class="b" id="agcg" style="flex:0 0 auto">Guardar</button><span id="agcm"></span></div></div>
 <div class="card"><h2>Cuenta</h2><p id="quien"></p></div>
 </section>
 </main>
@@ -323,6 +327,10 @@ async function cargarMet(d,forzar){if(!forzar&&MET[d])return MET[d];const u=CFG.
  const j=await (await fetch(u,{cache:'no-store'})).json();if(!j.ok)throw new Error('La hoja no respondió bien.');if(j.vistas==null)throw new Error('La hoja tiene el código viejo. Pega el código nuevo y crea una nueva versión de la implementación.');return MET[d]=j;}
 async function metricas(t,forzar){
  const body=$(t==='metricas'?'m-body':'c-body');
+ if(CFG.goatcounter){const gu='https://'+encodeURIComponent(CFG.goatcounter)+'.goatcounter.com';document.querySelectorAll('.mdias,.mrec').forEach(x=>x.hidden=true);
+  body.innerHTML=t==='metricas'?`<div class="card"><h2>Tus visitas están en GoatCounter</h2><p>Ahí ves visitas, páginas, país, ciudad, dispositivo y de dónde llegan.</p><p><a class="b" style="display:inline-block;text-decoration:none" href="${gu}" target="_blank" rel="noopener">Abrir GoatCounter</a></p></div>`
+  :`<div class="card"><h2>Descargas y clics en GoatCounter</h2><p>Cada descarga y cada clic se cuenta como un evento con el libro: <b>descarga/…</b>, <b>telegram/…</b> y <b>whatsapp/…</b>. En GoatCounter, búscalos en la lista de páginas.</p><p><a class="b" style="display:inline-block;text-decoration:none" href="${gu}" target="_blank" rel="noopener">Abrir GoatCounter</a></p></div>`;return;}
+ document.querySelectorAll('.mdias,.mrec').forEach(x=>x.hidden=false);
  if(!CFG.peticiones_url){body.innerHTML='<div class="card"><h2>Falta conectar la hoja</h2><p>Las métricas se guardan en la misma hoja de Google que las peticiones. Conéctala una vez en <b>Ajustes</b>.</p></div>';return;}
  document.querySelectorAll('.mdias').forEach(s=>s.value=String(mdias));
  body.innerHTML='<p class="cnt">Cargando…</p>';let m;
@@ -356,7 +364,7 @@ document.querySelectorAll('.mdias').forEach(s=>s.onchange=()=>{mdias=+s.value;me
 document.querySelectorAll('.mrec').forEach(b=>b.onclick=()=>metricas($('v-metricas').hidden?'clics':'metricas',true));
 
 /* ---------- Ajustes ---------- */
-function ajustes(){$('aurl').value=CFG.peticiones_url||'';$('pasos').innerHTML=pasosHTML();mostrarCodigo();$('quien').textContent=USER?`Sesión iniciada como ${USER}. Para cambiar el usuario o la contraseña, edita ADMIN_USUARIO y ADMIN_CLAVE en las propiedades del script de tu hoja.`:'Sesión iniciada.';}
+function ajustes(){$('aurl').value=CFG.peticiones_url||'';$('agc').value=CFG.goatcounter||'';$('pasos').innerHTML=pasosHTML();mostrarCodigo();$('quien').textContent=USER?`Sesión iniciada como ${USER}. Para cambiar el usuario o la contraseña, edita ADMIN_USUARIO y ADMIN_CLAVE en las propiedades del script de tu hoja.`:'Sesión iniciada.';}
 $('aguardar').onclick=async()=>{const u=$('aurl').value.trim();
  if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)){$('amsg').innerHTML='<span class="err">La dirección debe empezar con https://script.google.com/macros/s/ y terminar en /exec.</span>';return;}
  $('aguardar').disabled=true;$('amsg').textContent='Probando y guardando…';
@@ -365,6 +373,13 @@ $('aguardar').onclick=async()=>{const u=$('aurl').value.trim();
   FILAS=null;MET={};contarPend();$('amsg').innerHTML='<span class="ok">Guardado. El botón «Pedir un libro» aparece en el catálogo en uno o dos minutos.</span>';}
  catch(e){$('amsg').innerHTML=`<span class="err">No se pudo: ${esc(e.message==='Failed to fetch'?'la dirección no respondió. Revisa que la implementación diga «Cualquier usuario».':e.message)}</span>`;}
  finally{$('aguardar').disabled=false;}};
+
+$('agcg').onclick=async()=>{let c=$('agc').value.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/\.goatcounter\.com.*$/,'');
+ if(c&&!/^[a-z0-9][a-z0-9-]{1,49}$/.test(c)){$('agcm').innerHTML='<span class="err">Usa solo letras, números y guiones, como aparece antes de .goatcounter.com.</span>';return;}
+ $('agcg').disabled=true;$('agcm').textContent='Guardando…';
+ try{CFG=await cambiar('config.json',x=>{x=x||{};if(c)x.goatcounter=c;else delete x.goatcounter;return x;},'Panel: código de GoatCounter',1,{});$('agc').value=c;
+  $('agcm').innerHTML='<span class="ok">Guardado. El catálogo empieza a contar en uno o dos minutos.</span>';}
+ catch(e){$('agcm').innerHTML=`<span class="err">No se pudo: ${esc(e.message)}</span>`;}finally{$('agcg').disabled=false;}};
 
 /* ---------- Arranque ---------- */
 let CFG0={};

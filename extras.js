@@ -1,11 +1,11 @@
-/* Pedir un libro + métricas anónimas. Solo se activa si config.json tiene peticiones_url. */
+/* Pedir un libro + métricas anónimas. Peticiones: si config.json tiene peticiones_url. Visitas, descargas y clics: GoatCounter si tiene goatcounter; si no, la hoja. */
 (()=>{
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const rid=()=>Math.random().toString(36).slice(2,12)+Date.now().toString(36);
 const movil=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'mobile':'desktop';
-let URL_='',B=null,EST={},FILAS=null;
+let URL_='',GC='',B=null,EST={},FILAS=null;
 const store=(k,n)=>{try{const s=window[n];let v=s.getItem(k);if(!v){v=rid();s.setItem(k,v);}return v;}catch(e){return rid();}};
 const VIS=store('lcx_u','localStorage'),SES=store('lcx_s','sessionStorage');
 const ss=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){return null;}};
@@ -13,7 +13,7 @@ const slugActual=()=>{const s=decodeURIComponent(location.hash.slice(1));return 
 
 /* ---------- Métricas ---------- */
 let activo=0,desde=document.visibilityState==='visible'?Date.now():0,ultima='';
-function enviar(o,beacon){if(!URL_)return;const body=JSON.stringify({k:'m',s:SES,u:VIS,dv:movil,...o});
+function enviar(o,beacon){if(GC){gcEvento(o);return;}if(!URL_)return;const body=JSON.stringify({k:'m',s:SES,u:VIS,dv:movil,...o});
  try{if(beacon&&navigator.sendBeacon){navigator.sendBeacon(URL_,new Blob([body],{type:'text/plain'}));return;}
   fetch(URL_,{method:'POST',body,headers:{'Content-Type':'text/plain'},keepalive:true,mode:'no-cors'}).catch(()=>{});}catch(e){}}
 function vista(){const p=slugActual()||'/';if(p===ultima)return;ultima=p;
@@ -29,6 +29,17 @@ document.addEventListener('visibilitychange',tiempo);
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const s=slugActual();
  const tipo=a.classList.contains('dl')?'d':a.classList.contains('wa')?'w':a.classList.contains('tg')?'t':'';
  if(tipo)enviar({e:tipo,p:s&&s[0]!=='/'?s:''},true);},true);
+
+/* ---------- GoatCounter (si config.json tiene goatcounter) ---------- */
+const gcRuta=()=>{const s=slugActual();return !s?'/':s[0]==='/'?s:'/libro/'+s;};
+function gcContar(o){const g=window.goatcounter;if(g&&g.count)try{g.count(o);}catch(e){}}
+function gcVista(){gcContar({path:gcRuta(),title:document.title});}
+function gcEvento(o){const n={d:'descarga',t:'telegram',w:'whatsapp'}[o.e];if(!n)return;
+ gcContar({path:n+'/'+(o.p||'sin-libro'),title:n[0].toUpperCase()+n.slice(1)+': '+(o.p||'sin libro'),event:true});}
+function gcIniciar(){const sc=document.createElement('script');sc.async=true;sc.src='https://gc.zgo.at/count.js';
+ sc.dataset.goatcounter='https://'+GC+'.goatcounter.com/count';sc.dataset.goatcounterSettings='{"no_onload":true}';
+ sc.onload=()=>{gcVista();addEventListener('hashchange',()=>{if(gcRuta()!==gcIniciar.u){gcIniciar.u=gcRuta();gcVista();}});};gcIniciar.u=gcRuta();
+ document.head.appendChild(sc);}
 
 /* ---------- Pedir un libro ---------- */
 const STOP=new Set('libro libros pdf descargar gratis para como sobre desde entre este esta todo todos cristiano cristianos edicion version completo tomo volumen quiero necesito busco'.split(' '));
@@ -98,6 +109,8 @@ function puntos(){
 (async()=>{
  let cfg={};try{cfg=await (await fetch('config.json',{cache:'no-cache'})).json();}catch(e){}
  URL_=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(cfg.peticiones_url||'')?cfg.peticiones_url:'';
+ GC=/^[a-z0-9][a-z0-9-]{1,49}$/.test(cfg.goatcounter||'')?cfg.goatcounter:'';
+ if(GC)gcIniciar();
  if(!URL_)return;
  try{EST=((await (await fetch('peticiones.json',{cache:'no-cache'})).json()).estados)||{};}catch(e){}
  css();puntos();new MutationObserver(puntos).observe(document.body,{childList:true,subtree:true});
