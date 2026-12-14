@@ -12,9 +12,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/construir.py
+      - uses: actions/setup-node@v4
+        with: {node-version: "20"}
+      - name: Índice de Pagefind (busca dentro de las descripciones)
+        run: |
+          npm install --no-save --no-package-lock pagefind@1
+          node scripts/pagefind_indice.mjs
       - run: |
           git config user.name "catalogo-bot"
           git config user.email "catalogo-bot@users.noreply.github.com"
-          git add data.json
+          git add data.json pagefind
           git commit -m "Actualizar índice del buscador" || echo "sin cambios"
+          git pull --rebase
           git push

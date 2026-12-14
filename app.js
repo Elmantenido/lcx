@@ -10,7 +10,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const okUrl=u=>/^https:\/\//.test(u||'')?u:'#';
 const coverSrc=p=>p&&!/^(https?:|\/|data:)/.test(p)?p:(p&&/^https:/.test(p)?p:(p||'').replace(/^\//,''));
-let B=[],CATS=[],AUTS=[],cfg={},groups='',shown=48;
+let B=[],BS={},CATS=[],AUTS=[],cfg={},groups='',shown=48;
 let st={q:'',cat:'',aut:''};
 function render_groups(){groups=`<a class="btn wa" href="${esc(okUrl(cfg.whatsapp))}" target="_blank" rel="noopener">${ic.wa}Grupo de WhatsApp</a><a class="btn tg" href="${esc(okUrl(cfg.telegram))}" target="_blank" rel="noopener">${ic.tg}Canal de Telegram</a>`;}
 function nav(cur){const it=[['','Inicio',ic.home],['categorias','Categorías',ic.grid],['autores','Autores',ic.users]];
@@ -43,13 +43,31 @@ function results(){
  }
  return sc.sort((x,y)=>y[0]-x[0]).map(x=>x[1]);
 }
+// Pagefind busca también dentro de las descripciones completas. Mientras carga,
+// o si falla, se usa la búsqueda local (título, autor, categoría y resumen).
+let PF,pfTok=0;
+async function pfLoad(){if(PF===undefined){try{PF=await import('./pagefind/pagefind.js');await PF.options({basePath:'./pagefind/',excerptLength:0});PF.init()}catch(e){PF=null}}return PF}
 function list(keep){
  $('hero').hidden=false; $('qx').hidden=!$('q').value; if(!keep) shown=48;
+ const tok=++pfTok;
  const r=results();
+ paint(r.slice(0,shown),r.length);
+ if(!st.q.trim())return;
+ (async()=>{try{
+  const pf=await pfLoad(); if(!pf||tok!==pfTok)return;
+  const f={}; if(st.cat)f.categoria=st.cat; if(st.aut)f.autor=st.aut;
+  const res=await pf.search(st.q,{filters:f}); if(tok!==pfTok||!res||res.results.length<r.length)return;
+  const ds=await Promise.all(res.results.slice(0,shown).map(x=>x.data())); if(tok!==pfTok)return;
+  const items=ds.map(d=>BS[d.meta&&d.meta.s]).filter(Boolean);
+  if(items.length)paint(items,res.results.length);
+ }catch(e){}})();
+}
+function paint(items,total){
+ const r=items;
  const label=st.aut?`Libros de ${esc(st.aut)}`:st.cat?`Categoría: ${esc(st.cat)}`:'';
  $('main').innerHTML=`${st.cat||st.aut?'<div class="filters"><button class="chip" id="clr">Quitar filtros</button></div>':''}
- <div class="count">${label?label+' · ':''}${r.length.toLocaleString('es')} ${r.length===1?'libro':'libros'}</div>
- ${r.length?`<div class="grid">${r.slice(0,shown).map(b=>`<a class="card" href="#${esc(b.s)}">${b.p?`<img src="${esc(coverSrc(b.p))}" alt="Portada de ${esc(b.t)}" loading="lazy" width="320" height="480">`:'<div style="aspect-ratio:2/3;border-radius:8px;background:var(--soft)"></div>'}<h3>${hi(b.t)}</h3><span>${hi(b.a.join(', '))}</span></a>`).join('')}</div>${r.length>shown?'<button class="more" id="more">Cargar más libros</button>':''}`:'<p class="empty">No hay libros con esa búsqueda. Prueba con otra palabra.</p>'}`;
+ <div class="count">${label?label+' · ':''}${total.toLocaleString('es')} ${total===1?'libro':'libros'}</div>
+ ${total?`<div class="grid">${items.map(b=>`<a class="card" href="#${esc(b.s)}">${b.p?`<img src="${esc(coverSrc(b.p))}" alt="Portada de ${esc(b.t)}" loading="lazy" width="320" height="480">`:'<div style="aspect-ratio:2/3;border-radius:8px;background:var(--soft)"></div>'}<h3>${hi(b.t)}</h3><span>${hi(b.a.join(', '))}</span></a>`).join('')}</div>${total>shown?'<button class="more" id="more">Cargar más libros</button>':''}`:'<p class="empty">No hay libros con esa búsqueda. Prueba con otra palabra.</p>'}`;
  if($('clr'))$('clr').onclick=()=>{st.cat='';st.aut='';list()};
  if($('more'))$('more').onclick=()=>{shown+=48;list(true)};
 }
@@ -90,7 +108,7 @@ addEventListener('hashchange',route);
  $('logo').textContent=cfg.nombre||'Libros Cristianos X';if(cfg.titular)$('h1').textContent=cfg.titular;$('intro').textContent=cfg.texto||'';
  render_groups();
  const d=await (await fetch('data.json')).json();
- B=d.libros;B.forEach(b=>{b.nt=norm(b.t);b.na=norm(b.a.join(' '));b.x=norm([b.t,b.a.join(' '),b.c.join(' '),b.r].join(' '))});
+ B=d.libros;B.forEach(b=>{BS[b.s]=b;b.nt=norm(b.t);b.na=norm(b.a.join(' '));b.x=norm([b.t,b.a.join(' '),b.c.join(' '),b.r].join(' '))});
  const cnt={};B.forEach(b=>b.c.forEach(c=>cnt[c]=(cnt[c]||0)+1));
  CATS=Object.keys(cnt).sort((x,y)=>x.localeCompare(y,'es')).map(n=>({nombre:n,libros:cnt[n]}));
  const ca={};B.forEach(b=>b.a.forEach(a=>ca[a]=(ca[a]||0)+1));AUTS=Object.keys(ca).sort((x,y)=>x.localeCompare(y,'es')).map(n=>({nombre:n,libros:ca[n]}));
