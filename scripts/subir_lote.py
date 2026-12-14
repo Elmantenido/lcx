@@ -13,8 +13,19 @@ lista = json.load(open(f"scripts/lotes/lote-{LOTE}.json", encoding="utf-8"))
 def gh(*a, check=True):
     return subprocess.run(["gh", *a], check=check, capture_output=True, text=True)
 
-def get(url, timeout=120):
-    return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout)
+# Solo IPv4: a veces la red del servidor no alcanza el sitio por IPv6.
+import socket
+_gai = socket.getaddrinfo
+socket.getaddrinfo = lambda h, p, f=0, *a, **k: _gai(h, p, socket.AF_INET, *a, **k)
+
+def get(url, timeout=120, intentos=5):
+    for n in range(intentos):
+        try:
+            return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout)
+        except OSError:
+            if n == intentos - 1:
+                raise
+            time.sleep(15 * (n + 1))
 
 if gh("release", "view", TAG, "-R", REPO, check=False).returncode != 0:
     gh("release", "create", TAG, "-R", REPO, "--title", f"PDF lote {LOTE}",
