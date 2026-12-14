@@ -1,5 +1,10 @@
-/* Peticiones y métricas del catálogo libroscristianosx.github.io
+/* Peticiones, métricas e inicio de sesión del administrador del catálogo libroscristianosx.github.io
    Pega este código en Extensiones > Apps Script de tu hoja de Google y publícalo como aplicación web.
+   En Configuración del proyecto > Propiedades del script agrega:
+     ADMIN_USUARIO  tu usuario de administrador
+     ADMIN_CLAVE    tu contraseña de administrador
+     GITHUB_TOKEN   la clave de GitHub con permiso Contents (lectura y escritura) solo para el catálogo
+   Nadie más ve esos valores: quedan guardados dentro de tu cuenta de Google.
    No guarda datos personales: ni IP, ni nombre, ni correo. Solo el libro pedido o visto, el tipo de
    dispositivo, la zona horaria del navegador (para saber el país aproximado) y números al azar
    que identifican una visita. */
@@ -40,7 +45,65 @@ function json_(o) {
 function doPost(e) {
   var d = {};
   try { d = JSON.parse(e.postData.contents); } catch (err) {}
+  if (d.k === 'a') return admin_(d);
   return d.k === 'm' ? metrica_(d) : peticion_(d);
+}
+
+/* ---------- Administrador ---------- */
+var REPO = 'libroscristianosx/libroscristianosx.github.io';
+var RUTAS = /^(content\/libros\/[a-z0-9-]+\.json|config\.json|peticiones\.json)$/;
+
+function props_() { return PropertiesService.getScriptProperties(); }
+
+function sesionValida_(s) {
+  s = String(s || '').replace(/[^\w]/g, '').slice(0, 48);
+  if (s.length < 40) return false;
+  var exp = Number(props_().getProperty('ses_' + s) || 0);
+  return exp > Date.now();
+}
+
+function admin_(d) {
+  var P = props_(), cache = CacheService.getScriptCache();
+  if (d.a === 'login') {
+    var u = String(d.u || '').trim(), c = String(d.p || '');
+    var ku = 'lg_' + norm_(u).replace(/ /g, '_').slice(0, 40);
+    var fu = Number(cache.get(ku) || 0), fg = Number(cache.get('lg_global') || 0);
+    if (fu >= 5 || fg >= 30) return json_({ ok: false, error: 'Demasiados intentos. Espera 15 minutos e inténtalo de nuevo.' });
+    var U = P.getProperty('ADMIN_USUARIO'), C = P.getProperty('ADMIN_CLAVE');
+    if (!U || !C || !P.getProperty('GITHUB_TOKEN')) return json_({ ok: false, error: 'Falta configurar ADMIN_USUARIO, ADMIN_CLAVE y GITHUB_TOKEN en las propiedades del script.' });
+    if (u.toLowerCase() !== U.trim().toLowerCase() || c !== C) {
+      cache.put(ku, String(fu + 1), 900); cache.put('lg_global', String(fg + 1), 3600);
+      Utilities.sleep(800);
+      return json_({ ok: false, error: 'Usuario o contraseña incorrectos.' });
+    }
+    var all = P.getProperties(), now = Date.now();
+    Object.keys(all).forEach(function (k) { if (k.indexOf('ses_') === 0 && Number(all[k]) < now) P.deleteProperty(k); });
+    var s = Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, '').slice(0, 16);
+    var dias = d.recordar ? 30 : 1;
+    P.setProperty('ses_' + s.slice(0, 48), String(now + dias * 864e5));
+    return json_({ ok: true, s: s.slice(0, 48), usuario: U });
+  }
+  if (!sesionValida_(d.s)) return json_({ ok: false, sesion: false, error: 'Tu sesión venció. Vuelve a iniciar sesión.' });
+  if (d.a === 'salir') { P.deleteProperty('ses_' + String(d.s).replace(/[^\w]/g, '').slice(0, 48)); return json_({ ok: true }); }
+  if (d.a === 'gh') {
+    var ruta = String(d.ruta || '');
+    if (!RUTAS.test(ruta)) return json_({ ok: false, error: 'Archivo no permitido.' });
+    var put = d.metodo === 'PUT';
+    var opt = {
+      method: put ? 'put' : 'get', muteHttpExceptions: true,
+      headers: { Authorization: 'Bearer ' + P.getProperty('GITHUB_TOKEN'), Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' }
+    };
+    if (put) {
+      var b = d.cuerpo || {};
+      opt.contentType = 'application/json';
+      opt.payload = JSON.stringify({ message: String(b.message || 'Panel').slice(0, 200), content: String(b.content || ''), sha: b.sha || undefined, branch: 'main' });
+    }
+    var r = UrlFetchApp.fetch('https://api.github.com/repos/' + REPO + '/contents/' + ruta + (put ? '' : '?ref=main'), opt);
+    var data = {};
+    try { data = JSON.parse(r.getContentText()); } catch (err) {}
+    return json_({ ok: true, status: r.getResponseCode(), data: put ? { ok: r.getResponseCode() < 300, message: data.message } : data });
+  }
+  return json_({ ok: false, error: 'Acción desconocida.' });
 }
 
 /* ---------- Peticiones ---------- */

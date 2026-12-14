@@ -75,18 +75,15 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
 <main class="wrap">
 <section id="v-login" class="card login" hidden>
 <h2>Iniciar sesión como administrador</h2>
-<p>Entras con una clave de acceso de tu cuenta de GitHub. Solo una cuenta con permiso para guardar en el catálogo puede entrar.</p>
-<details><summary><b>Cómo crear tu clave (una sola vez)</b></summary><ol>
-<li>Abre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub › Nueva clave de acceso</a> con tu cuenta.</li>
-<li>Nombre: <b>Panel del catálogo</b>. Vencimiento: el que prefieras.</li>
-<li>Propietario del recurso: <b>libroscristianosx</b>. Repositorios: <b>Solo repositorios seleccionados</b> › <b>libroscristianosx.github.io</b>.</li>
-<li>Permisos del repositorio: <b>Contents</b> › <b>Read and write</b>.</li>
-<li>Pulsa <b>Generate token</b>, copia la clave y pégala aquí abajo.</li></ol></details>
-<form id="f-login"><label class="l" for="tok">Clave de acceso de GitHub</label>
-<input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
-<label style="display:flex;gap:8px;align-items:center;margin:12px 0"><input type="checkbox" id="rec"> Recordar en este dispositivo</label>
+<form id="f-login">
+<div id="l-url" hidden><label class="l" for="lurl">Dirección de tu hoja de Google</label>
+<input id="lurl" type="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
+<p class="hint">Solo se pide la primera vez. Los pasos para crearla están abajo.</p></div>
+<label class="l" for="usr">Usuario</label><input id="usr" type="text" autocomplete="username" autocapitalize="off" spellcheck="false">
+<label class="l" for="pwd">Contraseña</label><input id="pwd" type="password" autocomplete="current-password">
+<label style="display:flex;gap:8px;align-items:center;margin:12px 0"><input type="checkbox" id="rec"> Mantener la sesión 30 días en este dispositivo</label>
 <button class="b" type="submit" id="b-login">Entrar</button><p class="err" id="e-login"></p></form>
-<p class="hint">La clave se queda solo en este navegador y se usa para hablar directo con GitHub. Nunca se guarda en el sitio.</p>
+<details id="l-pasos" style="margin-top:18px"><summary><b>Primera vez: crear tu usuario y conectar la hoja (gratis)</b></summary><div id="pasos0"></div></details>
 </section>
 
 <section id="v-libros" hidden>
@@ -133,7 +130,7 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
 
 <section id="v-ajustes" hidden>
 <div class="card"><h2>Peticiones</h2>
-<p>Dirección de la hoja de peticiones (Google Apps Script). Con ella aparecen el botón «Pedir un libro» y las métricas de visitas, descargas y clics.</p>
+<p>Dirección de tu hoja de Google (Apps Script). Guarda las peticiones, las métricas y tu inicio de sesión.</p>
 <label class="l" for="aurl">Dirección de la aplicación web</label><input id="aurl" type="url" placeholder="https://script.google.com/macros/s/…/exec">
 <div class="row" style="margin-top:12px"><button class="b" id="aguardar" style="flex:0 0 auto">Guardar</button><span id="amsg"></span></div>
 <details style="margin-top:16px"><summary><b>Cómo crear la hoja de peticiones (gratis, una sola vez)</b></summary><div id="pasos"></div></details>
@@ -145,40 +142,40 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
 
 <script>
 (()=>{
-const REPO='libroscristianosx/libroscristianosx.github.io',API='https://api.github.com';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const cover=p=>!p?'':/^https:\/\//.test(p)?p:'../'+String(p).replace(/^\/+/,'');
-let TOK='',USER='',B=[],CATS=[],AUTS=[],CFG={},EST={},FILAS=null,page=0,pestado='pendiente';
+let USER='',B=[],CATS=[],AUTS=[],CFG={},EST={},FILAS=null,page=0,pestado='pendiente';
 function toast(m){$('toast').textContent=m;clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').textContent='',3500);}
 const enc=s=>{const b=new TextEncoder().encode(s);let x='';for(let i=0;i<b.length;i+=0x8000)x+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(x);};
 const dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
-async function gh(path,opt={}){
- const r=await fetch(API+path,{...opt,cache:'no-store',headers:{Authorization:'Bearer '+TOK,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})}});
- const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.message||('Error '+r.status));e.status=r.status;throw e;}return j;}
-async function leer(path){try{const j=await gh(`/repos/${REPO}/contents/${path}?ref=main`);return {sha:j.sha,data:JSON.parse(dec(j.content))};}catch(e){if(e.status===404)return {sha:null,data:null};throw e;}}
+let SES='',URLS='';
+async function api(o){const r=await fetch(URLS,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({k:'a',s:SES,...o}),cache:'no-store'});
+ const j=await r.json();if(!j.ok){const e=new Error(j.error||'Error');if(j.sesion===false){e.status=401;salir(true);}throw e;}return j;}
+async function gh(ruta,metodo,cuerpo){const j=await api({a:'gh',ruta,metodo,cuerpo});
+ if(j.status>=300){const e=new Error((j.data&&j.data.message)||('Error '+j.status));e.status=j.status;throw e;}return j.data;}
+async function leer(path){try{const j=await gh(path,'GET');return {sha:j.sha,data:JSON.parse(dec(j.content))};}catch(e){if(e.status===404)return {sha:null,data:null};throw e;}}
 async function escribir(path,data,sha,msg,indent){
  const txt=indent==null?JSON.stringify(data):JSON.stringify(data,null,indent);
- return gh(`/repos/${REPO}/contents/${path}`,{method:'PUT',body:JSON.stringify({message:msg,content:enc(txt),sha:sha||undefined,branch:'main'})});}
+ return gh(path,'PUT',{message:msg,content:enc(txt),sha:sha||undefined});}
 /* Cambia un archivo JSON con reintento si otro guardado llegó antes. */
 async function cambiar(path,fn,msg,indent,vacio){
  for(let i=0;i<3;i++){const f=await leer(path);const d=fn(f.data??vacio);
   try{await escribir(path,d,f.sha,msg,indent);return d;}catch(e){if((e.status===409||e.status===422)&&i<2){await new Promise(r=>setTimeout(r,800));continue;}throw e;}}}
 
 /* ---------- Sesión ---------- */
-async function entrar(tok){
- TOK=tok;const r=await gh(`/repos/${REPO}`);
- if(!r.permissions||!r.permissions.push)throw new Error('Esta clave no tiene permiso para guardar en el catálogo.');
- try{USER=(await gh('/user')).login;}catch(e){USER='';}
-}
-$('f-login').onsubmit=async e=>{e.preventDefault();const t=$('tok').value.trim();$('e-login').textContent='';
- if(!t){$('e-login').textContent='Pega tu clave de acceso.';return;}
+const URLOK=u=>/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u||'');
+$('f-login').onsubmit=async e=>{e.preventDefault();$('e-login').textContent='';
+ const u=$('usr').value.trim(),p=$('pwd').value;if(!URLS){const x=$('lurl').value.trim();if(!URLOK(x)){$('e-login').textContent='Pega la dirección de tu hoja: empieza con https://script.google.com/macros/s/ y termina en /exec.';return;}URLS=x;}
+ if(!u||!p){$('e-login').textContent='Escribe tu usuario y tu contraseña.';return;}
  $('b-login').disabled=true;$('b-login').textContent='Entrando…';
- try{await entrar(t);(sessionStorage).setItem('lcx_tok',t);if($('rec').checked)localStorage.setItem('lcx_tok',t);else localStorage.removeItem('lcx_tok');$('tok').value='';iniciar();}
- catch(err){TOK='';$('e-login').textContent=err.status===401?'GitHub no reconoce esta clave. Revisa que la copiaste completa y que no venció.':(err.message||'No se pudo entrar.');}
+ try{const j=await api({a:'login',u,p,recordar:$('rec').checked});SES=j.s;USER=j.usuario||u;
+  const st=$('rec').checked?localStorage:sessionStorage;st.setItem('lcx_ses',SES);st.setItem('lcx_url',URLS);$('pwd').value='';iniciar();}
+ catch(err){if(!CFG0.peticiones_url)URLS='';$('e-login').textContent=err.message==='Failed to fetch'?'La hoja no respondió. Revisa la dirección y que la implementación diga «Cualquier usuario».':err.message;}
  finally{$('b-login').disabled=false;$('b-login').textContent='Entrar';}};
-$('salir').onclick=()=>{localStorage.removeItem('lcx_tok');sessionStorage.removeItem('lcx_tok');location.reload();};
+function salir(venc){const fin=SES&&!venc?api({a:'salir'}).catch(()=>{}):Promise.resolve();['lcx_ses','lcx_url','lcx_tok'].forEach(k=>{localStorage.removeItem(k);sessionStorage.removeItem(k);});if(!venc)fin.then(()=>location.reload());else{SES='';$('tabs').hidden=true;['libros','peticiones','metricas','clics','ajustes'].forEach(v=>$('v-'+v).hidden=true);mostrarLogin('Tu sesión venció. Vuelve a entrar.');}}
+$('salir').onclick=()=>salir(false);
 function vista(t){['libros','peticiones','metricas','clics','ajustes'].forEach(v=>$('v-'+v).hidden=v!==t);
  document.querySelectorAll('.tab[data-t]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
  if(t==='peticiones')peticiones();if(t==='metricas'||t==='clics')metricas(t);if(t==='ajustes')ajustes();history.replaceState(null,'','#'+t);}
@@ -188,7 +185,7 @@ async function iniciar(){
  $('v-login').hidden=true;$('tabs').hidden=false;
  $('lcnt').textContent='Cargando libros…';
  const [d,c,e]=await Promise.all([fetch('../data.json',{cache:'no-store'}).then(r=>r.json()),leer('config.json'),leer('peticiones.json')]);
- CFG=c.data||{};EST=(e.data&&e.data.estados)||{};
+ CFG=c.data||{};if(CFG.peticiones_url!==URLS){CFG=await cambiar('config.json',x=>{x=x||{};x.peticiones_url=URLS;return x;},'Panel: dirección de la hoja',1,{});}EST=(e.data&&e.data.estados)||{};
  B=d.libros.map(b=>({...b,nt:norm(b.t),x:norm([b.t,b.a.join(' '),b.c.join(' ')].join(' '))}));
  const cc={},ca={};B.forEach(b=>{b.c.forEach(x=>cc[x]=(cc[x]||0)+1);b.a.forEach(x=>ca[x]=(ca[x]||0)+1);});
  (d.categorias||[]).forEach(x=>{if(!(x.nombre in cc))cc[x.nombre]=0;});(d.autores||[]).forEach(x=>{if(!(x.nombre in ca))ca[x.nombre]=0;});
@@ -260,11 +257,12 @@ function grupos(dias){const desde=Date.now()-dias*864e5,g={};
  return Object.values(g);}
 function contarPend(){if(!FILAS)return;const n=grupos(3650).filter(x=>estadoDe(x.tn)==='pendiente').length;$('npend').hidden=!n;$('npend').textContent=n;}
 function pasosHTML(){return `<ol>
-<li>Abre <a href="https://sheets.new" target="_blank" rel="noopener">una hoja de cálculo nueva de Google</a> con tu cuenta y ponle de nombre <b>Peticiones del catálogo</b>.</li>
-<li>En la hoja, entra a <b>Extensiones › Apps Script</b>.</li>
-<li>Borra lo que aparece, pega el código de abajo y pulsa <b>Guardar</b>.</li>
-<li>Pulsa <b>Implementar › Nueva implementación</b>, elige el tipo <b>Aplicación web</b>, en «Ejecutar como» deja <b>Yo</b> y en «Quién tiene acceso» elige <b>Cualquier usuario</b>. Pulsa <b>Implementar</b> y autoriza con tu cuenta.</li>
-<li>Copia la <b>URL de la aplicación web</b> (termina en <code>/exec</code>), pégala en <b>Ajustes</b> de este panel y pulsa Guardar.</li></ol>
+<li>Abre <a href="https://sheets.new" target="_blank" rel="noopener">una hoja de cálculo nueva de Google</a> con tu cuenta y ponle de nombre <b>Catálogo: peticiones y métricas</b>.</li>
+<li>En la hoja, entra a <b>Extensiones › Apps Script</b>. Borra lo que aparece, pega el código de abajo y pulsa <b>Guardar</b>.</li>
+<li>Crea una clave de GitHub en <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub › Nueva clave de acceso</a>: propietario <b>libroscristianosx</b>, solo el repositorio <b>libroscristianosx.github.io</b>, permiso <b>Contents › Read and write</b>. Pulsa <b>Generate token</b> y cópiala.</li>
+<li>En Apps Script, abre <b>Configuración del proyecto</b> (el engranaje) › <b>Propiedades del script</b> y agrega tres: <b>ADMIN_USUARIO</b> con tu usuario, <b>ADMIN_CLAVE</b> con tu contraseña y <b>GITHUB_TOKEN</b> con la clave de GitHub. Pulsa <b>Guardar</b>.</li>
+<li>Pulsa <b>Implementar › Nueva implementación</b>, tipo <b>Aplicación web</b>, «Ejecutar como»: <b>Yo</b>, «Quién tiene acceso»: <b>Cualquier usuario</b>. Pulsa <b>Implementar</b> y autoriza con tu cuenta.</li>
+<li>Copia la <b>URL de la aplicación web</b> (termina en <code>/exec</code>), pégala arriba con tu usuario y contraseña, y pulsa Entrar.</li></ol>
 <div class="row"><b style="flex:1 1 auto">Código para pegar</b><button class="b3 sm" style="flex:0 0 auto" id="copiar">Copiar código</button></div><pre id="codigo">Cargando…</pre>`;}
 async function mostrarCodigo(){try{const t=await (await fetch('peticiones-apps-script.gs',{cache:'no-store'})).text();$('codigo').textContent=t;$('copiar').onclick=()=>navigator.clipboard.writeText(t).then(()=>toast('Código copiado'));}catch(e){$('codigo').textContent='No se pudo cargar el código.';}}
 async function peticiones(){
@@ -358,18 +356,23 @@ document.querySelectorAll('.mdias').forEach(s=>s.onchange=()=>{mdias=+s.value;me
 document.querySelectorAll('.mrec').forEach(b=>b.onclick=()=>metricas($('v-metricas').hidden?'clics':'metricas',true));
 
 /* ---------- Ajustes ---------- */
-function ajustes(){$('aurl').value=CFG.peticiones_url||'';$('pasos').innerHTML=pasosHTML();mostrarCodigo();$('quien').textContent=USER?`Sesión iniciada con la cuenta de GitHub ${USER}.`:'Sesión iniciada.';}
+function ajustes(){$('aurl').value=CFG.peticiones_url||'';$('pasos').innerHTML=pasosHTML();mostrarCodigo();$('quien').textContent=USER?`Sesión iniciada como ${USER}. Para cambiar el usuario o la contraseña, edita ADMIN_USUARIO y ADMIN_CLAVE en las propiedades del script de tu hoja.`:'Sesión iniciada.';}
 $('aguardar').onclick=async()=>{const u=$('aurl').value.trim();
- if(u&&!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)){$('amsg').innerHTML='<span class="err">La dirección debe empezar con https://script.google.com/macros/s/ y terminar en /exec.</span>';return;}
+ if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)){$('amsg').innerHTML='<span class="err">La dirección debe empezar con https://script.google.com/macros/s/ y terminar en /exec.</span>';return;}
  $('aguardar').disabled=true;$('amsg').textContent='Probando y guardando…';
  try{if(u){const j=await (await fetch(u,{cache:'no-store'})).json();if(!j.ok)throw new Error('La hoja respondió con un error.');}
-  CFG=await cambiar('config.json',c=>{c=c||{};if(u)c.peticiones_url=u;else delete c.peticiones_url;return c;},'Panel: dirección de peticiones',1,{});
+  CFG=await cambiar('config.json',c=>{c=c||{};c.peticiones_url=u;return c;},'Panel: dirección de la hoja',1,{});URLS=u;try{(localStorage.getItem('lcx_ses')?localStorage:sessionStorage).setItem('lcx_url',u);}catch(_){}
   FILAS=null;MET={};contarPend();$('amsg').innerHTML='<span class="ok">Guardado. El botón «Pedir un libro» aparece en el catálogo en uno o dos minutos.</span>';}
  catch(e){$('amsg').innerHTML=`<span class="err">No se pudo: ${esc(e.message==='Failed to fetch'?'la dirección no respondió. Revisa que la implementación diga «Cualquier usuario».':e.message)}</span>`;}
  finally{$('aguardar').disabled=false;}};
 
 /* ---------- Arranque ---------- */
-const t=sessionStorage.getItem('lcx_tok')||localStorage.getItem('lcx_tok');
-if(t){entrar(t).then(iniciar).catch(()=>{TOK='';$('v-login').hidden=false;});}else $('v-login').hidden=false;
+let CFG0={};
+function mostrarLogin(msg){$('v-login').hidden=false;$('l-url').hidden=!!URLS;$('pasos0').innerHTML=pasosHTML();mostrarCodigo();if(URLS)$('l-pasos').hidden=true;$('e-login').textContent=msg||'';$('usr').focus();}
+(async()=>{try{CFG0=await (await fetch('../config.json',{cache:'no-store'})).json();}catch(e){}
+ SES=sessionStorage.getItem('lcx_ses')||localStorage.getItem('lcx_ses')||'';
+ URLS=URLOK(CFG0.peticiones_url)?CFG0.peticiones_url:(sessionStorage.getItem('lcx_url')||localStorage.getItem('lcx_url')||'');
+ if(SES&&URLS){try{await iniciar();return;}catch(e){SES='';}}
+ mostrarLogin();})();
 })();
 </script></body></html>
