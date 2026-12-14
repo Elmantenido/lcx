@@ -1,0 +1,21 @@
+name: Exportar libros del sitio
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  exportar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pillow==11.0.0
+      - run: python scripts/exportar.py
+      - run: python scripts/construir.py
+      - run: |
+          git config user.name "catalogo-bot"
+          git config user.email "catalogo-bot@users.noreply.github.com"
+          git add -A content covers data.json
+          git commit -m "Exportación de libros del sitio" || echo "sin cambios"
+          git push

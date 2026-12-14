@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Libros Cristianos X: catálogo de libros cristianos</title>
+<meta name="description" content="Catálogo de libros cristianos en español: busca por título, autor o tema y únete a nuestro grupo de WhatsApp o canal de Telegram.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1714);--ink:light-dark(#17201c,#e8efe9);--mut:light-dark(#5b6762,#9fb0a7);--band:light-dark(#0f3d2e,#0b2b21);--soft:light-dark(#eef4f0,#16231e);--line:light-dark(#dbe5df,#26362f);--acc:light-dark(#c2410c,#fb923c);--wa:#1fa855;--tg:#1d8fcf}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.08;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{background:var(--band);color:#f1f7f3;padding:22px 0 26px}
+.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.logo{font-family:Literata,serif;font-weight:700;font-size:20px;text-decoration:none;color:#fff}
+.groups{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:10px;color:#fff;font-weight:600;text-decoration:none;font-size:15px}
+.btn svg{width:20px;height:20px;fill:#fff;flex:none}
+.wa{background:var(--wa)}.tg{background:var(--tg)}
+.hero h1{font-size:clamp(32px,5vw,50px);color:#fff;margin:22px 0 8px}
+.hero p{margin:0 0 18px;color:#cfe3d8;max-width:60ch}
+.search{position:relative;max-width:720px}
+.search input{width:100%;font:inherit;font-size:17px;padding:15px 16px 15px 46px;border-radius:12px;border:0;background:#fff;color:#17201c}
+.search input:focus{outline:3px solid #fbbf77}
+.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:20px;height:20px;fill:#5b6762}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:20px 0 6px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;flex:1 1 400px}
+.chip{flex:none;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
+select{min-height:44px;font:inherit;font-size:16px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.count{color:var(--mut);font-size:14px;margin:8px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 18px;padding-bottom:40px}
+.card{cursor:pointer;text-decoration:none;display:block}
+.card img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px;box-shadow:0 6px 18px rgb(0 0 0/.18);display:block;transition:transform .15s}
+.card:hover img,.card:focus-visible img{transform:translateY(-3px)}
+.card h3{font-size:16px;margin:10px 0 3px}
+.card span{font-size:14px;color:var(--mut)}
+.empty{padding:40px 0;color:var(--mut)}
+mark{background:#fde68a;color:#17201c;border-radius:3px}
+.book{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:36px;padding:28px 0 50px}
+.book img{width:100%;border-radius:10px;box-shadow:0 12px 30px rgb(0 0 0/.25)}
+.back{background:none;border:0;color:var(--acc);font:inherit;font-weight:600;cursor:pointer;min-height:44px;padding:0;margin-top:14px}
+.book h2{font-size:clamp(30px,4vw,44px);margin:4px 0 10px}
+.by{font-size:17px;margin:0 0 12px}.by button{background:none;border:0;padding:0;color:var(--acc);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.book p{max-width:66ch;margin:0 0 12px}
+.book ul{margin:6px 0 20px;padding-left:20px;max-width:64ch}
+.join{background:var(--soft);border-radius:14px;padding:18px;margin-top:20px;max-width:640px}
+.join h3{font-size:20px;margin-bottom:6px}.join p{margin:0 0 12px;color:var(--mut)}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mut);font-size:14px}
+.more{display:block;margin:0 auto 40px;min-height:44px;padding:10px 22px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.load{padding:40px 0;color:var(--mut)}
+.note{font-size:13px;color:var(--mut)}
+@media(max-width:700px){.book{grid-template-columns:1fr}.book img{max-width:220px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.card img{transition:none}}
+</style></head><body>
+<header><div class="wrap">
+<div class="top"><a class="logo" href="#" id="logo">Libros Cristianos X</a><div class="groups" id="g1"></div></div>
+<div class="hero" id="hero"><h1 id="h1">Libros cristianos en español</h1><p id="intro"></p>
+<label class="search"><svg viewBox="0 0 24 24"><path d="M10 2a8 8 0 1 0 4.9 14.3l5.4 5.4 1.4-1.4-5.4-5.4A8 8 0 0 0 10 2zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/></svg><input id="q" type="search" placeholder="Buscar por título, autor o tema" aria-label="Buscar libros" autocomplete="off"></label></div>
+</div></header>
+<main class="wrap" id="main"><p class="load">Cargando libros…</p></main>
+<footer><div class="wrap" id="foot"></div></footer>
+<script src="app.js"></script></body></html>

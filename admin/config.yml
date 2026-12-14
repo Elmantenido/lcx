@@ -1,0 +1,38 @@
+backend:
+  name: github
+  repo: Elmantenido/lcx
+  branch: main
+media_folder: covers
+public_folder: covers
+collections:
+  - name: libros
+    label: Libros
+    label_singular: Libro
+    folder: content/libros
+    format: json
+    create: true
+    delete: true
+    identifier_field: titulo
+    slug: "{{slug}}"
+    summary: "{{titulo}}"
+    sortable_fields: [titulo]
+    fields:
+      - {name: titulo, label: Título, widget: string}
+      - {name: portada, label: Portada, widget: image, required: false}
+      - {name: autores, label: Autores, widget: list, required: false}
+      - {name: categorias, label: Categorías, widget: list, required: false, hint: "Escribe el nombre exacto de la categoría, separado por comas"}
+      - {name: resumen, label: Resumen, widget: text, required: false, hint: "Un párrafo por línea. Empieza la línea con '- ' para una viñeta."}
+      - {name: descripcion, label: Descripción larga, widget: text, required: false}
+  - name: ajustes
+    label: Ajustes
+    files:
+      - name: config
+        label: Nombre y grupos
+        file: config.json
+        format: json
+        fields:
+          - {name: nombre, label: Nombre del sitio, widget: string}
+          - {name: titular, label: Titular, widget: string}
+          - {name: texto, label: Texto de bienvenida, widget: text}
+          - {name: whatsapp, label: Enlace del grupo de WhatsApp, widget: string}
+          - {name: telegram, label: Enlace del canal de Telegram, widget: string}
