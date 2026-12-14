@@ -1,7 +1,7 @@
 """Sube un lote de PDF a su propia versión (Release) 'pdf-lote-NN' y agrega
 el enlace de descarga a la ficha de cada libro.
 Uso: LOTE=01 python scripts/subir_lote.py"""
-import json, os, subprocess, time, urllib.parse, urllib.request
+import base64, glob, json, os, subprocess, time, urllib.parse, urllib.request
 
 REPO = os.environ["GITHUB_REPOSITORY"]
 LOTE = os.environ["LOTE"].zfill(2)
@@ -44,6 +44,16 @@ for k in range(0, len(ids), 100):
 for k, v in json.load(open("scripts/pdf_privados.json", encoding="utf-8")).items():
     urls.setdefault(int(k), f"{SITIO}/wp-content/uploads/woocommerce_uploads/{v}")
 
+# El enlace va guardado al revés y en base64 ("k") para que no quede a la vista
+# en el código ni lo lean los rastreadores. La web lo descifra al hacer clic.
+def cifrar(u):
+    return base64.b64encode(u[::-1].encode()).decode()
+
+def enlace(libro):
+    if libro.get("k"):
+        return base64.b64decode(libro["k"]).decode()[::-1]
+    return libro.get("pdf", "")
+
 ya = {a["name"] for a in json.loads(gh("release", "view", TAG, "-R", REPO, "--json", "assets").stdout)["assets"]}
 os.makedirs("/tmp/pdf", exist_ok=True)
 fallos = []
@@ -52,7 +62,7 @@ for item in lista:
     destino = f"/tmp/pdf/{slug}.pdf"
     try:
         ruta = f"content/libros/{slug}.json"
-        if f"{slug}.pdf" in ya and TAG in json.load(open(ruta, encoding="utf-8")).get("pdf", ""):
+        if f"{slug}.pdf" in ya and TAG in enlace(json.load(open(ruta, encoding="utf-8"))):
             print(f"YA {slug}", flush=True)
             continue
         url = urls.get(doc)
@@ -81,7 +91,8 @@ for item in lista:
                 raise RuntimeError("subida falló: " + p.stderr.strip()[-200:])
         ruta = f"content/libros/{slug}.json"
         libro = json.load(open(ruta, encoding="utf-8"))
-        libro["pdf"] = f"https://github.com/{REPO}/releases/download/{TAG}/{slug}.pdf"
+        libro.pop("pdf", None)
+        libro["k"] = cifrar(f"https://github.com/{REPO}/releases/download/{TAG}/{slug}.pdf")
         libro["pdf_mb"] = round(mb, 1)
         with open(ruta, "w", encoding="utf-8") as f:
             json.dump(libro, f, ensure_ascii=False, indent=1)
@@ -98,3 +109,12 @@ for item in lista:
 print(f"Listos {len(lista) - len(fallos)} de {len(lista)}")
 if fallos:
     print("Fallaron:", ", ".join(fallos))
+
+# Pasa al formato oculto cualquier libro que aún tenga el enlace a la vista.
+for ruta in glob.glob("content/libros/*.json"):
+    libro = json.load(open(ruta, encoding="utf-8"))
+    if libro.get("pdf"):
+        libro["k"] = cifrar(libro.pop("pdf"))
+        with open(ruta, "w", encoding="utf-8") as f:
+            json.dump(libro, f, ensure_ascii=False, indent=1)
+            f.write("\n")
