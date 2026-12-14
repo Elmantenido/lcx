@@ -1,5 +1,8 @@
 {
-const ic={wa:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>',
+const ic={home:'<svg viewBox="0 0 24 24" class="ln"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6a2 2 0 0 1 .7 1.5v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+grid:'<svg viewBox="0 0 24 24" class="ln"><rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/></svg>',
+users:'<svg viewBox="0 0 24 24" class="ln"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg>',
+wa:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>',
 dl:'<svg viewBox="0 0 24 24"><path d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg>',
 tg:'<svg viewBox="0 0 24 24"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.8-7.9c.4-.3-.1-.5-.6-.2L6.6 13.3 1.9 11.8c-1-.3-1-1 .2-1.5L20.5 3.2c.9-.3 1.6.2 1.4 1.1z"/></svg>'};
 const $=id=>document.getElementById(id);
@@ -9,7 +12,24 @@ const okUrl=u=>/^https:\/\//.test(u||'')?u:'#';
 const coverSrc=p=>p&&!/^(https?:|\/|data:)/.test(p)?p:(p&&/^https:/.test(p)?p:(p||'').replace(/^\//,''));
 let B=[],CATS=[],AUTS=[],cfg={},groups='',shown=48;
 let st={q:'',cat:'',aut:''};
-function render_groups(){groups=`<a class="btn wa" href="${esc(okUrl(cfg.whatsapp))}" target="_blank" rel="noopener">${ic.wa}Grupo de WhatsApp</a><a class="btn tg" href="${esc(okUrl(cfg.telegram))}" target="_blank" rel="noopener">${ic.tg}Canal de Telegram</a>`;$('g1').innerHTML=groups;}
+function render_groups(){groups=`<a class="btn wa" href="${esc(okUrl(cfg.whatsapp))}" target="_blank" rel="noopener">${ic.wa}Grupo de WhatsApp</a><a class="btn tg" href="${esc(okUrl(cfg.telegram))}" target="_blank" rel="noopener">${ic.tg}Canal de Telegram</a>`;}
+function nav(cur){const it=[['','Inicio',ic.home],['categorias','Categorías',ic.grid],['autores','Autores',ic.users]];
+ const h=it.map(([k,l,i])=>`<a href="#${k}" data-k="${k}" class="nv${k===cur?' on':''}"${k===cur?' aria-current="page"':''}>${i}<span>${l}</span></a>`).join('');
+ $('nav1').innerHTML=h;$('nav2').innerHTML=h;
+ document.querySelectorAll('.nv').forEach(a=>a.onclick=e=>{if(!a.dataset.k){e.preventDefault();st={q:'',cat:'',aut:''};$('q').value='';history.pushState(null,'',location.pathname);route()}});}
+function pick(kind){
+ $('hero').hidden=true;
+ const isC=kind==='categorias';
+ const items=isC?CATS:AUTS;
+ document.title=`${isC?'Categorías':'Autores'} | ${cfg.nombre||'Libros Cristianos X'}`;
+ $('main').innerHTML=`<h2 class="ptitle">${isC?'Categorías':'Autores'}</h2>
+ <label class="search small"><input id="pf" type="search" placeholder="${isC?'Buscar categoría':'Buscar autor'}" aria-label="${isC?'Buscar categoría':'Buscar autor'}" autocomplete="off"></label>
+ <ul class="plist" id="pl"></ul>`;
+ const draw=()=>{const w=norm($('pf').value).trim();
+  $('pl').innerHTML=items.filter(x=>!w||norm(x.nombre).includes(w)).map(x=>`<li><button class="pi" data-v="${esc(x.nombre)}"><span>${esc(x.nombre)}</span><b>${x.libros}</b></button></li>`).join('')||'<li class="empty">Sin resultados.</li>';
+  document.querySelectorAll('.pi').forEach(b=>b.onclick=()=>{st={q:'',cat:isC?b.dataset.v:'',aut:isC?'':b.dataset.v};$('q').value='';history.pushState(null,'',location.pathname);route();scrollTo(0,0)});};
+ $('pf').oninput=draw;draw();scrollTo(0,0);
+}
 function hi(t){const w=norm(st.q).trim();if(!w)return esc(t);const n=norm(t),i=n.indexOf(w);if(i<0)return esc(t);return esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+w.length))+'</mark>'+esc(t.slice(i+w.length))}
 function results(){
  const words=norm(st.q).split(/\s+/).filter(Boolean);
@@ -63,7 +83,7 @@ async function book(slug){
  document.querySelectorAll('.au').forEach(x=>x.onclick=()=>{st={q:'',cat:'',aut:x.dataset.a};$('q').value='';location.hash=''});
  document.querySelectorAll('.tags .chip').forEach(x=>x.onclick=()=>{st={q:'',cat:x.dataset.cat,aut:''};$('q').value='';location.hash=''});
 }
-function route(){const s=decodeURIComponent(location.hash.slice(1));if(s)book(s);else{document.title=`${cfg.nombre||'Libros'}: catálogo de libros cristianos`;list(true)}}
+function route(){const s=decodeURIComponent(location.hash.slice(1));nav(s==='categorias'||s==='autores'?s:s?'x':'');if(s==='categorias'||s==='autores')pick(s);else if(s)book(s);else{document.title=`${cfg.nombre||'Libros'}: catálogo de libros cristianos`;list(true)}}
 $('q').addEventListener('input',()=>{st.q=$('q').value;if(location.hash.length>1)history.replaceState(null,'',location.pathname);list()});
 $('logo').onclick=e=>{e.preventDefault();st={q:'',cat:'',aut:''};$('q').value='';history.replaceState(null,'',location.pathname);list()};
 addEventListener('hashchange',route);
@@ -75,7 +95,7 @@ addEventListener('hashchange',route);
  B=d.libros;B.forEach(b=>{b.nt=norm(b.t);b.na=norm(b.a.join(' '));b.x=norm([b.t,b.a.join(' '),b.c.join(' '),b.r].join(' '))});
  const cnt={};B.forEach(b=>b.c.forEach(c=>cnt[c]=(cnt[c]||0)+1));
  CATS=Object.keys(cnt).sort((x,y)=>x.localeCompare(y,'es')).map(n=>({nombre:n,libros:cnt[n]}));
- AUTS=[...new Set(B.flatMap(b=>b.a))].sort((x,y)=>x.localeCompare(y,'es')).map(n=>({nombre:n}));
+ const ca={};B.forEach(b=>b.a.forEach(a=>ca[a]=(ca[a]||0)+1));AUTS=Object.keys(ca).sort((x,y)=>x.localeCompare(y,'es')).map(n=>({nombre:n,libros:ca[n]}));
  $('foot').textContent=`${B.length.toLocaleString('es')} libros · ${cfg.nombre||''}`;
  route();
 })();
