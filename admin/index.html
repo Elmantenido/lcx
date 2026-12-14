@@ -1,4 +1,375 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>Administrar catálogo</title></head>
-<body><script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script></body></html>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Administrador · Libros Cristianos X</title>
+<style>
+:root{--ink:#0E1116;--mut:#59616B;--line:#E3E6EA;--soft:#F5F7FA;--blue:#1A5FD6;--blue2:#134AA8;--green:#14713F;--gbg:#EEF6EE;--red:#B32D2E;--rbg:#FDECEC;--amb:#7A5A00;--abg:#FFF6E0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--soft);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--blue)}
+h1,h2,h3{margin:0;line-height:1.25}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.bar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:58px}
+.bar h1{font-size:17px;font-weight:800;margin-right:auto}
+.tabs{display:flex;gap:6px;overflow-x:auto}
+.tab{flex:none;height:36px;padding:0 16px;border:1px solid #D5D9DF;border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.tab[aria-selected=true]{border-color:#1E9E5A;color:var(--green);background:#EAF7EF}
+.tab .n{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;background:var(--abg);color:var(--amb);font-size:12px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;border:0;border-radius:10px;background:var(--blue);color:#fff;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.b:hover{background:var(--blue2)}.b[disabled]{opacity:.55;cursor:default}
+.b2{background:#fff;color:var(--blue);border:2px solid var(--blue)}.b2:hover{background:#E8F0FD}
+.b3{background:#fff;color:var(--ink);border:1px solid #C9CED6;min-height:34px;padding:0 12px;font-weight:600;font-size:14px}.b3:hover{background:var(--soft)}
+.bd{color:var(--red);border-color:#E9B3B3}
+.sm{min-height:32px;padding:0 10px;font-size:13px;border-radius:8px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}
+input[type=text],input[type=password],input[type=search],input[type=url],select,textarea{width:100%;min-height:44px;padding:8px 12px;border:2px solid #C9CED6;border-radius:10px;font:inherit;font-size:16px;color:var(--ink);background:#fff;outline:0}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+label.l{display:block;font-weight:700;margin:14px 0 6px}
+.hint{color:var(--mut);font-size:13px;margin:6px 0 0}
+.err{color:var(--red);font-weight:600;margin:10px 0 0}.err:empty{display:none}
+.ok{color:var(--green);font-weight:600}
+.login{max-width:560px;margin:40px auto}
+.login ol{padding-left:20px;margin:10px 0}.login li{margin:4px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1 1 200px}
+.cnt{color:var(--mut);font-size:14px;margin:10px 0}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:700}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.cv{width:40px;height:60px;object-fit:cover;border-radius:4px;background:#E8F0FD;display:block}
+.tt{font-weight:700}
+.pill{display:inline-block;margin:2px 4px 2px 0;padding:1px 9px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:13px}
+.pager{display:flex;gap:8px;align-items:center;justify-content:center;margin:14px 0}
+.ov{position:fixed;inset:0;background:rgba(14,17,22,.55);z-index:20;display:flex;justify-content:flex-end}
+.dr{width:100%;max-width:560px;height:100%;overflow:auto;background:#fff;padding:22px 20px 40px;box-shadow:-10px 0 40px rgba(0,0,0,.25)}
+.dr h2{font-size:20px;margin:0 40px 4px 0}
+.x{position:absolute;top:14px;right:14px;width:36px;height:36px;border:0;border-radius:50%;background:#E3E6EA;font-size:22px;line-height:1;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 12px;border-radius:999px;background:var(--gbg);border:1px solid #BFE3C6;font-size:14px;font-weight:600}
+.chip button{width:24px;height:24px;border:0;border-radius:50%;background:#fff;cursor:pointer;font-size:15px;line-height:1}
+.addr{display:flex;gap:8px}.addr input{flex:1}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.k div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.k b{display:block;font-size:24px}.k small{color:var(--mut)}
+.co a{display:inline-flex;align-items:center;gap:6px;margin:2px 0;font-weight:600;text-decoration:none}
+.co img{width:22px;height:34px;object-fit:cover;border-radius:3px}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;background:#f0f0f1;font-size:12px}
+.sub{display:flex;gap:6px;margin:16px 0 8px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;font-weight:600;z-index:30;max-width:90vw}
+.toast:empty{display:none}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px;max-height:260px;overflow:auto;font-size:12px;white-space:pre-wrap}
+[hidden]{display:none!important}
+@media(max-width:700px){.hide-m{display:none}.bar h1{width:100%}}
+</style></head><body>
+<div class="bar"><div class="wrap"><h1>Administrador del catálogo</h1>
+<div class="tabs" id="tabs" role="tablist" hidden>
+<button class="tab" role="tab" data-t="libros" aria-selected="true">Libros</button>
+<button class="tab" role="tab" data-t="peticiones">Peticiones<span class="n" id="npend" hidden></span></button>
+<button class="tab" role="tab" data-t="metricas">Métricas</button>
+<button class="tab" role="tab" data-t="clics">Descargas y clics</button>
+<button class="tab" role="tab" data-t="ajustes">Ajustes</button>
+<button class="tab" id="salir">Cerrar sesión</button></div></div></div>
+
+<main class="wrap">
+<section id="v-login" class="card login" hidden>
+<h2>Iniciar sesión como administrador</h2>
+<p>Entras con una clave de acceso de tu cuenta de GitHub. Solo una cuenta con permiso para guardar en el catálogo puede entrar.</p>
+<details><summary><b>Cómo crear tu clave (una sola vez)</b></summary><ol>
+<li>Abre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub › Nueva clave de acceso</a> con tu cuenta.</li>
+<li>Nombre: <b>Panel del catálogo</b>. Vencimiento: el que prefieras.</li>
+<li>Propietario del recurso: <b>libroscristianosx</b>. Repositorios: <b>Solo repositorios seleccionados</b> › <b>libroscristianosx.github.io</b>.</li>
+<li>Permisos del repositorio: <b>Contents</b> › <b>Read and write</b>.</li>
+<li>Pulsa <b>Generate token</b>, copia la clave y pégala aquí abajo.</li></ol></details>
+<form id="f-login"><label class="l" for="tok">Clave de acceso de GitHub</label>
+<input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+<label style="display:flex;gap:8px;align-items:center;margin:12px 0"><input type="checkbox" id="rec"> Recordar en este dispositivo</label>
+<button class="b" type="submit" id="b-login">Entrar</button><p class="err" id="e-login"></p></form>
+<p class="hint">La clave se queda solo en este navegador y se usa para hablar directo con GitHub. Nunca se guarda en el sitio.</p>
+</section>
+
+<section id="v-libros" hidden>
+<div class="row" style="margin-top:18px">
+<input type="search" id="lq" placeholder="Buscar por título, autor o categoría" aria-label="Buscar libros">
+<select id="lcat" aria-label="Categoría"><option value="">Todas las categorías</option></select>
+<select id="laut" aria-label="Marca o autor"><option value="">Todas las marcas</option></select>
+</div>
+<div class="cnt" id="lcnt"></div>
+<div class="tw"><table><thead><tr><th></th><th>Título</th><th class="hide-m">Marca (autor)</th><th class="hide-m">Categorías</th><th></th></tr></thead><tbody id="ltb"></tbody></table></div>
+<div class="pager" id="lpg"></div>
+<p class="hint">Los cambios se ven en el catálogo uno o dos minutos después de guardar. El enlace del libro no cambia aunque cambies el título. <a href="cms/">Editor avanzado</a> para resumen, descripción y portada.</p>
+</section>
+
+<section id="v-peticiones" hidden>
+<div id="p-setup" class="card" hidden></div>
+<div id="p-main" hidden>
+<div class="row" style="margin-top:18px;justify-content:space-between"><h2 style="flex:0 1 auto">Peticiones de libros</h2>
+<div style="flex:0 1 auto" class="row"><select id="pdias" style="width:auto"><option value="1">24 horas</option><option value="7">7 días</option><option value="30" selected>30 días</option><option value="90">90 días</option><option value="3650">Todo</option></select>
+<button class="b3" id="precarga">Actualizar</button></div></div>
+<div class="k" id="pk"></div>
+<div class="card" style="padding:12px"><b style="font-size:14px">Pedidos por día (últimos 30)</b><svg id="pg" width="100%" height="84" viewBox="0 0 660 84" role="img" aria-label="Pedidos por día"></svg></div>
+<div class="sub" id="pest"></div>
+<div class="row" style="margin:6px 0"><span id="psel" style="flex:0 1 auto">Seleccionados: 0</span><span id="pacc" style="flex:1 1 auto" class="row"></span></div>
+<div class="tw"><table><thead><tr><th style="width:28px"><input type="checkbox" id="pall" aria-label="Seleccionar todos"></th><th>Libro pedido</th><th>Veces</th><th class="hide-m">Dispositivo</th><th class="hide-m">Primera / última</th><th id="pcol">¿Ya está en el catálogo?</th><th>Acciones</th></tr></thead><tbody id="ptb"></tbody></table></div>
+<h3 style="margin:22px 0 8px">Últimos pedidos</h3><p class="hint" style="margin:0 0 8px">Hora de Costa Rica. «Búsqueda» es lo que la persona escribió en el buscador antes de pedir.</p>
+<div class="tw"><table><thead><tr><th>Fecha</th><th>Libro pedido</th><th class="hide-m">Búsqueda</th><th class="hide-m">Dispositivo</th><th>Estado</th></tr></thead><tbody id="pult"></tbody></table></div>
+</div>
+</section>
+
+<section id="v-metricas" hidden>
+<div class="row" style="margin-top:18px;justify-content:space-between"><h2 style="flex:0 1 auto">Visitas del catálogo</h2>
+<div style="flex:0 1 auto" class="row"><select class="mdias" style="width:auto"><option value="1">24 horas</option><option value="7">7 días</option><option value="30" selected>30 días</option><option value="90">90 días</option><option value="365">1 año</option></select>
+<button class="b3 mrec">Actualizar</button></div></div>
+<div id="m-body"><p class="cnt">Cargando…</p></div>
+</section>
+
+<section id="v-clics" hidden>
+<div class="row" style="margin-top:18px;justify-content:space-between"><h2 style="flex:0 1 auto">Descargas y clics por libro</h2>
+<div style="flex:0 1 auto" class="row"><select class="mdias" style="width:auto"><option value="1">24 horas</option><option value="7">7 días</option><option value="30" selected>30 días</option><option value="90">90 días</option><option value="365">1 año</option></select>
+<button class="b3 mrec">Actualizar</button></div></div>
+<div id="c-body"><p class="cnt">Cargando…</p></div>
+</section>
+
+<section id="v-ajustes" hidden>
+<div class="card"><h2>Peticiones</h2>
+<p>Dirección de la hoja de peticiones (Google Apps Script). Con ella aparecen el botón «Pedir un libro» y las métricas de visitas, descargas y clics.</p>
+<label class="l" for="aurl">Dirección de la aplicación web</label><input id="aurl" type="url" placeholder="https://script.google.com/macros/s/…/exec">
+<div class="row" style="margin-top:12px"><button class="b" id="aguardar" style="flex:0 0 auto">Guardar</button><span id="amsg"></span></div>
+<details style="margin-top:16px"><summary><b>Cómo crear la hoja de peticiones (gratis, una sola vez)</b></summary><div id="pasos"></div></details>
+</div>
+<div class="card"><h2>Cuenta</h2><p id="quien"></p></div>
+</section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+const REPO='libroscristianosx/libroscristianosx.github.io',API='https://api.github.com';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const cover=p=>!p?'':/^https:\/\//.test(p)?p:'../'+String(p).replace(/^\/+/,'');
+let TOK='',USER='',B=[],CATS=[],AUTS=[],CFG={},EST={},FILAS=null,page=0,pestado='pendiente';
+function toast(m){$('toast').textContent=m;clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').textContent='',3500);}
+const enc=s=>{const b=new TextEncoder().encode(s);let x='';for(let i=0;i<b.length;i+=0x8000)x+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(x);};
+const dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+async function gh(path,opt={}){
+ const r=await fetch(API+path,{...opt,cache:'no-store',headers:{Authorization:'Bearer '+TOK,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})}});
+ const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.message||('Error '+r.status));e.status=r.status;throw e;}return j;}
+async function leer(path){try{const j=await gh(`/repos/${REPO}/contents/${path}?ref=main`);return {sha:j.sha,data:JSON.parse(dec(j.content))};}catch(e){if(e.status===404)return {sha:null,data:null};throw e;}}
+async function escribir(path,data,sha,msg,indent){
+ const txt=indent==null?JSON.stringify(data):JSON.stringify(data,null,indent);
+ return gh(`/repos/${REPO}/contents/${path}`,{method:'PUT',body:JSON.stringify({message:msg,content:enc(txt),sha:sha||undefined,branch:'main'})});}
+/* Cambia un archivo JSON con reintento si otro guardado llegó antes. */
+async function cambiar(path,fn,msg,indent,vacio){
+ for(let i=0;i<3;i++){const f=await leer(path);const d=fn(f.data??vacio);
+  try{await escribir(path,d,f.sha,msg,indent);return d;}catch(e){if((e.status===409||e.status===422)&&i<2){await new Promise(r=>setTimeout(r,800));continue;}throw e;}}}
+
+/* ---------- Sesión ---------- */
+async function entrar(tok){
+ TOK=tok;const r=await gh(`/repos/${REPO}`);
+ if(!r.permissions||!r.permissions.push)throw new Error('Esta clave no tiene permiso para guardar en el catálogo.');
+ try{USER=(await gh('/user')).login;}catch(e){USER='';}
+}
+$('f-login').onsubmit=async e=>{e.preventDefault();const t=$('tok').value.trim();$('e-login').textContent='';
+ if(!t){$('e-login').textContent='Pega tu clave de acceso.';return;}
+ $('b-login').disabled=true;$('b-login').textContent='Entrando…';
+ try{await entrar(t);(sessionStorage).setItem('lcx_tok',t);if($('rec').checked)localStorage.setItem('lcx_tok',t);else localStorage.removeItem('lcx_tok');$('tok').value='';iniciar();}
+ catch(err){TOK='';$('e-login').textContent=err.status===401?'GitHub no reconoce esta clave. Revisa que la copiaste completa y que no venció.':(err.message||'No se pudo entrar.');}
+ finally{$('b-login').disabled=false;$('b-login').textContent='Entrar';}};
+$('salir').onclick=()=>{localStorage.removeItem('lcx_tok');sessionStorage.removeItem('lcx_tok');location.reload();};
+function vista(t){['libros','peticiones','metricas','clics','ajustes'].forEach(v=>$('v-'+v).hidden=v!==t);
+ document.querySelectorAll('.tab[data-t]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+ if(t==='peticiones')peticiones();if(t==='metricas'||t==='clics')metricas(t);if(t==='ajustes')ajustes();history.replaceState(null,'','#'+t);}
+document.querySelectorAll('.tab[data-t]').forEach(b=>b.onclick=()=>vista(b.dataset.t));
+
+async function iniciar(){
+ $('v-login').hidden=true;$('tabs').hidden=false;
+ $('lcnt').textContent='Cargando libros…';
+ const [d,c,e]=await Promise.all([fetch('../data.json',{cache:'no-store'}).then(r=>r.json()),leer('config.json'),leer('peticiones.json')]);
+ CFG=c.data||{};EST=(e.data&&e.data.estados)||{};
+ B=d.libros.map(b=>({...b,nt:norm(b.t),x:norm([b.t,b.a.join(' '),b.c.join(' ')].join(' '))}));
+ const cc={},ca={};B.forEach(b=>{b.c.forEach(x=>cc[x]=(cc[x]||0)+1);b.a.forEach(x=>ca[x]=(ca[x]||0)+1);});
+ (d.categorias||[]).forEach(x=>{if(!(x.nombre in cc))cc[x.nombre]=0;});(d.autores||[]).forEach(x=>{if(!(x.nombre in ca))ca[x.nombre]=0;});
+ CATS=Object.keys(cc).sort((a,b)=>a.localeCompare(b,'es'));AUTS=Object.keys(ca).sort((a,b)=>a.localeCompare(b,'es'));
+ $('lcat').innerHTML='<option value="">Todas las categorías</option>'+CATS.map(x=>`<option>${esc(x)}</option>`).join('');
+ $('laut').innerHTML='<option value="">Todas las marcas</option>'+AUTS.map(x=>`<option>${esc(x)}</option>`).join('');
+ document.body.insertAdjacentHTML('beforeend',`<datalist id="dl-cat">${CATS.map(x=>`<option value="${esc(x)}">`).join('')}</datalist><datalist id="dl-aut">${AUTS.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`);
+ libros();const h=location.hash.slice(1);vista(['peticiones','metricas','clics','ajustes'].includes(h)?h:'libros');
+ if(CFG.peticiones_url)cargarFilas().then(()=>contarPend()).catch(()=>{});
+}
+
+/* ---------- Libros ---------- */
+function filtrados(){const w=norm($('lq').value).split(' ').filter(Boolean),c=$('lcat').value,a=$('laut').value;
+ return B.filter(b=>(!c||b.c.includes(c))&&(!a||b.a.includes(a))&&w.every(x=>b.x.includes(x)));}
+function libros(){const r=filtrados(),N=50,pg=Math.max(0,Math.min(page,Math.ceil(r.length/N)-1));page=pg;
+ $('lcnt').textContent=`${r.length.toLocaleString('es')} ${r.length===1?'libro':'libros'}`;
+ $('ltb').innerHTML=r.slice(pg*N,pg*N+N).map(b=>`<tr><td>${b.p?`<img class="cv" src="${esc(cover(b.p))}" alt="" loading="lazy">`:'<span class="cv"></span>'}</td><td><div class="tt">${esc(b.t)}</div><a href="../#${esc(b.s)}" target="_blank" rel="noopener" class="hint">Ver en el catálogo</a></td><td class="hide-m">${b.a.map(x=>`<span class="pill">${esc(x)}</span>`).join('')}</td><td class="hide-m">${b.c.map(x=>`<span class="pill">${esc(x)}</span>`).join('')}</td><td><button class="b3 sm" data-ed="${esc(b.s)}">Editar</button></td></tr>`).join('')||'<tr><td colspan="5">No hay libros con esa búsqueda.</td></tr>';
+ const tp=Math.ceil(r.length/N);$('lpg').innerHTML=tp>1?`<button class="b3 sm" id="pp" ${pg?'':'disabled'}>Anterior</button><span>Página ${pg+1} de ${tp}</span><button class="b3 sm" id="pn" ${pg<tp-1?'':'disabled'}>Siguiente</button>`:'';
+ if($('pp'))$('pp').onclick=()=>{page--;libros();scrollTo(0,0)};if($('pn'))$('pn').onclick=()=>{page++;libros();scrollTo(0,0)};
+ document.querySelectorAll('[data-ed]').forEach(x=>x.onclick=()=>editar(x.dataset.ed));}
+['lq','lcat','laut'].forEach(id=>$(id).addEventListener('input',()=>{page=0;libros();}));
+
+function lista(id,vals,dl,ph){const w=$(id);let v=[...vals];
+ const draw=()=>{w.querySelector('.chips').innerHTML=v.map((x,i)=>`<span class="chip">${esc(x)}<button type="button" data-i="${i}" aria-label="Quitar ${esc(x)}">×</button></span>`).join('')||'<span class="hint">Ninguna</span>';
+  w.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{v.splice(+b.dataset.i,1);draw();});};
+ w.innerHTML=`<div class="chips"></div><div class="addr"><input type="text" list="${dl}" placeholder="${ph}"><button type="button" class="b3">Agregar</button></div>`;
+ const inp=w.querySelector('input'),add=()=>{const t=inp.value.replace(/\s+/g,' ').trim();if(t&&!v.includes(t))v.push(t);inp.value='';draw();inp.focus();};
+ w.querySelector('button.b3').onclick=add;inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add();}};draw();
+ return ()=>{const t=inp.value.replace(/\s+/g,' ').trim();if(t&&!v.includes(t))v.push(t);return v;};}
+async function editar(slug){
+ const ov=document.createElement('div');ov.className='ov';ov.innerHTML='<div class="dr" role="dialog" aria-modal="true" style="position:relative"><button class="x" aria-label="Cerrar">×</button><p>Cargando…</p></div>';
+ document.body.appendChild(ov);const dr=ov.firstChild,cerrar=()=>ov.remove();
+ ov.onclick=e=>{if(e.target===ov||e.target.closest('.x'))cerrar();};
+ let f;try{f=await leer(`content/libros/${slug}.json`);}catch(e){dr.querySelector('p').textContent='No se pudo abrir: '+e.message;return;}
+ if(!f.data){dr.querySelector('p').textContent='Este libro ya no existe.';return;}const L=f.data;
+ dr.innerHTML=`<button class="x" aria-label="Cerrar">×</button><h2>Editar libro</h2><p class="hint" style="margin:0 0 6px">${esc(slug)}</p>
+ ${L.portada?`<img src="${esc(cover(L.portada))}" alt="" style="width:90px;border-radius:6px;margin:6px 0">`:''}
+ <label class="l" for="et">Título</label><input id="et" type="text" maxlength="200" value="${esc(L.titulo)}">
+ <label class="l">Categorías</label><div id="ec"></div>
+ <label class="l">Marca (autor)</label><div id="ea"></div>
+ <div class="row" style="margin-top:20px"><button class="b" id="eg" style="flex:0 0 auto">Guardar cambios</button><button class="b3" id="ex" style="flex:0 0 auto">Cancelar</button></div><p class="err" id="ee"></p>`;
+ const gc=lista('ec',L.categorias||[],'dl-cat','Escribe o elige una categoría'),ga=lista('ea',L.autores||[],'dl-aut','Escribe o elige una marca');
+ $('ex').onclick=cerrar;$('et').focus();
+ $('eg').onclick=async()=>{const t=$('et').value.replace(/\s+/g,' ').trim(),c=gc(),a=ga();
+  if(!t){$('ee').textContent='El título no puede quedar vacío.';return;}
+  $('eg').disabled=true;$('eg').textContent='Guardando…';$('ee').textContent='';
+  try{await cambiar(`content/libros/${slug}.json`,d=>{if(!d)throw new Error('Este libro ya no existe.');d.titulo=t;d.categorias=c;d.autores=a;return d;},`Panel: editar «${t}»`,1);
+   const b=B.find(x=>x.s===slug);if(b){b.t=t;b.c=c;b.a=a;b.nt=norm(t);b.x=norm([t,a.join(' '),c.join(' ')].join(' '));}
+   c.forEach(x=>{if(!CATS.includes(x))CATS.push(x);});a.forEach(x=>{if(!AUTS.includes(x))AUTS.push(x);});
+   cerrar();libros();toast('Guardado. Se verá en el catálogo en uno o dos minutos.');}
+  catch(e){$('ee').textContent=e.status===401?'Tu sesión venció. Cierra sesión y vuelve a entrar.':'No se pudo guardar: '+e.message;$('eg').disabled=false;$('eg').textContent='Guardar cambios';}};
+ dr.querySelector('.x').onclick=cerrar;}
+
+/* ---------- Peticiones ---------- */
+const STOP=new Set('libro libros pdf descargar gratis para como sobre desde entre este esta todo todos cristiano cristianos edicion version completo tomo volumen quiero necesito busco'.split(' '));
+function palabras(t){let n=' '+norm(t)+' ';for(const s of [' por ',' del autor ',' autor ']){const p=n.lastIndexOf(s);if(p>12)n=n.slice(0,p);}
+ const w=[];for(const x of n.trim().split(' '))if((x.length>=4||(x.length>=2&&/^\d+$/.test(x)))&&!STOP.has(x)&&!w.includes(x))w.push(x);return w;}
+function coinciden(t,max){const w=palabras(t);if(!w.length)return [];const tn=norm(t);
+ const tries=w.length===1?[w]:[w.slice(0,4),w.slice(0,3),w.slice(0,2)];
+ for(const ws of tries){const r=B.filter(b=>ws.every(x=>b.nt.includes(x)));
+  if(r.length)return r.sort((a,b)=>(b.nt===tn)-(a.nt===tn)||(b.nt.includes(tn))-(a.nt.includes(tn))||a.t.length-b.t.length).slice(0,max);
+  if(ws.length<=2)break;}return [];}
+const crd=iso=>{const d=new Date(iso);return isNaN(d)?iso:d.toLocaleString('es-CR',{timeZone:'America/Costa_Rica',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});};
+async function cargarFilas(){const r=await fetch(CFG.peticiones_url,{cache:'no-store'});const j=await r.json();if(!j.ok)throw new Error('La hoja no respondió bien.');FILAS=j.filas||[];return FILAS;}
+function estadoDe(tn){return (EST[tn]&&EST[tn].estado)||'pendiente';}
+function grupos(dias){const desde=Date.now()-dias*864e5,g={};
+ for(const [f,t,tn,q,dv] of FILAS){const st=estadoDe(tn);if(st==='borrado')continue;
+  const x=g[tn]||(g[tn]={tn,titulo:t,veces:0,movil:0,primera:f,ultima:f,enper:0});x.veces++;if(dv==='mobile')x.movil++;if(f<x.primera)x.primera=f;if(f>x.ultima){x.ultima=f;x.titulo=t;}if(Date.parse(f)>=desde)x.enper++;}
+ return Object.values(g);}
+function contarPend(){if(!FILAS)return;const n=grupos(3650).filter(x=>estadoDe(x.tn)==='pendiente').length;$('npend').hidden=!n;$('npend').textContent=n;}
+function pasosHTML(){return `<ol>
+<li>Abre <a href="https://sheets.new" target="_blank" rel="noopener">una hoja de cálculo nueva de Google</a> con tu cuenta y ponle de nombre <b>Peticiones del catálogo</b>.</li>
+<li>En la hoja, entra a <b>Extensiones › Apps Script</b>.</li>
+<li>Borra lo que aparece, pega el código de abajo y pulsa <b>Guardar</b>.</li>
+<li>Pulsa <b>Implementar › Nueva implementación</b>, elige el tipo <b>Aplicación web</b>, en «Ejecutar como» deja <b>Yo</b> y en «Quién tiene acceso» elige <b>Cualquier usuario</b>. Pulsa <b>Implementar</b> y autoriza con tu cuenta.</li>
+<li>Copia la <b>URL de la aplicación web</b> (termina en <code>/exec</code>), pégala en <b>Ajustes</b> de este panel y pulsa Guardar.</li></ol>
+<div class="row"><b style="flex:1 1 auto">Código para pegar</b><button class="b3 sm" style="flex:0 0 auto" id="copiar">Copiar código</button></div><pre id="codigo">Cargando…</pre>`;}
+async function mostrarCodigo(){try{const t=await (await fetch('peticiones-apps-script.gs',{cache:'no-store'})).text();$('codigo').textContent=t;$('copiar').onclick=()=>navigator.clipboard.writeText(t).then(()=>toast('Código copiado'));}catch(e){$('codigo').textContent='No se pudo cargar el código.';}}
+async function peticiones(){
+ if(!CFG.peticiones_url){$('p-main').hidden=true;$('p-setup').hidden=false;$('p-setup').innerHTML='<h2>Falta conectar la hoja de peticiones</h2><p>Los pedidos de los lectores se guardan gratis en una hoja de cálculo de Google tuya. Se hace una sola vez:</p>'+pasosHTML();mostrarCodigo();return;}
+ $('p-setup').hidden=true;$('p-main').hidden=false;
+ if(!FILAS){$('ptb').innerHTML='<tr><td colspan="7">Cargando pedidos…</td></tr>';try{await cargarFilas();}catch(e){$('ptb').innerHTML=`<tr><td colspan="7" class="err">No se pudo leer la hoja de peticiones: ${esc(e.message)}</td></tr>`;return;}}
+ const dias=+$('pdias').value,desde=Date.now()-dias*864e5,G=grupos(dias),en=FILAS.filter(r=>Date.parse(r[0])>=desde&&estadoDe(r[2])!=='borrado');
+ const hoy=new Date().toLocaleDateString('en-CA',{timeZone:'America/Costa_Rica'}),ddia=iso=>new Date(iso).toLocaleDateString('en-CA',{timeZone:'America/Costa_Rica'});
+ const tot=Math.max(1,en.length),mov=en.filter(r=>r[4]==='mobile').length;
+ const k=[[G.filter(x=>estadoDe(x.tn)==='pendiente').length,'libros pendientes (todos)'],[en.length,'pedidos en el periodo'],[new Set(en.map(r=>r[2])).size,'libros distintos en el periodo'],[G.filter(x=>estadoDe(x.tn)==='subido').length,'marcados «Ya está»'],[FILAS.filter(r=>ddia(r[0])===hoy).length,'pedidos hoy'],[Math.round(100*mov/tot)+'%','desde celular']];
+ $('pk').innerHTML=k.map(([a,b])=>`<div><b>${esc(typeof a==='number'?a.toLocaleString('es'):a)}</b><small>${esc(b)}</small></div>`).join('');
+ const serie={};FILAS.forEach(r=>{if(estadoDe(r[2])!=='borrado'){const d=ddia(r[0]);serie[d]=(serie[d]||0)+1;}});let svg='',mx=1;const ds=[];
+ for(let i=29;i>=0;i--){const d=new Date(Date.now()-i*864e5).toLocaleDateString('en-CA',{timeZone:'America/Costa_Rica'});ds.push(d);mx=Math.max(mx,serie[d]||0);}
+ ds.forEach((d,i)=>{const v=serie[d]||0,h=Math.round(70*v/mx);svg+=`<rect x="${i*22}" y="${80-Math.max(1,h)}" width="16" height="${Math.max(1,h)}" rx="3" fill="${v?'#1A5FD6':'#dcdcde'}"><title>${d.slice(8)}/${d.slice(5,7)}: ${v}</title></rect>`;});$('pg').innerHTML=svg;
+ const lab={pendiente:'Pendientes',subido:'Ya están',no:'No disponibles'};
+ $('pest').innerHTML=Object.entries(lab).map(([e,l])=>`<button class="tab" data-e="${e}" aria-selected="${e===pestado}">${l} (${G.filter(x=>estadoDe(x.tn)===e).length})</button>`).join('');
+ $('pest').querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{pestado=b.dataset.e;peticiones();});
+ const acc=pestado==='pendiente'?[['subido','Ya está'],['no','No disponible'],['borrado','Borrar (spam)']]:[['pendiente','Volver a pendiente'],['borrado','Borrar']];
+ $('pacc').innerHTML=acc.map(([e,l])=>`<button class="b3 sm${e==='borrado'?' bd':''}" data-bulk="${e}" disabled style="flex:0 0 auto">${l}</button>`).join('');
+ $('pcol').textContent=pestado==='pendiente'?'¿Ya está en el catálogo?':'Libro enlazado';
+ const lst=G.filter(x=>estadoDe(x.tn)===pestado&&(pestado==='pendiente'||x.enper||true)).sort((a,b)=>b.veces-a.veces||(b.ultima>a.ultima?1:-1));
+ $('ptb').innerHTML=lst.map(x=>{let co='';
+  if(pestado==='pendiente'){co=coinciden(x.titulo,2).map(b=>`<div class="co"><a href="../#${esc(b.s)}" target="_blank" rel="noopener">${b.p?`<img src="${esc(cover(b.p))}" alt="">`:''}${esc(b.t)}</a> <button class="b3 sm" data-set="subido" data-tn="${esc(x.tn)}" data-slug="${esc(b.s)}">Es este · Ya está</button></div>`).join('')||'<span class="tag">No está en el catálogo</span>';}
+  else{const s=EST[x.tn]&&EST[x.tn].slug,b=s&&B.find(y=>y.s===s);co=b?`<a href="../#${esc(b.s)}" target="_blank" rel="noopener">${esc(b.t)}</a>`:'—';}
+  const ac=pestado==='pendiente'?`<button class="b sm" data-set="subido" data-tn="${esc(x.tn)}">Ya está</button> <button class="b3 sm" data-set="no" data-tn="${esc(x.tn)}">No disponible</button>`:`<button class="b3 sm" data-set="pendiente" data-tn="${esc(x.tn)}">Volver a pendiente</button>`;
+  const pc=x.veces-x.movil;
+  return `<tr><td><input type="checkbox" class="psel" value="${esc(x.tn)}"></td><td class="tt">${esc(x.titulo)}</td><td><b>${x.veces}</b></td><td class="hide-m">${x.movil?'Celular '+x.movil:''}${x.movil&&pc?' · ':''}${pc?'Computadora '+pc:''}</td><td class="hide-m">${esc(crd(x.primera))}<br><small>${esc(crd(x.ultima))}</small></td><td>${co}</td><td>${ac}</td></tr>`;}).join('')||'<tr><td colspan="7">No hay libros en esta lista.</td></tr>';
+ const sel=()=>[...document.querySelectorAll('.psel:checked')].map(c=>c.value);
+ const up=()=>{const n=sel().length;$('psel').textContent='Seleccionados: '+n;document.querySelectorAll('[data-bulk]').forEach(b=>b.disabled=!n);};
+ $('pall').checked=false;$('pall').onchange=()=>{document.querySelectorAll('.psel').forEach(c=>c.checked=$('pall').checked);up();};
+ document.querySelectorAll('.psel').forEach(c=>c.onchange=up);up();
+ document.querySelectorAll('[data-bulk]').forEach(b=>b.onclick=()=>{const s=sel();if(b.dataset.bulk==='borrado'&&!confirm(`¿Borrar ${s.length} libro(s) de la lista?`))return;marcar(s,b.dataset.bulk);});
+ document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>marcar([b.dataset.tn],b.dataset.set,b.dataset.slug));
+ $('pult').innerHTML=FILAS.filter(r=>estadoDe(r[2])!=='borrado').slice(-60).reverse().map(r=>`<tr><td>${esc(crd(r[0]))}</td><td class="tt">${esc(r[1])}</td><td class="hide-m">${esc(r[3])}</td><td class="hide-m">${r[4]==='mobile'?'Celular':'Computadora'}</td><td>${({pendiente:'Pendiente',subido:'Ya está',no:'No disponible'})[estadoDe(r[2])]}</td></tr>`).join('')||'<tr><td colspan="5">Todavía no hay pedidos.</td></tr>';
+ contarPend();}
+async function marcar(tns,estado,slug){
+ if(!tns.length)return;toast('Guardando…');
+ try{const d=await cambiar('peticiones.json',p=>{p=p&&p.estados?p:{estados:{}};const now=new Date().toISOString();
+   for(const tn of tns){if(estado==='pendiente'){delete p.estados[tn];continue;}
+    let s=slug||'';if(estado==='subido'&&!s){const g=FILAS.find(r=>r[2]===tn);const c=g&&coinciden(g[1],1);s=c&&c[0]?c[0].s:'';}
+    p.estados[tn]={estado,slug:estado==='subido'?s:'',fecha:now};}
+   return p;},`Panel: peticiones (${tns.length}) → ${estado}`,1,null);
+  EST=d.estados;toast(estado==='borrado'?'Borrado de la lista.':'Listo.');peticiones();}
+ catch(e){toast('No se pudo guardar: '+e.message);}}
+$('pdias').onchange=()=>peticiones();
+$('precarga').onclick=async()=>{FILAS=null;try{const e=await leer('peticiones.json');EST=(e.data&&e.data.estados)||{};}catch(_){}peticiones();};
+
+
+/* ---------- Métricas y clics ---------- */
+const PAIS={America_Costa_Rica:'Costa Rica',America_Mexico_City:'México',America_Monterrey:'México',America_Merida:'México',America_Cancun:'México',America_Chihuahua:'México',America_Hermosillo:'México',America_Mazatlan:'México',America_Tijuana:'México',America_Matamoros:'México',America_Bahia_Banderas:'México',America_Ojinaga:'México',America_Ciudad_Juarez:'México',America_Guatemala:'Guatemala',America_El_Salvador:'El Salvador',America_Tegucigalpa:'Honduras',America_Managua:'Nicaragua',America_Panama:'Panamá',America_Bogota:'Colombia',America_Caracas:'Venezuela',America_Lima:'Perú',America_Guayaquil:'Ecuador',America_La_Paz:'Bolivia',America_Santiago:'Chile',America_Punta_Arenas:'Chile',America_Asuncion:'Paraguay',America_Montevideo:'Uruguay',America_Santo_Domingo:'República Dominicana',America_Puerto_Rico:'Puerto Rico',America_Havana:'Cuba',America_Sao_Paulo:'Brasil',America_Manaus:'Brasil',America_Fortaleza:'Brasil',America_Recife:'Brasil',America_Belem:'Brasil',America_Bahia:'Brasil',America_Toronto:'Canadá',America_Vancouver:'Canadá',America_Montreal:'Canadá',America_New_York:'Estados Unidos',America_Chicago:'Estados Unidos',America_Denver:'Estados Unidos',America_Phoenix:'Estados Unidos',America_Los_Angeles:'Estados Unidos',America_Anchorage:'Estados Unidos',America_Detroit:'Estados Unidos',America_Indiana_Indianapolis:'Estados Unidos',America_Kentucky_Louisville:'Estados Unidos',America_Boise:'Estados Unidos',Pacific_Honolulu:'Estados Unidos',Europe_Madrid:'España',Atlantic_Canary:'España',Africa_Ceuta:'España',Europe_Lisbon:'Portugal',Europe_London:'Reino Unido',Europe_Paris:'Francia',Europe_Berlin:'Alemania',Europe_Rome:'Italia',Europe_Zurich:'Suiza',Europe_Brussels:'Bélgica',Europe_Amsterdam:'Países Bajos',Africa_Malabo:'Guinea Ecuatorial'};
+const lugar=z=>{const k=String(z).replace(/\//g,'_');if(PAIS[k])return PAIS[k];if(/^America_Argentina/.test(k))return 'Argentina';if(!z||z==='?')return 'Desconocido';return String(z).split('/').pop().replace(/_/g,' ');};
+const ciudad=z=>String(z||'').split('/').pop().replace(/_/g,' ');
+const hms=s=>{s=Math.round(s||0);const m=Math.floor(s/60),x=s%60;return m?`${m} min ${x} s`:`${x} s`;};
+let MET={},mdias=30;
+function barras(o,max){const e=Object.entries(o);if(!e.length)return '<p class="cnt">Sin datos todavía.</p>';const mx=Math.max(1,...e.map(x=>x[1]));
+ return '<table>'+e.slice(0,max||15).map(([k,v])=>`<tr><td style="width:45%">${esc(k)}</td><td><div style="display:flex;align-items:center;gap:8px"><div style="height:10px;border-radius:5px;background:#1A5FD6;width:${Math.max(2,Math.round(100*v/mx))}%"></div><b>${v.toLocaleString('es')}</b></div></td></tr>`).join('')+'</table>';}
+async function cargarMet(d,forzar){if(!forzar&&MET[d])return MET[d];const u=CFG.peticiones_url+(CFG.peticiones_url.includes('?')?'&':'?')+'m=metricas&dias='+d;
+ const j=await (await fetch(u,{cache:'no-store'})).json();if(!j.ok)throw new Error('La hoja no respondió bien.');if(j.vistas==null)throw new Error('La hoja tiene el código viejo. Pega el código nuevo y crea una nueva versión de la implementación.');return MET[d]=j;}
+async function metricas(t,forzar){
+ const body=$(t==='metricas'?'m-body':'c-body');
+ if(!CFG.peticiones_url){body.innerHTML='<div class="card"><h2>Falta conectar la hoja</h2><p>Las métricas se guardan en la misma hoja de Google que las peticiones. Conéctala una vez en <b>Ajustes</b>.</p></div>';return;}
+ document.querySelectorAll('.mdias').forEach(s=>s.value=String(mdias));
+ body.innerHTML='<p class="cnt">Cargando…</p>';let m;
+ try{m=await cargarMet(mdias,forzar);}catch(e){body.innerHTML=`<p class="err">No se pudieron leer las métricas: ${esc(e.message==='Failed to fetch'?'la hoja no respondió.':e.message)}</p>`;return;}
+ if(t==='metricas'){
+  const k=[[m.vistas,'páginas vistas'],[m.sesiones,'visitas (sesiones)'],[m.visitantes,'visitantes distintos'],[hms(m.duracion),'duración media de la visita'],[m.sesiones?((m.vistas/m.sesiones).toFixed(1)).replace('.',','):'0','páginas por visita'],[m.hoy,'páginas vistas hoy'],[(m.sesiones?Math.round(100*m.movil/m.sesiones):0)+'%','visitas desde celular']];
+  const ds=[];for(let i=29;i>=0;i--)ds.push(new Date(Date.now()-i*864e5).toLocaleDateString('en-CA',{timeZone:'America/Costa_Rica'}));
+  const mx=Math.max(1,...ds.map(d=>(m.serie[d]||{}).s||0));
+  const svg=ds.map((d,i)=>{const v=(m.serie[d]||{}).s||0,pv=(m.serie[d]||{}).v||0,h=Math.round(70*v/mx);return `<rect x="${i*22}" y="${80-Math.max(1,h)}" width="16" height="${Math.max(1,h)}" rx="3" fill="${v?'#1E9E5A':'#dcdcde'}"><title>${d.slice(8)}/${d.slice(5,7)}: ${v} visitas, ${pv} páginas</title></rect>`;}).join('');
+  const paises={},ciud={};m.zonas.forEach(([z,n])=>{const p=lugar(z);paises[p]=(paises[p]||0)+n;const c=ciudad(z);if(c&&z!=='?')ciud[`${c} (${p})`]=(ciud[`${c} (${p})`]||0)+n;});
+  const so=o=>Object.fromEntries(Object.entries(o).sort((a,b)=>b[1]-a[1]));
+  const pg={};m.paginas.forEach(([p,n])=>{const b=B.find(x=>x.s===p);pg[p==='/'?'Inicio':p==='/categorias'?'Categorías':p==='/autores'?'Autores':b?b.t:p]=n;});
+  const idi={es:'Español',en:'Inglés',pt:'Portugués',fr:'Francés'},il={};m.idiomas.forEach(([l,n])=>il[idi[l]||l]=n);
+  const or={};m.origenes.forEach(([o,n])=>or[o==='directo'?'Directo o sin dato':o]=n);
+  body.innerHTML=`<div class="k">${k.map(([a,b])=>`<div><b>${esc(typeof a==='number'?a.toLocaleString('es'):a)}</b><small>${esc(b)}</small></div>`).join('')}</div>
+  <div class="card" style="padding:12px"><b style="font-size:14px">Visitas por día (últimos 30)</b><svg width="100%" height="84" viewBox="0 0 660 84" role="img" aria-label="Visitas por día">${svg}</svg></div>
+  <div class="card"><h3>Lugar de la visita</h3><p class="hint">País según la zona horaria del navegador del visitante. Es aproximado: no se guarda la IP.</p>${barras(so(paises),15)}<h3 style="margin-top:16px">Ciudad o zona</h3>${barras(so(ciud),15)}</div>
+  <div class="card"><h3>Páginas más vistas</h3>${barras(pg,20)}</div>
+  <div class="card"><h3>De dónde llegan</h3>${barras(or,15)}<h3 style="margin-top:16px">Idioma del navegador</h3>${barras(il,8)}</div>
+  <p class="hint">Se cuenta desde que conectaste la hoja. Los datos se actualizan cada 2 minutos.</p>`;}
+ else{
+  const rows=Object.entries(m.libros).filter(([,x])=>x[1]||x[2]||x[3]).map(([s,x])=>{const b=B.find(y=>y.s===s);return {s,t:b?b.t:(s==='(sin libro)'?'Botones fuera de un libro':s),v:x[0],d:x[1],tg:x[2],w:x[3]};}).sort((a,b)=>b.d-a.d||(b.tg+b.w)-(a.tg+a.w));
+  const k=[[m.tot.d,'descargas directas'],[m.tot.t,'clics a Telegram'],[m.tot.w,'clics a WhatsApp'],[rows.filter(r=>r.d).length,'libros descargados']];
+  body.innerHTML=`<div class="k">${k.map(([a,b])=>`<div><b>${a.toLocaleString('es')}</b><small>${esc(b)}</small></div>`).join('')}</div>
+  <input type="search" id="cq" placeholder="Buscar un libro" style="margin:6px 0 10px" aria-label="Buscar libro">
+  <div class="tw"><table><thead><tr><th>Libro</th><th>Descargas</th><th>Telegram</th><th>WhatsApp</th><th class="hide-m">Vistas</th></tr></thead><tbody id="ctb"></tbody></table></div>
+  <p class="hint">Un clic en «Descargar directo» cuenta como una descarga. Se cuenta desde que conectaste la hoja.</p>`;
+  const draw=()=>{const w=norm($('cq').value);$('ctb').innerHTML=rows.filter(r=>!w||norm(r.t).includes(w)).slice(0,300).map(r=>`<tr><td>${B.some(y=>y.s===r.s)?`<a href="../#${esc(r.s)}" target="_blank" rel="noopener">${esc(r.t)}</a>`:esc(r.t)}</td><td><b>${r.d}</b></td><td>${r.tg}</td><td>${r.w}</td><td class="hide-m">${r.v}</td></tr>`).join('')||'<tr><td colspan="5">Todavía no hay descargas ni clics en este periodo.</td></tr>';};
+  $('cq').oninput=draw;draw();}}
+document.querySelectorAll('.mdias').forEach(s=>s.onchange=()=>{mdias=+s.value;metricas($('v-metricas').hidden?'clics':'metricas');});
+document.querySelectorAll('.mrec').forEach(b=>b.onclick=()=>metricas($('v-metricas').hidden?'clics':'metricas',true));
+
+/* ---------- Ajustes ---------- */
+function ajustes(){$('aurl').value=CFG.peticiones_url||'';$('pasos').innerHTML=pasosHTML();mostrarCodigo();$('quien').textContent=USER?`Sesión iniciada con la cuenta de GitHub ${USER}.`:'Sesión iniciada.';}
+$('aguardar').onclick=async()=>{const u=$('aurl').value.trim();
+ if(u&&!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)){$('amsg').innerHTML='<span class="err">La dirección debe empezar con https://script.google.com/macros/s/ y terminar en /exec.</span>';return;}
+ $('aguardar').disabled=true;$('amsg').textContent='Probando y guardando…';
+ try{if(u){const j=await (await fetch(u,{cache:'no-store'})).json();if(!j.ok)throw new Error('La hoja respondió con un error.');}
+  CFG=await cambiar('config.json',c=>{c=c||{};if(u)c.peticiones_url=u;else delete c.peticiones_url;return c;},'Panel: dirección de peticiones',1,{});
+  FILAS=null;MET={};contarPend();$('amsg').innerHTML='<span class="ok">Guardado. El botón «Pedir un libro» aparece en el catálogo en uno o dos minutos.</span>';}
+ catch(e){$('amsg').innerHTML=`<span class="err">No se pudo: ${esc(e.message==='Failed to fetch'?'la dirección no respondió. Revisa que la implementación diga «Cualquier usuario».':e.message)}</span>`;}
+ finally{$('aguardar').disabled=false;}};
+
+/* ---------- Arranque ---------- */
+const t=sessionStorage.getItem('lcx_tok')||localStorage.getItem('lcx_tok');
+if(t){entrar(t).then(iniciar).catch(()=>{TOK='';$('v-login').hidden=false;});}else $('v-login').hidden=false;
+})();
+</script></body></html>
