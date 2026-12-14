@@ -1,7 +1,7 @@
 """Sube un lote de PDF a su propia versión (Release) 'pdf-lote-NN' y agrega
 el enlace de descarga a la ficha de cada libro.
 Uso: LOTE=01 python scripts/subir_lote.py"""
-import json, os, subprocess, time, urllib.request
+import json, os, subprocess, time, urllib.parse, urllib.request
 
 REPO = os.environ["GITHUB_REPOSITORY"]
 LOTE = os.environ["LOTE"].zfill(2)
@@ -47,9 +47,14 @@ for item in lista:
     slug, doc = item["slug"], item["doc"]
     destino = f"/tmp/pdf/{slug}.pdf"
     try:
+        ruta = f"content/libros/{slug}.json"
+        if f"{slug}.pdf" in ya and TAG in json.load(open(ruta, encoding="utf-8")).get("pdf", ""):
+            print(f"YA {slug}", flush=True)
+            continue
         url = urls.get(doc)
         if not url:
             raise ValueError(f"sin archivo en medios (doc {doc})")
+        url = urllib.parse.quote(url, safe=":/%?=&~+")
         with get(url, 600) as r, open(destino, "wb") as f:
             while True:
                 b = r.read(1 << 20)
