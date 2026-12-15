@@ -194,3 +194,6 @@ addEventListener('hashchange',route);
  route();tick();
 })();
 }
+
+/* Protección de imágenes: sin clic derecho, sin arrastrar y sin menú al mantener presionado. */
+['contextmenu','dragstart'].forEach(ev=>document.addEventListener(ev,e=>{if(e.target&&e.target.tagName==='IMG')e.preventDefault()},true));
