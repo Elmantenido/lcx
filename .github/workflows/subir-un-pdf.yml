@@ -1,0 +1,29 @@
+name: Subir un PDF desde enlace
+on:
+  workflow_dispatch:
+    inputs:
+      enlace:
+        description: "Enlace público del PDF (Drive, Dropbox, MEGA directo u otro)"
+        required: true
+      nombre:
+        description: "Nombre del archivo, por ejemplo mi-libro.pdf"
+        required: true
+      version:
+        description: "Versión donde se sube"
+        required: true
+        default: "pdf-lote-28"
+permissions:
+  contents: write
+concurrency: subir-pdf
+jobs:
+  subir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/subir_un_pdf.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ENLACE: ${{ inputs.enlace }}
+          NOMBRE: ${{ inputs.nombre }}
+          VERSION: ${{ inputs.version }}
