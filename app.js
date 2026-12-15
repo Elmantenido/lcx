@@ -34,10 +34,15 @@ function pick(kind){
  document.title=`${isC?'Categorías':'Autores'} | ${cfg.nombre||'Libros Cristianos X'}`;
  $('main').innerHTML=`<h2 class="ptitle">${isC?'Categorías':'Autores'}</h2>
  <label class="search small"><input id="pf" type="search" placeholder="${isC?'Buscar categoría':'Buscar autor'}" aria-label="${isC?'Buscar categoría':'Buscar autor'}" autocomplete="off"></label>
- ${isC?'':topAut()}<ul class="plist" id="pl"></ul>`;
+ ${isC?'':topAut()+'<nav class="abc" id="abc" aria-label="Índice alfabético" hidden></nav>'}<ul class="plist" id="pl"></ul>`;
  document.querySelectorAll('.atop a').forEach(a=>a.onclick=e=>{e.preventDefault();st={q:'',cat:'',aut:a.dataset.v};$('q').value='';history.pushState(null,'',location.pathname);route();scrollTo(0,0)});
  const draw=()=>{const w=norm($('pf').value).trim();if($('atop'))$('atop').hidden=!!w;
-  $('pl').innerHTML=items.filter(x=>!w||norm(x.nombre).includes(w)).map(x=>`<li><button class="pi" data-v="${esc(x.nombre)}"><span>${esc(x.nombre)}</span><b>${x.libros}</b></button></li>`).join('')||'<li class="empty">Sin resultados.</li>';
+  const it=x=>`<li><button class="pi" data-v="${esc(x.nombre)}"><span>${esc(x.nombre)}</span><b>${x.libros}</b></button></li>`;
+  if(!isC&&!w){const G={};items.forEach(x=>{let l=norm(x.nombre).replace(/[^a-z0-9]/g,'')[0]||'#';l=/[a-z]/.test(l)?l.toUpperCase():'#';(G[l]=G[l]||[]).push(x)});const L=Object.keys(G).sort((a,b)=>a==='#'?1:b==='#'?-1:a.localeCompare(b));
+   $('abc').innerHTML=L.map(l=>`<button type="button" data-l="${l}">${l}</button>`).join('');$('abc').hidden=false;
+   $('pl').className='alist';$('pl').innerHTML=L.map(l=>`<li class="alet" id="letra-${l==='#'?'num':l}"><h3>${l}</h3><ul class="plist">${G[l].map(it).join('')}</ul></li>`).join('');
+   $('abc').querySelectorAll('button').forEach(b=>b.onclick=()=>{const t=$('letra-'+(b.dataset.l==='#'?'num':b.dataset.l));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
+  }else{if($('abc'))$('abc').hidden=true;$('pl').className='plist';$('pl').innerHTML=items.filter(x=>!w||norm(x.nombre).includes(w)).map(it).join('')||'<li class="empty">Sin resultados.</li>'}
   document.querySelectorAll('.pi').forEach(b=>b.onclick=()=>{st={q:'',cat:isC?b.dataset.v:'',aut:isC?'':b.dataset.v};$('q').value='';history.pushState(null,'',location.pathname);route();scrollTo(0,0)});};
  $('pf').oninput=draw;draw();scrollTo(0,0);
 }
