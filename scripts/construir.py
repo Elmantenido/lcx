@@ -30,6 +30,8 @@ for f in sorted(glob.glob("content/libros/*.json")):
     r = b.get("resumen") or b.get("descripcion") or ""
     L.append({"t": b["titulo"], "s": b["slug"], "p": b.get("portada", ""), "a": b.get("autores", []),
               "c": b.get("categorias", []), "r": r[:220], "o": b.get("id_original") or 10**9, "d": claves(b)})
+    if b.get("fijado"):
+        L[-1]["f"] = 1
 L.sort(key=lambda b: -b["o"])
 D = []
 for b in L:

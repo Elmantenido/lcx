@@ -88,7 +88,8 @@ async function pfLoad(){if(PF===undefined){try{PF=await import('./pagefind/pagef
 function loadDescr(){if(DS)return DS;DS=fetch('descr.json?t='+Math.floor(Date.now()/3e5)).then(r=>r.ok?r.json():null).then(e=>{if(e&&e.d&&e.d.length===B.length){B.forEach((b,i)=>b.nd=e.d[i]||'');if(st.q.trim()&&!location.hash.slice(1))list(true)}}).catch(()=>{});return DS}
 // Inicio: cada 30 minutos el último libro de la lista pasa a ser el primero.
 const ROT=18e5,ROT0=Date.UTC(2026,11,15,16,30);
-function rot(L){const n=L.length;if(!n)return L;const k=Math.floor((Date.now()-ROT0)/ROT)%n;return k>0?L.slice(n-k).concat(L.slice(0,n-k)):L}
+// Libros con "fijado": true en su ficha van siempre primero en el inicio; el resto rota.
+function rot(L){const F=L.filter(b=>b.f);if(F.length)return F.concat(rot(L.filter(b=>!b.f)));const n=L.length;if(!n)return L;const k=Math.floor((Date.now()-ROT0)/ROT)%n;return k>0?L.slice(n-k).concat(L.slice(0,n-k)):L}
 function tick(){setTimeout(()=>{if(!location.hash.slice(1)&&!st.q.trim()&&!st.cat&&!st.aut)list(true);tick()},ROT-(Date.now()-ROT0)%ROT+500)}
 function list(keep){
  $('hero').hidden=false; $('qx').hidden=!$('q').value; if(!keep) shown=48;
