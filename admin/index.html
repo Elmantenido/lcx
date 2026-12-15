@@ -111,7 +111,7 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
 <select id="lcat" aria-label="Categoría"><option value="">Todas las categorías</option></select>
 <select id="laut" aria-label="Marca o autor"><option value="">Todas las marcas</option></select>
 </div>
-<div class="cnt" id="lcnt"></div>
+<div class="row" style="justify-content:space-between;align-items:center"><div class="cnt" id="lcnt" style="flex:1 1 auto"></div><button class="b" id="lnuevo" type="button" style="flex:0 0 auto">+ Nuevo libro</button></div>
 <div class="tw"><table><thead><tr><th></th><th>Título</th><th class="hide-m">Marca (autor)</th><th class="hide-m">Categorías</th><th></th></tr></thead><tbody id="ltb"></tbody></table></div>
 <div class="pager" id="lpg"></div>
 <p class="hint">Los cambios se ven en el catálogo uno o dos minutos después de guardar. El enlace del libro no cambia aunque cambies el título. <a href="cms/">Editor avanzado</a> para resumen, descripción y portada.</p>
@@ -191,7 +191,7 @@ async function gh(ruta,metodo,cuerpo){
  return ghf('/contents/'+ruta+'?ref=main');}
 async function leer(path){try{const j=await gh(path,'GET');return {sha:j.sha,data:JSON.parse(dec(j.content))};}catch(e){if(e.status===404)return {sha:null,data:null};throw e;}}
 async function escribir(path,data,sha,msg,indent){
- const txt=indent==null?JSON.stringify(data):JSON.stringify(data,null,indent);
+ const txt=indent==null?JSON.stringify(data):JSON.stringify(data,null,indent)+(indent===1?'\n':'');
  return gh(path,'PUT',{message:msg,content:enc(txt),sha:sha||undefined});}
 /* Cambia un archivo JSON con reintento si otro guardado llegó antes. */
 async function cambiar(path,fn,msg,indent,vacio){
@@ -302,27 +302,13 @@ async function editar(slug){
  <div class="row" style="margin-top:20px"><button class="b" id="eg" style="flex:0 0 auto">Guardar cambios</button><button class="b3" id="ex" style="flex:0 0 auto">Cancelar</button></div><p class="err" id="ee"></p>`;
  const gc=lista('ec',L.categorias||[],'dl-cat','Escribe o elige una categoría'),ga=lista('ea',L.autores||[],'dl-aut','Escribe o elige una marca');
  $('ex').onclick=cerrar;$('et').focus();
- $('eup').onclick=async()=>{const fl=$('ef').files[0],m=$('eum');
-  if(!fl){m.innerHTML='<span class="err">Elige primero el archivo PDF.</span>';return;}
-  if(fl.size>150*1048576){m.innerHTML='<span class="err">El PDF pesa más de 150 MB.</span>';return;}
-  const buf=new Uint8Array(await fl.arrayBuffer());if(String.fromCharCode(...buf.slice(0,5))!=='%PDF-'){m.innerHTML='<span class="err">Ese archivo no es un PDF.</span>';return;}
-  $('eup').disabled=true;m.textContent='Subiendo… puede tardar un par de minutos.';
-  try{/* GitHub acepta archivos de hasta 100 MB por envío: se manda en partes de 40 MB y el flujo las une. */
-   const PARTE=40*1048576,shas=[];
-   for(let o=0,n=1,t=Math.ceil(buf.length/PARTE);o<buf.length;o+=PARTE,n++){m.textContent=t>1?`Enviando el archivo a GitHub… parte ${n} de ${t}`:'Enviando el archivo a GitHub…';
-    const sub=buf.subarray(o,o+PARTE);let b64='';for(let i=0;i<sub.length;i+=0x8000)b64+=String.fromCharCode.apply(null,sub.subarray(i,i+0x8000));
-    const bl=await ghf('/git/blobs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({content:btoa(b64),encoding:'base64'})});shas.push(bl.sha);}
-   const antes=Date.now()-60000;
-   await ghf('/actions/workflows/pdf-desde-panel.yml/dispatches',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref:'main',inputs:{blob:shas.join(','),slug}})});
-   m.textContent='Publicando el PDF… suele tardar uno o dos minutos. Puedes cerrar esta ventana.';
-   let fin=null;for(let i=0;i<60&&!fin;i++){await new Promise(r=>setTimeout(r,8000));
-    try{const rs=await ghf('/actions/workflows/pdf-desde-panel.yml/runs?per_page=5&event=workflow_dispatch');const run=(rs.workflow_runs||[]).find(x=>Date.parse(x.created_at)>=antes);if(run&&run.status==='completed')fin=run;}catch(_){}}
-   if(!fin)throw new Error('Sigue en proceso. Revisa en unos minutos si el libro ya tiene «Descargar directo».');
-   if(fin.conclusion!=='success')throw new Error('GitHub no pudo publicar el PDF. Inténtalo de nuevo.');
+ $('eup').onclick=async()=>{const m=$('eum');let buf;try{buf=await leerPdf($('ef').files[0]);}catch(e){m.innerHTML=`<span class="err">${esc(e.message)}</span>`;return;}
+  $('eup').disabled=true;
+  try{await pdfAGithub(slug,buf,t=>m.textContent=t);
    const nf=await leer(`content/libros/${slug}.json`);if(nf.data){L.k=nf.data.k;L.pdf_mb=nf.data.pdf_mb;}
    $('epa').textContent=`Tiene PDF${L.pdf_mb?` (${String(L.pdf_mb).replace('.',',')} MB)`:''}. Si subes otro, reemplaza al actual.`;$('ef').value='';
    m.innerHTML='<span class="ok">PDF publicado. El botón «Descargar directo» aparece en el catálogo en uno o dos minutos.</span>';}
-  catch(e){m.innerHTML=`<span class="err">${e.status===401?'Tu clave ya no es válida. Vuelve a entrar.':'No se pudo: '+esc(e.message==='Failed to fetch'?'no se pudo conectar con GitHub. Si el PDF es grande, prueba de nuevo.':e.message)}</span>`;}
+  catch(e){m.innerHTML=`<span class="err">${esc(errPdf(e))}</span>`;}
   finally{$('eup').disabled=false;}};
  $('eg').onclick=async()=>{const t=$('et').value.replace(/\s+/g,' ').trim(),c=gc(),a=ga();
   if(!t){$('ee').textContent='El título no puede quedar vacío.';return;}
@@ -333,6 +319,74 @@ async function editar(slug){
    cerrar();libros();toast('Guardado. Se verá en el catálogo en uno o dos minutos.');}
   catch(e){$('ee').textContent=e.status===401?'Tu sesión venció. Cierra sesión y vuelve a entrar.':'No se pudo guardar: '+e.message;$('eg').disabled=false;$('eg').textContent='Guardar cambios';}};
  dr.querySelector('.x').onclick=cerrar;}
+
+
+/* ---------- PDF y portada ---------- */
+async function leerPdf(fl){if(!fl)throw new Error('Elige primero el archivo PDF.');if(fl.size>150*1048576)throw new Error('El PDF pesa más de 150 MB.');
+ const buf=new Uint8Array(await fl.arrayBuffer());if(String.fromCharCode(...buf.slice(0,5))!=='%PDF-')throw new Error('Ese archivo no es un PDF.');return buf;}
+const errPdf=e=>e.status===401?'Tu clave ya no es válida. Vuelve a entrar.':'No se pudo subir el PDF: '+(e.message==='Failed to fetch'?'no se pudo conectar con GitHub. Si el PDF es grande, prueba de nuevo.':e.message);
+/* GitHub acepta hasta 100 MB por envío: el PDF va en partes de 40 MB (sin commit) y el flujo pdf-desde-panel las une y lo publica en pdf-lote-28. */
+async function pdfAGithub(slug,buf,aviso){const PARTE=40*1048576,shas=[];
+ for(let o=0,n=1,t=Math.ceil(buf.length/PARTE);o<buf.length;o+=PARTE,n++){aviso(t>1?`Enviando el PDF a GitHub… parte ${n} de ${t}`:'Enviando el PDF a GitHub…');
+  const sub=buf.subarray(o,o+PARTE);let b='';for(let i=0;i<sub.length;i+=0x8000)b+=String.fromCharCode.apply(null,sub.subarray(i,i+0x8000));
+  const bl=await ghf('/git/blobs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({content:btoa(b),encoding:'base64'})});shas.push(bl.sha);}
+ const antes=Date.now()-60000;
+ await ghf('/actions/workflows/pdf-desde-panel.yml/dispatches',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref:'main',inputs:{blob:shas.join(','),slug}})});
+ aviso('Publicando el PDF… suele tardar uno o dos minutos.');
+ let fin=null;for(let i=0;i<60&&!fin;i++){await new Promise(r=>setTimeout(r,8000));
+  try{const rs=await ghf('/actions/workflows/pdf-desde-panel.yml/runs?per_page=5&event=workflow_dispatch');const run=(rs.workflow_runs||[]).find(x=>Date.parse(x.created_at)>=antes);if(run&&run.status==='completed')fin=run;}catch(_){}}
+ if(!fin)throw new Error('sigue en proceso. Revisa en unos minutos si el libro ya tiene «Descargar directo».');
+ if(fin.conclusion!=='success')throw new Error('GitHub no pudo publicarlo. Inténtalo de nuevo desde Editar.');}
+/* Portada: se reduce a 480 px de alto como las demás y se guarda como JPG en covers/. */
+async function portadaJpg(fl){if(!fl)throw new Error('Elige la imagen de la portada.');if(!/^image\//.test(fl.type))throw new Error('La portada debe ser una imagen (JPG, PNG o WEBP).');
+ const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('No se pudo leer la imagen de la portada.'));i.src=URL.createObjectURL(fl);});
+ const H=Math.min(480,img.naturalHeight),W=Math.round(img.naturalWidth*H/img.naturalHeight),c=document.createElement('canvas');c.width=W;c.height=H;
+ const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(img,0,0,W,H);URL.revokeObjectURL(img.src);
+ const bl=await new Promise(r=>c.toBlob(r,'image/jpeg',0.85));const u=new Uint8Array(await bl.arrayBuffer());let b='';for(let i=0;i<u.length;i+=0x8000)b+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(b);}
+const slugDe=t=>norm(t).replace(/ /g,'-').slice(0,80).replace(/-+$/,'')||'libro';
+
+/* ---------- Nuevo libro ---------- */
+function nuevo(){
+ const ov=document.createElement('div');ov.className='ov';
+ ov.innerHTML=`<div class="dr" role="dialog" aria-modal="true" aria-labelledby="nh" style="position:relative"><button class="x" aria-label="Cerrar">×</button><h2 id="nh">Nuevo libro</h2>
+ <label class="l" for="nt">Título</label><input id="nt" type="text" maxlength="200">
+ <label class="l" for="np">Portada (imagen)</label><input id="np" type="file" accept="image/*"><img id="npv" alt="" style="display:none;width:90px;border-radius:6px;margin:8px 0">
+ <label class="l">Marca (autor)</label><p class="hint" style="margin:0 0 4px">Elige una de la lista o escribe una nueva.</p><div id="na"></div>
+ <label class="l">Categorías</label><p class="hint" style="margin:0 0 4px">Elige de la lista o escribe nuevas. Puedes poner varias.</p><div id="nc"></div>
+ <label class="l" for="nr">Resumen corto (opcional)</label><textarea id="nr" rows="3" maxlength="600" placeholder="Si lo dejas vacío, se toma el inicio de la descripción."></textarea>
+ <label class="l" for="nd">Descripción</label><textarea id="nd" rows="8"></textarea>
+ <label class="l" for="nf">PDF del libro (hasta 150 MB)</label><input id="nf" type="file" accept="application/pdf,.pdf">
+ <div class="row" style="margin-top:20px"><button class="b" id="ng" style="flex:0 0 auto">Crear y publicar</button><button class="b3" id="nx" style="flex:0 0 auto">Cancelar</button></div>
+ <p class="hint" id="nm" role="status"></p><p class="err" id="ne"></p></div>`;
+ document.body.appendChild(ov);const cerrar=()=>{if(!$('ng').disabled||$('ng').dataset.fin)ov.remove();};
+ ov.onclick=e=>{if(e.target===ov||e.target.closest('.x'))cerrar();};$('nx').onclick=cerrar;
+ const ga=lista('na',[],'dl-aut','Escribe o elige una marca'),gc=lista('nc',[],'dl-cat','Escribe o elige una categoría');
+ $('np').onchange=()=>{const f=$('np').files[0];if(f&&/^image\//.test(f.type)){$('npv').src=URL.createObjectURL(f);$('npv').style.display='block';}};
+ const ta=document.createElement('style');ta.textContent='.dr textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;resize:vertical}';ov.appendChild(ta);
+ $('nt').focus();
+ $('ng').onclick=async()=>{const e=$('ne'),m=$('nm');e.textContent='';
+  const t=$('nt').value.replace(/\s+/g,' ').trim(),a=ga(),c=gc(),d=$('nd').value.replace(/\r/g,'').trim();let r=$('nr').value.replace(/\r/g,'').trim();
+  if(!t){e.textContent='Escribe el título.';return;}if(!a.length){e.textContent='Elige o escribe la marca (autor).';return;}
+  if(!c.length){e.textContent='Elige o escribe al menos una categoría.';return;}if(!d){e.textContent='Escribe la descripción.';return;}
+  let jpg,buf;try{jpg=await portadaJpg($('np').files[0]);buf=await leerPdf($('nf').files[0]);}catch(x){e.textContent=x.message;return;}
+  if(!r){r=d.split(/\n\s*\n/)[0];if(r.length>400)r=r.slice(0,r.lastIndexOf(' ',400))+'…';}
+  $('ng').disabled=true;$('nx').disabled=true;
+  try{m.textContent='Preparando el enlace del libro…';let base=slugDe(t),slug=base;
+   for(let i=2;B.some(b=>b.s===slug)||(await leer(`content/libros/${slug}.json`)).data;i++)slug=`${base}-${i}`;
+   m.textContent='Subiendo la portada…';
+   let cs=null;try{cs=(await ghf(`/contents/covers/${slug}.jpg?ref=main`)).sha;}catch(_){}
+   await ghf(`/contents/covers/${slug}.jpg`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:`Panel: portada de «${t}»`,content:jpg,sha:cs||undefined,branch:'main'})});
+   m.textContent='Guardando la ficha…';
+   const L={titulo:t,slug,portada:`covers/${slug}.jpg`,autores:a,categorias:c,etiquetas:[],resumen:r,descripcion:d};
+   await escribir(`content/libros/${slug}.json`,L,null,`Panel: nuevo libro «${t}»`,1);
+   B.unshift({t,s:slug,p:L.portada,a,c,nt:norm(t),x:norm([t,a.join(' '),c.join(' ')].join(' '))});
+   a.forEach(x=>{if(!AUTS.includes(x))AUTS.push(x);});c.forEach(x=>{if(!CATS.includes(x))CATS.push(x);});libros();
+   try{await pdfAGithub(slug,buf,x=>m.textContent=x);
+    m.innerHTML=`<span class="ok">Libro publicado con su PDF. Aparece en el catálogo en uno o dos minutos: <a href="../#${esc(slug)}" target="_blank" rel="noopener">ver el libro</a>.</span>`;}
+   catch(x){m.innerHTML=`<span class="err">La ficha y la portada quedaron publicadas, pero el PDF no. ${esc(errPdf(x))} Puedes subirlo luego desde Editar.</span>`;}
+   $('ng').dataset.fin='1';$('ng').hidden=true;$('nx').disabled=false;$('nx').textContent='Cerrar';}
+  catch(x){e.textContent=x.status===401?'Tu clave ya no es válida. Vuelve a entrar.':'No se pudo crear el libro: '+(x.message==='Failed to fetch'?'no se pudo conectar con GitHub.':x.message);$('ng').disabled=false;$('nx').disabled=false;}};}
+$('lnuevo').onclick=nuevo;
 
 /* ---------- Peticiones ---------- */
 const STOP=new Set('libro libros pdf descargar gratis para como sobre desde entre este esta todo todos cristiano cristianos edicion version completo tomo volumen quiero necesito busco'.split(' '));
