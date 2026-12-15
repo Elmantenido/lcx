@@ -1,1 +1,5 @@
-{"estados": {}}
+{
+ "estados": {},
+ "lista": [],
+ "gc_estado": "falta_clave"
+}
