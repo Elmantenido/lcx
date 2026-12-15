@@ -230,9 +230,26 @@ async function editar(slug){
  <label class="l" for="et">Título</label><input id="et" type="text" maxlength="200" value="${esc(L.titulo)}">
  <label class="l">Categorías</label><div id="ec"></div>
  <label class="l">Marca (autor)</label><div id="ea"></div>
+ <label class="l" for="ef">PDF del libro</label>
+ <p class="hint" id="epa" style="margin:0 0 6px">${L.k?`Tiene PDF${L.pdf_mb?` (${esc(String(L.pdf_mb).replace('.',','))} MB)`:''}. Si subes otro, reemplaza al actual.`:'Todavía no tiene PDF para descarga directa.'}</p>
+ <div class="addr"><input id="ef" type="file" accept="application/pdf,.pdf"><button type="button" class="b3" id="eup">Subir PDF</button></div>
+ <p class="hint" id="eum" role="status"></p>
  <div class="row" style="margin-top:20px"><button class="b" id="eg" style="flex:0 0 auto">Guardar cambios</button><button class="b3" id="ex" style="flex:0 0 auto">Cancelar</button></div><p class="err" id="ee"></p>`;
  const gc=lista('ec',L.categorias||[],'dl-cat','Escribe o elige una categoría'),ga=lista('ea',L.autores||[],'dl-aut','Escribe o elige una marca');
  $('ex').onclick=cerrar;$('et').focus();
+ $('eup').onclick=async()=>{const fl=$('ef').files[0],m=$('eum');
+  if(!fl){m.innerHTML='<span class="err">Elige primero el archivo PDF.</span>';return;}
+  if(fl.size>35*1048576){m.innerHTML='<span class="err">El PDF pesa más de 35 MB. Usa la subida por enlace para archivos grandes.</span>';return;}
+  const buf=new Uint8Array(await fl.arrayBuffer());if(String.fromCharCode(...buf.slice(0,5))!=='%PDF-'){m.innerHTML='<span class="err">Ese archivo no es un PDF.</span>';return;}
+  $('eup').disabled=true;m.textContent='Subiendo… puede tardar un par de minutos.';
+  try{let b64='';for(let i=0;i<buf.length;i+=0x8000)b64+=String.fromCharCode.apply(null,buf.subarray(i,i+0x8000));b64=btoa(b64);
+   const j=await api({a:'pdf',nombre:slug+'.pdf',b64});if(j.sesion===false){const e=new Error('');e.status=401;throw e;}if(!j.ok)throw new Error(j.error||'No se pudo subir.');
+   const k=btoa(j.url.split('').reverse().join(''));
+   await cambiar(`content/libros/${slug}.json`,d=>{if(!d)throw new Error('Este libro ya no existe.');d.k=k;d.pdf_mb=j.mb;delete d.pdf;return d;},`Panel: PDF de «${L.titulo}»`,1);
+   L.k=k;L.pdf_mb=j.mb;$('epa').textContent=`Tiene PDF (${String(j.mb).replace('.',',')} MB). Si subes otro, reemplaza al actual.`;$('ef').value='';
+   m.innerHTML='<span class="ok">PDF subido. El botón «Descargar directo» aparece en el catálogo en uno o dos minutos.</span>';}
+  catch(e){m.innerHTML=`<span class="err">${e.status===401?'Tu sesión venció. Cierra sesión y vuelve a entrar.':'No se pudo: '+esc(e.message==='Failed to fetch'?'la hoja no respondió. Si el PDF es grande, prueba de nuevo.':e.message)}</span>`;}
+  finally{$('eup').disabled=false;}};
  $('eg').onclick=async()=>{const t=$('et').value.replace(/\s+/g,' ').trim(),c=gc(),a=ga();
   if(!t){$('ee').textContent='El título no puede quedar vacío.';return;}
   $('eg').disabled=true;$('eg').textContent='Guardando…';$('ee').textContent='';

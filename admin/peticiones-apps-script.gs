@@ -103,7 +103,40 @@ function admin_(d) {
     try { data = JSON.parse(r.getContentText()); } catch (err) {}
     return json_({ ok: true, status: r.getResponseCode(), data: put ? { ok: r.getResponseCode() < 300, message: data.message } : data });
   }
+  if (d.a === 'pdf') return subirPdf_(d, P.getProperty('GITHUB_TOKEN'));
   return json_({ ok: false, error: 'Acción desconocida.' });
+}
+
+/* Sube un PDF (en base64) como archivo de la versión pdf-lote-28. No toca el historial de git. */
+var VERSION_PDF = 'pdf-lote-28';
+function subirPdf_(d, token) {
+  var nombre = String(d.nombre || '').toLowerCase();
+  if (!/^[a-z0-9][a-z0-9-]{0,150}\.pdf$/.test(nombre)) return json_({ ok: false, error: 'Nombre de archivo no válido.' });
+  var bytes;
+  try { bytes = Utilities.base64Decode(String(d.b64 || '')); } catch (e) { return json_({ ok: false, error: 'El archivo llegó dañado.' }); }
+  if (bytes.length < 5 || String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3], bytes[4]) !== '%PDF-') return json_({ ok: false, error: 'El archivo no es un PDF.' });
+  var h = { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+  var api = 'https://api.github.com/repos/' + REPO;
+  var r = UrlFetchApp.fetch(api + '/releases/tags/' + VERSION_PDF, { headers: h, muteHttpExceptions: true });
+  if (r.getResponseCode() !== 200) return json_({ ok: false, error: 'No encontré la versión ' + VERSION_PDF + ' en GitHub (código ' + r.getResponseCode() + ').' });
+  var rel = JSON.parse(r.getContentText());
+  // Si ya hay un archivo con ese nombre, se reemplaza.
+  var page = 1, assets = [];
+  while (true) {
+    var la = UrlFetchApp.fetch(api + '/releases/' + rel.id + '/assets?per_page=100&page=' + page, { headers: h, muteHttpExceptions: true });
+    if (la.getResponseCode() !== 200) break;
+    var arr = JSON.parse(la.getContentText()); assets = assets.concat(arr);
+    if (arr.length < 100) break; page++;
+  }
+  assets.forEach(function (a) { if (a.name === nombre) UrlFetchApp.fetch(api + '/releases/assets/' + a.id, { method: 'delete', headers: h, muteHttpExceptions: true }); });
+  var up = UrlFetchApp.fetch('https://uploads.github.com/repos/' + REPO + '/releases/' + rel.id + '/assets?name=' + encodeURIComponent(nombre), {
+    method: 'post', headers: h, contentType: 'application/pdf', payload: Utilities.newBlob(bytes, 'application/pdf', nombre), muteHttpExceptions: true
+  });
+  if (up.getResponseCode() >= 300) {
+    var m = ''; try { m = JSON.parse(up.getContentText()).message || ''; } catch (e) {}
+    return json_({ ok: false, error: 'GitHub no aceptó el archivo (' + up.getResponseCode() + (m ? ': ' + m : '') + ').' });
+  }
+  return json_({ ok: true, url: 'https://github.com/' + REPO + '/releases/download/' + VERSION_PDF + '/' + nombre, mb: Math.round(bytes.length / 104857.6) / 10 });
 }
 
 /* ---------- Peticiones ---------- */
