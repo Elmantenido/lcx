@@ -156,7 +156,25 @@ async function book(slug){
  const dl=document.querySelector('.book .dl');if(dl){const go=()=>{const u=atob(dl.dataset.k).split('').reverse().join('');if(okPdf(u))location.href=u};dl.onclick=e=>{e.preventDefault();go()};dl.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}}
  document.querySelectorAll('.au').forEach(x=>x.onclick=()=>{st={q:'',cat:'',aut:x.dataset.a};$('q').value='';location.hash=''});
  document.querySelectorAll('.tags .chip').forEach(x=>x.onclick=()=>{st={q:'',cat:x.dataset.cat,aut:''};$('q').value='';location.hash=''});
+ try{pintarRel(b,slug)}catch(e){}
 }
+/* Libros relacionados: puntúa por marca (autor), categorías y palabras del título/descripción; elige 6 al azar entre los más parecidos. */
+const RSTOP=new Set('para como sobre desde entre este esta estos estas todo todos toda todas cristiano cristiana cristianos libro libros autor edicion version volumen tomo parte nuestro nuestra nuestros cuando donde porque tambien puede pueden hacer tiene tienen ser sera fueron segun mismo misma cada otros otras sus que los las del una uno unos unas con por sin mas muy pero este ellos ellas dios'.split(' '));
+const rpal=t=>{const w=new Set();for(const x of norm(t).replace(/[^a-z0-9]+/g,' ').split(' '))if(x.length>=5&&!RSTOP.has(x))w.add(x);return w};
+let RIDX=null;
+function relacionados(b,slug,n){if(!RIDX)RIDX=B.map(x=>({x,w:rpal(x.t+' '+(x.r||''))}));
+ const A=new Set(b.autores||[]),C=new Set(b.categorias||[]),W=rpal((b.titulo||'')+' '+(b.resumen||'')+' '+String(b.descripcion||'').slice(0,1500));
+ const sc=[];for(const {x,w} of RIDX){if(x.s===slug)continue;let p=0;
+  for(const a of x.a)if(A.has(a))p+=6;for(const c of x.c)if(C.has(c))p+=2;let k=0;for(const y of w)if(W.has(y)&&++k>=6)break;p+=k;
+  if(p>=2)sc.push([p+Math.random()*1.5,x]);}
+ sc.sort((a,b)=>b[0]-a[0]);const top=sc.slice(0,30).map(z=>z[1]);
+ for(let i=top.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[top[i],top[j]]=[top[j],top[i]]}
+ const out=[],aut={};for(const x of top){const k=x.a[0]||'';if(A.has(k)&&(aut[k]||0)>=3)continue;aut[k]=(aut[k]||0)+1;out.push(x);if(out.length>=n)break}
+ for(const x of top)if(out.length<n&&!out.includes(x))out.push(x);
+ return out}
+function pintarRel(b,slug){const r=relacionados(b,slug,6);if(!r.length)return;const sec=document.createElement('section');sec.className='rel';sec.setAttribute('aria-labelledby','relh');
+ sec.innerHTML=`<h3 id="relh">Libros relacionados</h3><div class="grid">${r.map(x=>`<a class="card" href="#${esc(x.s)}">${x.p?`<img src="${esc(coverSrc(x.p))}" alt="Portada de ${esc(x.t)}" loading="lazy" decoding="async" width="320" height="480">`:'<div style="aspect-ratio:2/3;border-radius:8px;background:var(--soft)"></div>'}<h3>${esc(x.t)}</h3><span>${esc(x.a.join(', '))}</span></a>`).join('')}</div>`;
+ $('main').appendChild(sec)}
 function route(){const s=decodeURIComponent(location.hash.slice(1));nav(s==='categorias'||s==='autores'?s:s?'x':'');if(s==='categorias'||s==='autores')pick(s);else if(s)book(s);else{document.title=`${cfg.nombre||'Libros'}: catálogo de libros cristianos`;list(true)}}
 $('qx').onclick=()=>{$('q').value='';st.q='';$('qx').hidden=true;list();$('q').focus()};
 $('q').addEventListener('input',()=>{st.q=$('q').value;$('qx').hidden=!st.q;if(location.hash.length>1)history.replaceState(null,'',location.pathname);list()});
