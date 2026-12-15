@@ -80,7 +80,7 @@ function results(){const R=search(st.q);return R?R.r:pool()}
 // Pagefind: busca en la descripción completa y suma al final los libros que la búsqueda rápida no encontró.
 let PF,pfTok=0,PFR={};
 async function pfLoad(){if(PF===undefined){try{PF=await import('./pagefind/pagefind.js');await PF.options({basePath:new URL('pagefind/',location.href.split('#')[0]).href,excerptLength:0});await PF.init()}catch(e){PF=null}}return PF}
-function loadDescr(){if(DS)return DS;DS=fetch('descr.json').then(r=>r.ok?r.json():null).then(e=>{if(e&&e.d&&e.d.length===B.length){B.forEach((b,i)=>b.nd=e.d[i]||'');if(st.q.trim()&&!location.hash.slice(1))list(true)}}).catch(()=>{});return DS}
+function loadDescr(){if(DS)return DS;DS=fetch('descr.json?t='+Math.floor(Date.now()/3e5)).then(r=>r.ok?r.json():null).then(e=>{if(e&&e.d&&e.d.length===B.length){B.forEach((b,i)=>b.nd=e.d[i]||'');if(st.q.trim()&&!location.hash.slice(1))list(true)}}).catch(()=>{});return DS}
 function list(keep){
  $('hero').hidden=false; $('qx').hidden=!$('q').value; if(!keep) shown=48;
  const tok=++pfTok;
@@ -156,7 +156,7 @@ addEventListener('hashchange',route);
  try{cfg=await (await fetch('config.json')).json()}catch(e){}
  $('logo').textContent=cfg.nombre||'Libros Cristianos X';if(cfg.titular)$('h1').textContent=cfg.titular;$('intro').textContent=cfg.texto||'';
  render_groups();
- const d=await (await fetch('data.json')).json();
+ const d=await (await fetch('data.json?t='+Math.floor(Date.now()/3e5))).json();
  B=d.libros;const VV={};B.forEach(b=>{BS[b.s]=b;b.nt=nw(b.t);b.na=nw(b.a.join(' '));b.nc=nw(b.c.join(' '));(b.nt+' '+b.na).split(' ').forEach(w=>{if(w.length>2)VV[w]=1})});V=Object.keys(VV);
  const cnt={};B.forEach(b=>b.c.forEach(c=>cnt[c]=(cnt[c]||0)+1));
  CATS=Object.keys(cnt).sort((x,y)=>x.localeCompare(y,'es')).map(n=>({nombre:n,libros:cnt[n]}));
