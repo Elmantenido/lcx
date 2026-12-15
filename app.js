@@ -81,11 +81,15 @@ function results(){const R=search(st.q);return R?R.r:pool()}
 let PF,pfTok=0,PFR={};
 async function pfLoad(){if(PF===undefined){try{PF=await import('./pagefind/pagefind.js');await PF.options({basePath:new URL('pagefind/',location.href.split('#')[0]).href,excerptLength:0});await PF.init()}catch(e){PF=null}}return PF}
 function loadDescr(){if(DS)return DS;DS=fetch('descr.json?t='+Math.floor(Date.now()/3e5)).then(r=>r.ok?r.json():null).then(e=>{if(e&&e.d&&e.d.length===B.length){B.forEach((b,i)=>b.nd=e.d[i]||'');if(st.q.trim()&&!location.hash.slice(1))list(true)}}).catch(()=>{});return DS}
+// Inicio: cada 30 minutos el último libro de la lista pasa a ser el primero.
+const ROT=18e5,ROT0=Date.UTC(2026,11,15,16,30);
+function rot(L){const n=L.length;if(!n)return L;const k=Math.floor((Date.now()-ROT0)/ROT)%n;return k>0?L.slice(n-k).concat(L.slice(0,n-k)):L}
+function tick(){setTimeout(()=>{if(!location.hash.slice(1)&&!st.q.trim()&&!st.cat&&!st.aut)list(true);tick()},ROT-(Date.now()-ROT0)%ROT+500)}
 function list(keep){
  $('hero').hidden=false; $('qx').hidden=!$('q').value; if(!keep) shown=48;
  const tok=++pfTok;
  const R=search(st.q);
- if(!R){paint(null,pool());return}
+ if(!R){const P=pool();paint(null,(!st.cat&&!st.aut)?rot(P):P);return}
  loadDescr();
  const key=(st.cat||'')+'|'+(st.aut||'')+'|'+R.nq;
  const long=/(^| )[a-z0-9]{4,}/.test(R.nq);
@@ -163,6 +167,6 @@ addEventListener('hashchange',route);
  const ca={};B.forEach(b=>b.a.forEach(a=>ca[a]=(ca[a]||0)+1));const AI={};(d.autores||[]).forEach(a=>AI[a.nombre]=a);AUTS=Object.keys(ca).sort((x,y)=>x.localeCompare(y,'es')).map(n=>({nombre:n,libros:ca[n],id:(AI[n]||{}).id,foto:(AI[n]||{}).foto}));
  TERM={C:CATS.map(x=>({n:x.nombre,c:x.libros,x:nw(x.nombre)})),A:AUTS.map(x=>({n:x.nombre,c:x.libros,x:nw(x.nombre)}))};
  $('foot').textContent=`${B.length.toLocaleString('es')} libros · ${cfg.nombre||''}`;
- route();
+ route();tick();
 })();
 }
