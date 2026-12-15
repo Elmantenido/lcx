@@ -70,18 +70,31 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
 <button class="tab" role="tab" data-t="metricas">Métricas</button>
 <button class="tab" role="tab" data-t="clics">Descargas y clics</button>
 <button class="tab" role="tab" data-t="ajustes">Ajustes</button>
-<button class="tab" id="salir">Cerrar sesión y borrar clave</button></div></div></div>
+<button class="tab" id="salir">Cerrar sesión</button></div></div></div>
 
 <main class="wrap">
 <section id="v-login" class="card login" hidden>
+<div id="l-entrar" hidden>
 <h2>Entrar como administrador</h2>
 <form id="f-login">
-<label class="l" for="tok">Tu clave de GitHub</label>
-<input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
-<p class="hint">Se guarda solo en este navegador. Nunca se envía a otro sitio que no sea GitHub.</p>
-<label style="display:flex;gap:8px;align-items:center;margin:12px 0"><input type="checkbox" id="rec" checked> Recordarla en este dispositivo</label>
-<button class="b" type="submit" id="b-login">Entrar</button><p class="err" id="e-login"></p></form>
-<details id="l-pasos" style="margin-top:18px"><summary><b>Primera vez: crear tu clave de GitHub (gratis, 2 minutos)</b></summary>
+<label class="l" for="usr">Usuario</label><input id="usr" type="text" autocomplete="username" autocapitalize="off" spellcheck="false">
+<label class="l" for="pwd">Contraseña</label><input id="pwd" type="password" autocomplete="current-password">
+<button class="b" type="submit" id="b-login" style="margin-top:14px">Entrar</button><p class="err" id="e-login"></p></form>
+<p class="hint" style="margin-top:16px">Tu acceso está guardado en este navegador. En otro celular o computadora tendrás que configurarlo una vez con tu clave de GitHub.</p>
+<button class="b3 sm" type="button" id="b-borrar0">Borrar el acceso de este navegador</button>
+</div>
+<div id="l-config" hidden>
+<h2>Configurar tu acceso</h2>
+<p id="cfg-intro">Se hace una vez en cada navegador. Después solo entras con tu usuario y contraseña.</p>
+<form id="f-config">
+<div id="cfg-tok"><label class="l" for="tok">Tu clave de GitHub</label>
+<input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></div>
+<label class="l" for="cusr">Elige tu usuario</label><input id="cusr" type="text" autocomplete="username" autocapitalize="off" spellcheck="false">
+<label class="l" for="cpwd">Elige tu contraseña (mínimo 8 caracteres)</label><input id="cpwd" type="password" autocomplete="new-password">
+<label class="l" for="cpwd2">Repite la contraseña</label><input id="cpwd2" type="password" autocomplete="new-password">
+<button class="b" type="submit" id="b-config" style="margin-top:14px">Guardar y entrar</button><p class="err" id="e-config"></p></form>
+<p class="hint">La clave de GitHub se guarda cifrada con tu contraseña, solo en este navegador. Si olvidas la contraseña, borra el acceso y configúralo otra vez con tu clave.</p>
+<details id="l-pasos" style="margin-top:18px"><summary><b>Cómo crear tu clave de GitHub (gratis, 2 minutos)</b></summary>
 <ol>
 <li>Abre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub › Nueva clave de acceso</a> con tu cuenta <b>libroscristianosx</b>.</li>
 <li><b>Token name:</b> Panel del catálogo. <b>Expiration:</b> 1 año (cuando venza, creas otra igual).</li>
@@ -89,6 +102,7 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
 <li><b>Permissions › Repository permissions:</b> <b>Contents</b> en «Read and write» y <b>Actions</b> en «Read and write».</li>
 <li>Pulsa <b>Generate token</b>, copia la clave (empieza con github_pat_) y pégala arriba.</li></ol>
 <p class="hint">Si alguna vez crees que alguien vio tu clave, bórrala en esa misma página de GitHub y crea otra.</p></details>
+</div>
 </section>
 
 <section id="v-libros" hidden>
@@ -144,7 +158,16 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
 <p>Código de tu sitio en GoatCounter: lo que va antes de <b>.goatcounter.com</b>. Déjalo vacío para volver a contar en la hoja.</p>
 <label class="l" for="agc">Código de GoatCounter</label><input id="agc" type="text" placeholder="libroscristianosx" autocomplete="off">
 <div class="row" style="margin-top:12px"><button class="b" id="agcg" style="flex:0 0 auto">Guardar</button><span id="agcm"></span></div></div>
-<div class="card"><h2>Cuenta</h2><p id="quien"></p></div>
+<div class="card"><h2>Tu acceso</h2><p id="quien"></p>
+<h3>Cambiar usuario o contraseña</h3>
+<label class="l" for="apa">Contraseña actual</label><input id="apa" type="password" autocomplete="current-password">
+<label class="l" for="anu">Usuario</label><input id="anu" type="text" autocomplete="username" autocapitalize="off" spellcheck="false">
+<label class="l" for="anp">Contraseña nueva (mínimo 8 caracteres)</label><input id="anp" type="password" autocomplete="new-password">
+<label class="l" for="anp2">Repite la contraseña nueva</label><input id="anp2" type="password" autocomplete="new-password">
+<div class="row" style="margin-top:12px"><button class="b" id="acambiar" style="flex:0 0 auto">Guardar</button><span id="acm"></span></div>
+<h3 style="margin-top:20px">Este navegador</h3>
+<p class="hint">Borra la clave cifrada de este navegador. Para volver a entrar aquí, tendrás que configurarlo otra vez con tu clave de GitHub.</p>
+<button class="b3" id="aborrar" type="button">Borrar el acceso de este navegador</button></div>
 </section>
 </main>
 <div class="toast" id="toast" role="status"></div>
@@ -178,18 +201,49 @@ async function cambiar(path,fn,msg,indent,vacio){
   try{await escribir(path,d,f.sha,msg,indent);return d;}catch(e){if((e.status===409||e.status===422)&&i<2){await new Promise(r=>setTimeout(r,800));continue;}throw e;}}}
 
 /* ---------- Sesión ---------- */
+/* La clave de GitHub se guarda cifrada (AES-GCM, llave derivada de la contraseña con PBKDF2) solo en este navegador. */
+const ACC='lcx_acc',ITER=310000,te=new TextEncoder();
+const b64=u=>{let x='';u=new Uint8Array(u);for(let i=0;i<u.length;i+=0x8000)x+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(x);};
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const normU=u=>String(u||'').trim().toLowerCase();
+async function sha(t){return b64(await crypto.subtle.digest('SHA-256',te.encode(t)));}
+async function llave(pwd,salt,it){const k=await crypto.subtle.importKey('raw',te.encode(pwd),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:it,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);}
+async function cifrar(tok,usr,pwd){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+ const c=await crypto.subtle.encrypt({name:'AES-GCM',iv},await llave(pwd,salt,ITER),te.encode(tok));
+ return {v:1,u:await sha('lcx|'+normU(usr)),s:b64(salt),i:b64(iv),c:b64(c),it:ITER};}
+async function descifrar(acc,usr,pwd){if(!acc||acc.u!==await sha('lcx|'+normU(usr)))throw new Error('Usuario o contraseña incorrectos.');
+ try{const p=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(acc.i)},await llave(pwd,unb64(acc.s),acc.it||ITER),unb64(acc.c));return new TextDecoder().decode(p);}
+ catch(e){throw new Error('Usuario o contraseña incorrectos.');}}
+const leerAcc=()=>{try{return JSON.parse(localStorage.getItem(ACC)||'null');}catch(e){return null;}};
+const guardarAcc=a=>localStorage.setItem(ACC,JSON.stringify(a));
+function okNueva(usr,p1,p2){if(!normU(usr))return 'Escribe un usuario.';if(p1.length<8)return 'La contraseña debe tener al menos 8 caracteres.';if(p1!==p2)return 'Las contraseñas no coinciden.';return '';}
 async function validar(t){const r=await fetch(GHAPI,{cache:'no-store',headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github+json'}});
  if(r.status===401)throw new Error('GitHub no reconoce esa clave. Revisa que la copiaste completa o que no haya vencido.');
  if(!r.ok)throw new Error('Esa clave no tiene acceso al repositorio libroscristianosx.github.io. Revisa el paso 3.');
  const j=await r.json();if(j.permissions&&j.permissions.push===false)throw new Error('Esa clave solo puede leer. Dale Contents en «Read and write».');}
+const MIGRAR={t:''};
 $('f-login').onsubmit=async e=>{e.preventDefault();$('e-login').textContent='';
- const t=$('tok').value.trim();if(!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(t)){$('e-login').textContent='Pega la clave completa: empieza con github_pat_.';return;}
- $('b-login').disabled=true;$('b-login').textContent='Comprobando…';
- try{await validar(t);TOK=t;(($('rec').checked)?localStorage:sessionStorage).setItem('lcx_tok',t);$('tok').value='';await iniciar();}
- catch(err){TOK='';$('e-login').textContent=err.message==='Failed to fetch'?'No se pudo conectar con GitHub. Revisa tu internet.':err.message;}
+ const u=$('usr').value,p=$('pwd').value;if(!normU(u)||!p){$('e-login').textContent='Escribe tu usuario y tu contraseña.';return;}
+ $('b-login').disabled=true;$('b-login').textContent='Entrando…';
+ try{const t=await descifrar(leerAcc(),u,p);await validar(t);TOK=t;sessionStorage.setItem('lcx_tok',t);$('pwd').value='';await iniciar();}
+ catch(err){TOK='';if(err.message==='Failed to fetch')$('e-login').textContent='No se pudo conectar con GitHub. Revisa tu internet.';
+  else if(/GitHub no reconoce|no tiene acceso|solo puede leer/.test(err.message))$('e-login').textContent=err.message+' Borra el acceso de este navegador y configúralo con una clave nueva.';else $('e-login').textContent=err.message;}
  finally{$('b-login').disabled=false;$('b-login').textContent='Entrar';}};
-function salir(venc){['lcx_ses','lcx_url','lcx_tok'].forEach(k=>{localStorage.removeItem(k);sessionStorage.removeItem(k);});TOK='';
- if(!venc)location.reload();else{$('tabs').hidden=true;['libros','peticiones','metricas','clics','ajustes'].forEach(v=>$('v-'+v).hidden=true);mostrarLogin('Tu clave ya no es válida o venció. Pega una nueva.');}}
+$('f-config').onsubmit=async e=>{e.preventDefault();$('e-config').textContent='';
+ const t=MIGRAR.t||$('tok').value.trim(),u=$('cusr').value,p1=$('cpwd').value,p2=$('cpwd2').value;
+ if(!MIGRAR.t&&!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(t)){$('e-config').textContent='Pega la clave completa: empieza con github_pat_.';return;}
+ const m=okNueva(u,p1,p2);if(m){$('e-config').textContent=m;return;}
+ $('b-config').disabled=true;$('b-config').textContent='Guardando…';
+ try{await validar(t);guardarAcc(await cifrar(t,u,p1));localStorage.removeItem('lcx_tok');MIGRAR.t='';TOK=t;sessionStorage.setItem('lcx_tok',t);
+  ['tok','cpwd','cpwd2'].forEach(x=>$(x).value='');await iniciar();toast('Acceso guardado. La próxima vez entras con tu usuario y contraseña.');}
+ catch(err){$('e-config').textContent=err.message==='Failed to fetch'?'No se pudo conectar con GitHub. Revisa tu internet.':err.message;}
+ finally{$('b-config').disabled=false;$('b-config').textContent='Guardar y entrar';}};
+function borrarAcceso(){if(!confirm('¿Borrar el acceso de este navegador? Para volver a entrar aquí tendrás que pegar tu clave de GitHub otra vez.'))return;
+ [ACC,'lcx_tok','lcx_ses','lcx_url'].forEach(k=>{localStorage.removeItem(k);sessionStorage.removeItem(k);});location.reload();}
+$('b-borrar0').onclick=borrarAcceso;
+function salir(venc){['lcx_tok','lcx_ses','lcx_url'].forEach(k=>sessionStorage.removeItem(k));TOK='';
+ if(!venc)location.reload();else{$('tabs').hidden=true;['libros','peticiones','metricas','clics','ajustes'].forEach(v=>$('v-'+v).hidden=true);mostrarLogin('Tu clave de GitHub ya no es válida o venció. Borra el acceso de este navegador y configúralo con una clave nueva.');}}
 $('salir').onclick=()=>salir(false);
 function vista(t){['libros','peticiones','metricas','clics','ajustes'].forEach(v=>$('v-'+v).hidden=v!==t);
  document.querySelectorAll('.tab[data-t]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
@@ -397,7 +451,7 @@ document.querySelectorAll('.mdias').forEach(s=>s.onchange=()=>{mdias=+s.value;me
 document.querySelectorAll('.mrec').forEach(b=>b.onclick=()=>metricas($('v-metricas').hidden?'clics':'metricas',true));
 
 /* ---------- Ajustes ---------- */
-function ajustes(){$('aurl').value=CFG.peticiones_url||'';$('agc').value=CFG.goatcounter||'';$('pasos').innerHTML=pasosHTML();mostrarCodigo();$('quien').textContent='Entraste con tu clave de GitHub, guardada solo en este navegador. «Cerrar sesión y borrar clave» la quita de aquí. Para anularla del todo, bórrala en GitHub › Settings › Developer settings › Personal access tokens.';}
+function ajustes(){$('aurl').value=CFG.peticiones_url||'';$('agc').value=CFG.goatcounter||'';$('pasos').innerHTML=pasosHTML();mostrarCodigo();$('quien').textContent='Entras con tu usuario y contraseña. Tu clave de GitHub está guardada cifrada solo en este navegador.';$('anu').value='';;}
 $('aguardar').onclick=async()=>{const u=$('aurl').value.trim();
  if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)){$('amsg').innerHTML='<span class="err">La dirección debe empezar con https://script.google.com/macros/s/ y terminar en /exec.</span>';return;}
  $('aguardar').disabled=true;$('amsg').textContent='Probando y guardando…';
@@ -414,11 +468,28 @@ $('agcg').onclick=async()=>{let c=$('agc').value.trim().toLowerCase().replace(/^
   $('agcm').innerHTML='<span class="ok">Guardado. El catálogo empieza a contar en uno o dos minutos.</span>';}
  catch(e){$('agcm').innerHTML=`<span class="err">No se pudo: ${esc(e.message)}</span>`;}finally{$('agcg').disabled=false;}};
 
+$('acambiar').onclick=async()=>{const m=$('acm'),pa=$('apa').value,u=$('anu').value,p1=$('anp').value,p2=$('anp2').value;
+ if(!pa){m.innerHTML='<span class="err">Escribe tu contraseña actual.</span>';return;}const x=okNueva(u,p1,p2);if(x){m.innerHTML=`<span class="err">${esc(x)}</span>`;return;}
+ const acc=leerAcc();if(!acc){m.innerHTML='<span class="err">Este navegador no tiene un acceso guardado.</span>';return;}
+ $('acambiar').disabled=true;m.textContent='Guardando…';
+ try{const k=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(acc.i)},await llave(pa,unb64(acc.s),acc.it||ITER),unb64(acc.c)).then(b=>new TextDecoder().decode(b)).catch(()=>{throw new Error('La contraseña actual no es correcta.');});
+  guardarAcc(await cifrar(k,u,p1));['apa','anp','anp2'].forEach(i=>$(i).value='');m.innerHTML='<span class="ok">Listo. Desde ahora entras con el usuario y la contraseña nuevos.</span>';}
+ catch(e){m.innerHTML=`<span class="err">${esc(e.message)}</span>`;}finally{$('acambiar').disabled=false;}};
+$('aborrar').onclick=borrarAcceso;
+
 /* ---------- Arranque ---------- */
-function mostrarLogin(msg){$('v-login').hidden=false;$('e-login').textContent=msg||'';$('tok').focus();}
-(async()=>{TOK=sessionStorage.getItem('lcx_tok')||localStorage.getItem('lcx_tok')||'';
- ['lcx_ses','lcx_url'].forEach(k=>{localStorage.removeItem(k);sessionStorage.removeItem(k);});
- if(TOK){try{await validar(TOK);await iniciar();return;}catch(e){TOK='';['lcx_tok'].forEach(k=>{localStorage.removeItem(k);sessionStorage.removeItem(k);});mostrarLogin(e.message==='Failed to fetch'?'No se pudo conectar con GitHub. Revisa tu internet y recarga.':e.message);return;}}
+function mostrarLogin(msg){$('v-login').hidden=false;const acc=leerAcc();
+ $('l-entrar').hidden=!acc||!!MIGRAR.t;$('l-config').hidden=!!acc&&!MIGRAR.t;
+ if(!$('l-entrar').hidden){$('e-login').textContent=msg||'';$('usr').focus();}
+ else{$('cfg-tok').hidden=!!MIGRAR.t;$('l-pasos').hidden=!!MIGRAR.t;
+  $('cfg-intro').textContent=MIGRAR.t?'Tu clave de GitHub ya está en este navegador. Elige un usuario y una contraseña para entrar desde ahora; la clave quedará guardada cifrada.':'Se hace una vez en cada navegador. Después solo entras con tu usuario y contraseña.';
+  $('e-config').textContent=msg||'';(MIGRAR.t?$('cusr'):$('tok')).focus();}}
+(async()=>{['lcx_ses','lcx_url'].forEach(k=>{localStorage.removeItem(k);sessionStorage.removeItem(k);});
+ const vieja=localStorage.getItem('lcx_tok')||'';
+ TOK=sessionStorage.getItem('lcx_tok')||'';
+ if(vieja&&!leerAcc()){try{await validar(vieja);MIGRAR.t=vieja;}catch(e){localStorage.removeItem('lcx_tok');}}
+ else if(vieja)localStorage.removeItem('lcx_tok');
+ if(TOK&&leerAcc()){try{await validar(TOK);await iniciar();return;}catch(e){TOK='';sessionStorage.removeItem('lcx_tok');}}
  mostrarLogin();})();
 })();
 </script></body></html>
