@@ -160,7 +160,7 @@ addEventListener('hashchange',route);
  B=d.libros;const VV={};B.forEach(b=>{BS[b.s]=b;b.nt=nw(b.t);b.na=nw(b.a.join(' '));b.nc=nw(b.c.join(' '));(b.nt+' '+b.na).split(' ').forEach(w=>{if(w.length>2)VV[w]=1})});V=Object.keys(VV);
  const cnt={};B.forEach(b=>b.c.forEach(c=>cnt[c]=(cnt[c]||0)+1));
  CATS=Object.keys(cnt).sort((x,y)=>x.localeCompare(y,'es')).map(n=>({nombre:n,libros:cnt[n]}));
- const ca={};B.forEach(b=>b.a.forEach(a=>ca[a]=(ca[a]||0)+1));AUTS=Object.keys(ca).sort((x,y)=>x.localeCompare(y,'es')).map(n=>({nombre:n,libros:ca[n]}));
+ const ca={};B.forEach(b=>b.a.forEach(a=>ca[a]=(ca[a]||0)+1));const AI={};(d.autores||[]).forEach(a=>AI[a.nombre]=a);AUTS=Object.keys(ca).sort((x,y)=>x.localeCompare(y,'es')).map(n=>({nombre:n,libros:ca[n],id:(AI[n]||{}).id,foto:(AI[n]||{}).foto}));
  TERM={C:CATS.map(x=>({n:x.nombre,c:x.libros,x:nw(x.nombre)})),A:AUTS.map(x=>({n:x.nombre,c:x.libros,x:nw(x.nombre)}))};
  $('foot').textContent=`${B.length.toLocaleString('es')} libros · ${cfg.nombre||''}`;
  route();
