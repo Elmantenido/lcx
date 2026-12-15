@@ -396,7 +396,7 @@ function nuevo(){
    let cs=null;try{cs=(await ghf(`/contents/covers/${slug}.jpg?ref=main`)).sha;}catch(_){}
    await ghf(`/contents/covers/${slug}.jpg`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:`Panel: portada de «${t}»`,content:jpg,sha:cs||undefined,branch:'main'})});
    m.textContent='Guardando la ficha…';
-   const L={titulo:t,slug,portada:`covers/${slug}.jpg`,autores:a,categorias:c,etiquetas:[],resumen:r,descripcion:d};
+   const L={titulo:t,slug,portada:`covers/${slug}.jpg`,autores:a,categorias:c,etiquetas:[],resumen:r,descripcion:d,publicado:new Date().toISOString()};
    await escribir(`content/libros/${slug}.json`,L,null,`Panel: nuevo libro «${t}»`,1);
    B.unshift({t,s:slug,p:L.portada,a,c,nt:norm(t),x:norm([t,a.join(' '),c.join(' ')].join(' '))});
    a.forEach(x=>{if(!AUTS.includes(x))AUTS.push(x);});c.forEach(x=>{if(!CATS.includes(x))CATS.push(x);});libros();
