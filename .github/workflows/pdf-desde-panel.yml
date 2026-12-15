@@ -1,0 +1,29 @@
+name: PDF desde el panel
+on:
+  workflow_dispatch:
+    inputs:
+      blob: {description: "SHA del archivo enviado por el panel", required: true}
+      slug: {description: "Slug del libro", required: true}
+permissions:
+  contents: write
+concurrency: pdf-desde-panel
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/pdf_desde_panel.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BLOB: ${{ inputs.blob }}
+          SLUG: ${{ inputs.slug }}
+      - run: python3 scripts/construir.py
+      - run: |
+          git config user.name "catalogo-bot"
+          git config user.email "catalogo-bot@users.noreply.github.com"
+          git add content/libros data.json
+          git commit -m "Panel: PDF de ${SLUG}" || echo "sin cambios"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+        env:
+          SLUG: ${{ inputs.slug }}
