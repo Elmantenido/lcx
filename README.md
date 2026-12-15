@@ -7,3 +7,11 @@ Catálogo estático: buscador por título, autor y tema, filtros por categoría 
 - Agregar un libro o cambiar resumen, portada y enlaces de los grupos: `/admin/cms/` (editor avanzado, inicio de sesión con GitHub).
 - Cada libro es un archivo en `content/libros/`; las portadas están en `covers/`.
 - Al guardar, GitHub actualiza solo el índice del buscador (`data.json`).
+
+## Peticiones sin hoja
+El botón «Pedir un libro» manda cada pedido a GoatCounter como evento `peticion/...` (sin claves en el sitio).
+El flujo `peticiones.yml` (cada 30 min o al pulsar «Actualizar» en el panel) lee la API de GoatCounter con el secreto
+`GOATCOUNTER_API` y guarda los pedidos en `peticiones.json` (`lista` + `estados`). El panel los muestra y marca ahí mismo.
+
+## Donar con Ko-fi
+`config.json` → `kofi: {usuario, modo: pagina|ventana|widget, texto}`. Se edita en la pestaña Donaciones del panel.

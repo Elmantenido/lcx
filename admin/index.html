@@ -280,7 +280,7 @@ async function iniciar(){
  $('laut').innerHTML='<option value="">Todas las marcas</option>'+AUTS.map(x=>`<option>${esc(x)}</option>`).join('');
  document.body.insertAdjacentHTML('beforeend',`<datalist id="dl-cat">${CATS.map(x=>`<option value="${esc(x)}">`).join('')}</datalist><datalist id="dl-aut">${AUTS.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`);
  libros();const h=location.hash.slice(1);vista(['peticiones','metricas','clics','donar','ajustes'].includes(h)?h:'libros');
- if(CFG.peticiones_url)cargarFilas().then(()=>contarPend()).catch(()=>{});
+ if(CFG.peticiones_url||CFG.goatcounter)cargarFilas().then(()=>contarPend()).catch(()=>{});
 }
 
 /* ---------- Libros ---------- */
@@ -417,7 +417,11 @@ function coinciden(t,max){const w=palabras(t);if(!w.length)return [];const tn=no
   if(r.length)return r.sort((a,b)=>(b.nt===tn)-(a.nt===tn)||(b.nt.includes(tn))-(a.nt.includes(tn))||a.t.length-b.t.length).slice(0,max);
   if(ws.length<=2)break;}return [];}
 const crd=iso=>{const d=new Date(iso);return isNaN(d)?iso:d.toLocaleString('es-CR',{timeZone:'America/Costa_Rica',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});};
-async function cargarFilas(){const r=await fetch(CFG.peticiones_url,{cache:'no-store'});const j=await r.json();if(!j.ok)throw new Error('La hoja no respondió bien.');FILAS=j.filas||[];return FILAS;}
+/* Sin hoja: los pedidos llegan a GoatCounter y el flujo «Peticiones desde GoatCounter» los copia a peticiones.json (cada 30 min). */
+let PREPO={};
+async function cargarFilas(){if(!CFG.peticiones_url){const e=await leer('peticiones.json');PREPO=e.data||{};EST=PREPO.estados||{};
+  FILAS=(PREPO.lista||[]).map(x=>[x.fecha,x.titulo,norm(x.titulo),'',x.dv]);return FILAS;}
+ const r=await fetch(CFG.peticiones_url,{cache:'no-store'});const j=await r.json();if(!j.ok)throw new Error('La hoja no respondió bien.');FILAS=j.filas||[];return FILAS;}
 function estadoDe(tn){return (EST[tn]&&EST[tn].estado)||'pendiente';}
 function grupos(dias){const desde=Date.now()-dias*864e5,g={};
  for(const [f,t,tn,q,dv] of FILAS){const st=estadoDe(tn);if(st==='borrado')continue;
@@ -432,9 +436,14 @@ function pasosHTML(){return `<ol>
 <div class="row"><b style="flex:1 1 auto">Código para pegar</b><button class="b3 sm" style="flex:0 0 auto" id="copiar">Copiar código</button></div><pre id="codigo">Cargando…</pre>`;}
 async function mostrarCodigo(){try{const t=await (await fetch('peticiones-apps-script.gs',{cache:'no-store'})).text();$('codigo').textContent=t;$('copiar').onclick=()=>navigator.clipboard.writeText(t).then(()=>toast('Código copiado'));}catch(e){$('codigo').textContent='No se pudo cargar el código.';}}
 async function peticiones(){
- if(!CFG.peticiones_url){$('p-main').hidden=true;$('p-setup').hidden=false;$('p-setup').innerHTML='<h2>Falta conectar la hoja de peticiones</h2><p>Los pedidos de los lectores se guardan gratis en una hoja de cálculo de Google tuya. Se hace una sola vez:</p>'+pasosHTML();mostrarCodigo();return;}
- $('p-setup').hidden=true;$('p-main').hidden=false;
- if(!FILAS){$('ptb').innerHTML='<tr><td colspan="7">Cargando pedidos…</td></tr>';try{await cargarFilas();}catch(e){$('ptb').innerHTML=`<tr><td colspan="7" class="err">No se pudo leer la hoja de peticiones: ${esc(e.message)}</td></tr>`;return;}}
+ if(!CFG.peticiones_url&&!CFG.goatcounter){$('p-main').hidden=true;$('p-setup').hidden=false;$('p-setup').innerHTML='<h2>Falta activar GoatCounter</h2><p>Los pedidos de los lectores llegan por GoatCounter. Pon tu código en <b>Ajustes</b>.</p>';return;}
+ $('p-main').hidden=false;
+ if(!FILAS){$('ptb').innerHTML='<tr><td colspan="7">Cargando pedidos…</td></tr>';try{await cargarFilas();}catch(e){$('ptb').innerHTML=`<tr><td colspan="7" class="err">No se pudieron leer las peticiones: ${esc(e.message)}</td></tr>`;return;}}
+ const ge=PREPO.gc_estado,aviso=CFG.peticiones_url?'':ge==='ok'?'':ge==='clave_invalida'||ge==='clave_sin_permiso'?'GoatCounter rechazó la clave guardada en GitHub. Crea una clave nueva con el permiso «Read statistics» y reemplaza el secreto GOATCOUNTER_API (pasos abajo).':'Falta un paso, una sola vez, para que los pedidos lleguen aquí:';
+ $('p-setup').hidden=!aviso;if(aviso)$('p-setup').innerHTML=`<h2>Conectar los pedidos</h2><p>${esc(aviso)}</p><ol>
+<li>En GoatCounter, abre <a href="https://${esc(CFG.goatcounter)}.goatcounter.com/user/api" target="_blank" rel="noopener">tu página de claves de API</a>, pulsa <b>New API key</b>, marca solo <b>Read statistics</b> y guárdala. Copia la clave.</li>
+<li>En GitHub, abre <a href="https://github.com/libroscristianosx/libroscristianosx.github.io/settings/secrets/actions/new" target="_blank" rel="noopener">los secretos del repositorio</a>. En <b>Name</b> escribe <code>GOATCOUNTER_API</code>, en <b>Secret</b> pega la clave y pulsa <b>Add secret</b>.</li>
+<li>Vuelve aquí y pulsa <b>Actualizar</b>. La clave queda guardada solo en GitHub; no aparece en el catálogo ni en este panel.</li></ol>`;
  const dias=+$('pdias').value,desde=Date.now()-dias*864e5,G=grupos(dias),en=FILAS.filter(r=>Date.parse(r[0])>=desde&&estadoDe(r[2])!=='borrado');
  const hoy=new Date().toLocaleDateString('en-CA',{timeZone:'America/Costa_Rica'}),ddia=iso=>new Date(iso).toLocaleDateString('en-CA',{timeZone:'America/Costa_Rica'});
  const tot=Math.max(1,en.length),mov=en.filter(r=>r[4]==='mobile').length;
@@ -474,7 +483,16 @@ async function marcar(tns,estado,slug){
   EST=d.estados;toast(estado==='borrado'?'Borrado de la lista.':'Listo.');peticiones();}
  catch(e){toast('No se pudo guardar: '+e.message);}}
 $('pdias').onchange=()=>peticiones();
-$('precarga').onclick=async()=>{FILAS=null;try{const e=await leer('peticiones.json');EST=(e.data&&e.data.estados)||{};}catch(_){}peticiones();};
+$('precarga').onclick=async()=>{
+ if(!CFG.peticiones_url){const b=$('precarga');b.disabled=true;const antes=PREPO.gc_actualizado||'',tm=Date.now();
+  try{toast('Buscando pedidos nuevos… tarda uno o dos minutos.');
+   await gh('admin/actualizar-peticiones.txt','PUT',{message:'Panel: buscar pedidos nuevos',content:enc(new Date().toISOString()+'\n'),sha:(await leer_sha('admin/actualizar-peticiones.txt'))||undefined});
+   for(let i=0;i<20;i++){await new Promise(r=>setTimeout(r,8000));const e=await leer('peticiones.json');const d=e.data||{};
+    if((d.gc_actualizado||'')!==antes||(d.gc_estado&&d.gc_estado!==PREPO.gc_estado)||Date.now()-tm>150000)break;}}
+  catch(e){toast('No se pudo pedir la actualización: '+e.message);}
+  finally{b.disabled=false;}}
+ FILAS=null;try{const e=await leer('peticiones.json');EST=(e.data&&e.data.estados)||{};}catch(_){}peticiones();};
+async function leer_sha(path){try{return (await ghf('/contents/'+path+'?ref=main')).sha;}catch(e){if(e.status===404)return null;throw e;}}
 
 
 /* ---------- Métricas y clics ---------- */

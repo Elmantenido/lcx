@@ -50,7 +50,9 @@ function coinciden(t,max){if(!B)return [];const w=palabras(t);if(!w.length)retur
   if(r.length)return r.sort((a,b)=>(b.nt===tn)-(a.nt===tn)||a.t.length-b.t.length).slice(0,max);if(ws.length<=2)break;}return [];}
 const coverSrc=p=>/^https:\/\//.test(p||'')?p:String(p||'').replace(/^\/+/,'');
 async function libros(){if(B)return B;try{const d=await (await fetch('data.json')).json();B=d.libros.map(b=>({...b,nt:norm(b.t)}));}catch(e){B=[];}return B;}
-async function filas(){if(FILAS)return FILAS;try{const j=await (await fetch(URL_)).json();FILAS=j.filas||[];}catch(e){FILAS=[];}return FILAS;}
+async function filas(){if(FILAS)return FILAS;
+ if(!URL_){try{const j=await (await fetch('peticiones.json',{cache:'no-cache'})).json();FILAS=(j.lista||[]).map(x=>[x.fecha,x.titulo,norm(x.titulo)]);}catch(e){FILAS=[];}return FILAS;}
+ try{const j=await (await fetch(URL_)).json();FILAS=j.filas||[];}catch(e){FILAS=[];}return FILAS;}
 
 function css(){const s=document.createElement('style');s.textContent=`
 .lcxp-ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
@@ -93,6 +95,12 @@ async function abrir(pre){
   if(norm(t).length<3){m.className='lcxp-msg lcxp-err';m.textContent='Escribe el título del libro.';return;}
   const ya=EST[norm(t)];if(ya&&ya.estado==='subido'&&ya.slug){m.className='lcxp-msg lcxp-ok';m.innerHTML=`¡Ya lo tenemos! <a href="#${esc(ya.slug)}">Ver y descargar gratis</a>`;m.querySelector('a').onclick=()=>cerrar();return;}
   bt.disabled=true;bt.textContent='Enviando…';
+  if(!URL_){/* Sin hoja: el pedido va como evento a GoatCounter (sin claves) y el repositorio lo copia a peticiones.json. */
+   if(ov.querySelector('[name=web]').value||!window.goatcounter||!window.goatcounter.count){m.className='lcxp-msg lcxp-err';m.textContent='No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.';bt.disabled=false;bt.textContent='Enviar pedido';return;}
+   gcContar({path:'peticion/'+(movil==='mobile'?'m':'d')+'-'+Date.now().toString(36)+'-'+rid().slice(0,6),title:t.slice(0,150),event:true});
+   const n=(await filas()).filter(r=>r[2]===norm(t)).length;
+   m.className='lcxp-msg lcxp-ok';m.textContent='¡Pedido recibido! Gracias. '+(n?`Con el tuyo ya son ${n+1} pedidos de este libro.`:'Te avisaremos en nuestros grupos cuando lo subamos.');
+   inp.value='';$('lcxp-s').innerHTML='';bt.textContent='Enviar otro pedido';bt.disabled=false;return;}
   try{const r=await fetch(URL_,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({t,q:(($('q')||{}).value||'').slice(0,120),d:movil,v:VIS,web:ov.querySelector('[name=web]').value})});
    const j=await r.json();if(!j.ok)throw new Error(j.message||'');
    m.className='lcxp-msg lcxp-ok';m.textContent='¡Pedido recibido! Gracias. '+(j.otros?`Con el tuyo ya son ${j.otros+1} pedidos de este libro.`:'Te avisaremos en nuestros grupos cuando lo subamos.');
@@ -130,9 +138,10 @@ function ventana(u,titulo){if($('lcxk'))return;const st=document.createElement('
  GC=/^[a-z0-9][a-z0-9-]{1,49}$/.test(cfg.goatcounter||'')?cfg.goatcounter:'';
  if(GC)gcIniciar();
  if(cfg.kofi)kofi(cfg.kofi);
- if(!URL_)return;
+ if(!URL_&&!GC)return;
  try{EST=((await (await fetch('peticiones.json',{cache:'no-cache'})).json()).estados)||{};}catch(e){}
  css();puntos();new MutationObserver(puntos).observe(document.body,{childList:true,subtree:true});
+ if(!URL_)return;
  vista();addEventListener('hashchange',vista);addEventListener('popstate',vista);
  addEventListener('pagehide',cerrarTiempo);
 })();
