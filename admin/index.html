@@ -69,6 +69,7 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
 <button class="tab" role="tab" data-t="peticiones">Peticiones<span class="n" id="npend" hidden></span></button>
 <button class="tab" role="tab" data-t="metricas">Métricas</button>
 <button class="tab" role="tab" data-t="clics">Descargas y clics</button>
+<button class="tab" role="tab" data-t="donar">Donaciones</button>
 <button class="tab" role="tab" data-t="ajustes">Ajustes</button>
 <button class="tab" id="salir">Cerrar sesión</button></div></div></div>
 
@@ -147,6 +148,21 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
 <div id="c-body"><p class="cnt">Cargando…</p></div>
 </section>
 
+<section id="v-donar" hidden>
+<div class="card" style="margin-top:18px"><h2>Botón «Donar» con Ko-fi</h2>
+<p class="hint">El botón «Donar» de arriba del catálogo lleva a tu página de Ko-fi. El pago se hace siempre en Ko-fi; el catálogo no recibe ni guarda datos de pago.</p>
+<label class="l" for="kfu">Tu usuario o enlace de Ko-fi</label><input id="kfu" type="text" placeholder="ko-fi.com/tunombre" autocomplete="off" autocapitalize="off" spellcheck="false">
+<label class="l" for="kft">Texto del botón</label><input id="kft" type="text" maxlength="30" placeholder="Donar">
+<fieldset style="border:0;padding:0;margin:14px 0 0"><legend class="l">Cómo se abre</legend>
+<label style="display:block;margin:6px 0"><input type="radio" name="kfm" value="pagina" checked> Abre tu página de Ko-fi en otra pestaña</label>
+<label style="display:block;margin:6px 0"><input type="radio" name="kfm" value="ventana"> Ventana dentro del catálogo con el panel oficial de Ko-fi</label>
+<label style="display:block;margin:6px 0"><input type="radio" name="kfm" value="widget"> Ventana dentro del catálogo y además el botón flotante oficial de Ko-fi en la esquina</label></fieldset>
+<div class="row" style="margin-top:14px"><button class="b" id="kfg" style="flex:0 0 auto">Guardar y publicar</button><button class="b3" id="kfq" style="flex:0 0 auto">Quitar Ko-fi</button><a class="b3" id="kfv" target="_blank" rel="noopener" style="flex:0 0 auto" hidden>Ver mi página</a></div>
+<p class="hint" id="kfm-msg" role="status"></p><p class="hint" id="kfa"></p></div>
+<div class="card" style="margin-top:14px"><h2>Aportes recibidos</h2>
+<p>Los aportes, los mensajes y los pagos los ves en tu panel de Ko-fi: <a href="https://ko-fi.com/manage/supportreceived" target="_blank" rel="noopener">abrir mis aportes en Ko-fi</a>.</p>
+<p class="hint">El catálogo no puede guardar los avisos automáticos de Ko-fi porque GitHub Pages no tiene servidor que los reciba. Lo que sí cuenta el panel son los clics en «Donar»: aparecen en GoatCounter como <code>donar/…</code> (pestaña Descargas y clics).</p></div>
+</section>
 <section id="v-ajustes" hidden>
 <div class="card"><h2>Peticiones</h2>
 <p>Opcional. Dirección de tu hoja de Google (Apps Script) donde se guardan los pedidos de los lectores.</p>
@@ -246,9 +262,9 @@ $('b-borrar0').onclick=()=>{RECONF.on=true;mostrarLogin();};
 function salir(venc){['lcx_tok','lcx_ses','lcx_url'].forEach(k=>sessionStorage.removeItem(k));TOK='';
  if(!venc)location.reload();else{$('tabs').hidden=true;['libros','peticiones','metricas','clics','ajustes'].forEach(v=>$('v-'+v).hidden=true);mostrarLogin('Tu clave de GitHub ya no es válida o venció. Toca «Olvidé la contraseña» y configura con una clave nueva.');}}
 $('salir').onclick=()=>salir(false);
-function vista(t){['libros','peticiones','metricas','clics','ajustes'].forEach(v=>$('v-'+v).hidden=v!==t);
+function vista(t){['libros','peticiones','metricas','clics','donar','ajustes'].forEach(v=>$('v-'+v).hidden=v!==t);
  document.querySelectorAll('.tab[data-t]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
- if(t==='peticiones')peticiones();if(t==='metricas'||t==='clics')metricas(t);if(t==='ajustes')ajustes();history.replaceState(null,'','#'+t);}
+ if(t==='peticiones')peticiones();if(t==='metricas'||t==='clics')metricas(t);if(t==='ajustes')ajustes();if(t==='donar')donar();history.replaceState(null,'','#'+t);}
 document.querySelectorAll('.tab[data-t]').forEach(b=>b.onclick=()=>vista(b.dataset.t));
 
 async function iniciar(){
@@ -263,7 +279,7 @@ async function iniciar(){
  $('lcat').innerHTML='<option value="">Todas las categorías</option>'+CATS.map(x=>`<option>${esc(x)}</option>`).join('');
  $('laut').innerHTML='<option value="">Todas las marcas</option>'+AUTS.map(x=>`<option>${esc(x)}</option>`).join('');
  document.body.insertAdjacentHTML('beforeend',`<datalist id="dl-cat">${CATS.map(x=>`<option value="${esc(x)}">`).join('')}</datalist><datalist id="dl-aut">${AUTS.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`);
- libros();const h=location.hash.slice(1);vista(['peticiones','metricas','clics','ajustes'].includes(h)?h:'libros');
+ libros();const h=location.hash.slice(1);vista(['peticiones','metricas','clics','donar','ajustes'].includes(h)?h:'libros');
  if(CFG.peticiones_url)cargarFilas().then(()=>contarPend()).catch(()=>{});
 }
 
@@ -508,6 +524,23 @@ async function metricas(t,forzar){
   $('cq').oninput=draw;draw();}}
 document.querySelectorAll('.mdias').forEach(s=>s.onchange=()=>{mdias=+s.value;metricas($('v-metricas').hidden?'clics':'metricas');});
 document.querySelectorAll('.mrec').forEach(b=>b.onclick=()=>metricas($('v-metricas').hidden?'clics':'metricas',true));
+
+/* ---------- Donaciones (Ko-fi) ---------- */
+const kfUsuario=v=>{v=String(v||'').trim().replace(/^https?:\/\//i,'').replace(/^(www\.)?ko-fi\.com\//i,'').replace(/[/?#].*$/,'');return v;};
+function kfVer(u){$('kfv').hidden=!u;if(u)$('kfv').href='https://ko-fi.com/'+u;
+ const k=CFG.kofi;$('kfa').textContent=k&&k.usuario?`Publicado: ko-fi.com/${k.usuario}, ${{pagina:'abre la página',ventana:'ventana en el catálogo',widget:'ventana y botón flotante'}[k.modo]||'abre la página'}.`:'Ahora el botón lleva a la página de donaciones de libroscristianosx.com.';}
+function donar(){const k=CFG.kofi||{};$('kfu').value=k.usuario||'';$('kft').value=k.texto||'';
+ document.querySelectorAll('[name=kfm]').forEach(r=>r.checked=r.value===(k.modo||'pagina'));kfVer(k.usuario);}
+$('kfg').onclick=async()=>{const m=$('kfm-msg'),u=kfUsuario($('kfu').value),t=$('kft').value.replace(/\s+/g,' ').trim(),modo=(document.querySelector('[name=kfm]:checked')||{}).value||'pagina';
+ if(!/^[A-Za-z0-9_]{2,50}$/.test(u)){m.innerHTML='<span class="err">Escribe tu usuario de Ko-fi tal como aparece en tu enlace, por ejemplo ko-fi.com/tunombre.</span>';return;}
+ $('kfg').disabled=true;m.textContent='Guardando…';
+ try{CFG=await cambiar('config.json',x=>{x=x||{};x.kofi={usuario:u,modo,...(t?{texto:t}:{})};return x;},'Panel: botón Donar con Ko-fi',1,{});$('kfu').value=u;
+  kfVer(u);m.innerHTML='<span class="ok">Guardado. El botón del catálogo cambia en uno o dos minutos. Revisa que el enlace «Ver mi página» abra tu Ko-fi.</span>';}
+ catch(e){m.innerHTML=`<span class="err">No se pudo: ${esc(e.message)}</span>`;}finally{$('kfg').disabled=false;}};
+$('kfq').onclick=async()=>{const m=$('kfm-msg');if(!CFG.kofi){m.textContent='Ko-fi no está activo.';return;}
+ $('kfq').disabled=true;m.textContent='Quitando…';
+ try{CFG=await cambiar('config.json',x=>{x=x||{};delete x.kofi;return x;},'Panel: quitar Ko-fi del botón Donar',1,{});donar();m.innerHTML='<span class="ok">Listo. El botón vuelve a la página de donaciones de libroscristianosx.com.</span>';}
+ catch(e){m.innerHTML=`<span class="err">No se pudo: ${esc(e.message)}</span>`;}finally{$('kfq').disabled=false;}};
 
 /* ---------- Ajustes ---------- */
 function ajustes(){$('aurl').value=CFG.peticiones_url||'';$('agc').value=CFG.goatcounter||'';$('pasos').innerHTML=pasosHTML();mostrarCodigo();$('quien').textContent='Entras con tu usuario y contraseña desde cualquier equipo. Tu clave de GitHub está guardada cifrada con tu contraseña.';$('anu').value='';;}

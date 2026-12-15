@@ -34,7 +34,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return
 const gcRuta=()=>{const s=slugActual();return !s?'/':s[0]==='/'?s:'/libro/'+s;};
 function gcContar(o){const g=window.goatcounter;if(g&&g.count)try{g.count(o);}catch(e){}}
 function gcVista(){gcContar({path:gcRuta(),title:document.title});}
-function gcEvento(o){const n={d:'descarga',t:'telegram',w:'whatsapp'}[o.e];if(!n)return;
+function gcEvento(o){const n={d:'descarga',t:'telegram',w:'whatsapp',k:'donar'}[o.e];if(!n)return;
  gcContar({path:n+'/'+(o.p||'sin-libro'),title:n[0].toUpperCase()+n.slice(1)+': '+(o.p||'sin libro'),event:true});}
 function gcIniciar(){const sc=document.createElement('script');sc.async=true;sc.src='https://gc.zgo.at/count.js';
  sc.dataset.goatcounter='https://'+GC+'.goatcounter.com/count';sc.dataset.goatcounterSettings='{"no_onload":true}';
@@ -106,11 +106,30 @@ function puntos(){
   if(art)art.after(cta());else if(m.querySelector('.grid,.empty'))m.appendChild(cta());}
  const f=$('foot');if(f&&!f.querySelector('.lcxp-link')&&f.textContent.trim()){const b=document.createElement('button');b.className='lcxp-link';b.type='button';b.textContent='Pedir un libro';b.onclick=()=>abrir();f.append(' · ',b);}}
 
+/* ---------- Donar con Ko-fi (si config.json tiene kofi.usuario) ---------- */
+/* modo: "pagina" abre ko-fi.com en otra pestaña; "ventana" abre el panel oficial de Ko-fi dentro del catálogo;
+   "widget" además muestra el botón flotante oficial de Ko-fi en la esquina. El pago se hace siempre en Ko-fi. */
+function kofi(k){const u=String(k.usuario||'').trim();if(!/^[A-Za-z0-9_]{2,50}$/.test(u))return;
+ const url='https://ko-fi.com/'+u,modo=['pagina','ventana','widget'].includes(k.modo)?k.modo:'pagina';
+ const texto=String(k.texto||'').trim().slice(0,30);
+ document.querySelectorAll('a.don').forEach(a=>{a.href=url;if(texto){const t=[...a.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(t)t.textContent=texto;a.setAttribute('aria-label',texto);}
+  a.addEventListener('click',ev=>{enviar({e:'k',p:slugActual()||'portada'});if(modo==='pagina')return;ev.preventDefault();ventana(u,texto||'Donar');});});
+ if(modo==='widget'){const sc=document.createElement('script');sc.src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js';sc.async=true;
+  sc.onload=()=>{try{window.kofiWidgetOverlay.draw(u,{'type':'floating-chat','floating-chat.donateButton.text':texto||'Donar','floating-chat.donateButton.background-color':'#fbbf77','floating-chat.donateButton.text-color':'#3a2405'});}catch(e){}};document.head.appendChild(sc);}}
+function ventana(u,titulo){if($('lcxk'))return;const st=document.createElement('style');st.id='lcxk-css';
+ st.textContent='#lcxk{position:fixed;inset:0;background:rgba(14,17,22,.6);z-index:1000;display:flex;align-items:center;justify-content:center;padding:12px}#lcxk .bx{background:#fff;border-radius:16px;width:min(420px,100%);max-height:calc(100vh - 24px);display:flex;flex-direction:column;overflow:hidden}#lcxk .hd{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;font-weight:700;color:#111}#lcxk button{border:0;background:#eef0f3;border-radius:999px;width:36px;height:36px;font-size:20px;cursor:pointer}#lcxk iframe{border:0;width:100%;height:640px;max-height:calc(100vh - 120px)}#lcxk a{display:block;text-align:center;padding:10px;font-size:14px;color:#1d4ed8}';
+ if(!$('lcxk-css'))document.head.appendChild(st);
+ const ov=document.createElement('div');ov.id='lcxk';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label',titulo);
+ ov.innerHTML=`<div class="bx"><div class="hd"><span>${esc(titulo)}</span><button type="button" aria-label="Cerrar">×</button></div><iframe title="${esc(titulo)} con Ko-fi" src="https://ko-fi.com/${u}/?hidefeed=true&widget=true&embed=true&preview=true" allow="payment"></iframe><a href="https://ko-fi.com/${u}" target="_blank" rel="noopener">Abrir en Ko-fi</a></div>`;
+ const cerrar=()=>{ov.remove();removeEventListener('keydown',esc_);};const esc_=e=>{if(e.key==='Escape')cerrar();};
+ ov.onclick=e=>{if(e.target===ov||e.target.closest('button'))cerrar();};addEventListener('keydown',esc_);document.body.appendChild(ov);ov.querySelector('button').focus();}
+
 (async()=>{
  let cfg={};try{cfg=await (await fetch('config.json',{cache:'no-cache'})).json();}catch(e){}
  URL_=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(cfg.peticiones_url||'')?cfg.peticiones_url:'';
  GC=/^[a-z0-9][a-z0-9-]{1,49}$/.test(cfg.goatcounter||'')?cfg.goatcounter:'';
  if(GC)gcIniciar();
+ if(cfg.kofi)kofi(cfg.kofi);
  if(!URL_)return;
  try{EST=((await (await fetch('peticiones.json',{cache:'no-cache'})).json()).estados)||{};}catch(e){}
  css();puntos();new MutationObserver(puntos).observe(document.body,{childList:true,subtree:true});
