@@ -17,6 +17,16 @@ function nav(cur){const it=[['','Inicio',ic.home],['categorias','Categorías',ic
  const h=it.map(([k,l,i])=>`<a href="#${k}" data-k="${k}" class="nv${k===cur?' on':''}"${k===cur?' aria-current="page"':''}>${l}</a>`).join('');
  $('nav1').innerHTML=h;
  document.querySelectorAll('.nv').forEach(a=>a.onclick=e=>{if(!a.dataset.k){e.preventDefault();st={q:'',cat:'',aut:''};$('q').value='';history.pushState(null,'',location.pathname);route()}});}
+// Autores con más títulos, como en libroscristianosx.com: los 21 con más libros,
+// con su foto; si no tiene, la portada de su libro más nuevo; si no, sus iniciales.
+function topAut(){
+ const top=AUTS.filter(a=>a.libros>0).slice().sort((x,y)=>(y.libros-x.libros)||((x.id||1e9)-(y.id||1e9))).slice(0,21);
+ if(!top.length)return'';
+ return `<div class="atop-w" id="atop"><h3 class="at-h">Con más títulos</h3><ul class="atop">${top.map((a,i)=>{
+  let src=a.foto||'';if(!src){const b=B.find(b=>b.p&&b.a.includes(a.nombre));if(b)src=b.p}
+  const ini=a.nombre.replace(/[^\p{L}\s]/gu,' ').trim().split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');
+  const pic=src?`<img src="${esc(src)}" alt="" loading="${i<8?'eager':'lazy'}" decoding="async">`:`<span class="ini" aria-hidden="true">${esc(ini)}</span>`;
+  return `<li><a href="#" data-v="${esc(a.nombre)}"><span class="av">${pic}</span><span class="n">${esc(a.nombre)}</span><span class="c">${a.libros} libros</span></a></li>`}).join('')}</ul></div>`}
 function pick(kind){
  $('hero').hidden=true;
  const isC=kind==='categorias';
@@ -24,8 +34,9 @@ function pick(kind){
  document.title=`${isC?'Categorías':'Autores'} | ${cfg.nombre||'Libros Cristianos X'}`;
  $('main').innerHTML=`<h2 class="ptitle">${isC?'Categorías':'Autores'}</h2>
  <label class="search small"><input id="pf" type="search" placeholder="${isC?'Buscar categoría':'Buscar autor'}" aria-label="${isC?'Buscar categoría':'Buscar autor'}" autocomplete="off"></label>
- <ul class="plist" id="pl"></ul>`;
- const draw=()=>{const w=norm($('pf').value).trim();
+ ${isC?'':topAut()}<ul class="plist" id="pl"></ul>`;
+ document.querySelectorAll('.atop a').forEach(a=>a.onclick=e=>{e.preventDefault();st={q:'',cat:'',aut:a.dataset.v};$('q').value='';history.pushState(null,'',location.pathname);route();scrollTo(0,0)});
+ const draw=()=>{const w=norm($('pf').value).trim();if($('atop'))$('atop').hidden=!!w;
   $('pl').innerHTML=items.filter(x=>!w||norm(x.nombre).includes(w)).map(x=>`<li><button class="pi" data-v="${esc(x.nombre)}"><span>${esc(x.nombre)}</span><b>${x.libros}</b></button></li>`).join('')||'<li class="empty">Sin resultados.</li>';
   document.querySelectorAll('.pi').forEach(b=>b.onclick=()=>{st={q:'',cat:isC?b.dataset.v:'',aut:isC?'':b.dataset.v};$('q').value='';history.pushState(null,'',location.pathname);route();scrollTo(0,0)});};
  $('pf').oninput=draw;draw();scrollTo(0,0);

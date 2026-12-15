@@ -54,6 +54,10 @@ json.dump([{"nombre": html.unescape(c["name"]), "slug": c["slug"], "descripcion"
             "libros": c.get("count", 0)} for c in cats], open("content/categorias.json", "w"), ensure_ascii=False, indent=1)
 json.dump([{"nombre": html.unescape(c["name"]), "slug": c["slug"], "descripcion": txt(c.get("description", "")),
             "libros": c.get("count", 0)} for c in brands], open("content/autores.json", "w"), ensure_ascii=False, indent=1)
+if brands:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from fotos_autores import fotos
+    fotos(brands)
 
 def pick(img):
     best, bw = img["src"], 10**9
