@@ -132,6 +132,28 @@ function paint(R,r,pend){
 }
 function pdfDe(b){if(b.k){try{return atob(b.k).split('').reverse().join('')}catch(e){return ''}}return b.pdf||''}
 function okPdf(u){return typeof u==='string'&&/^https:\/\/github\.com\/[^/]+\/[^/]+\/releases\/download\//.test(u)}
+/* Descripción con «Contenido de esta guía»: cada punto enlaza a su sección, y las secciones salen como H1. */
+const GSTOP=new Set('de del la las el los y o que en un una para con lo por su sus es como libro guia obra folleto'.split(' '));
+const gpal=t=>t.split(' ').filter(w=>w.length>=3&&!GSTOP.has(w));
+// Parecido: al menos la mitad de las palabras del punto aparecen al inicio del título de la sección.
+function parec(w,c){const a=gpal(w);if(!a.length)return false;const b=new Set(gpal(c).slice(0,8));let n=0;for(const x of a)if(b.has(x)||[...b].some(y=>y.length>=5&&x.length>=5&&(y.startsWith(x.slice(0,5)))))n++;return a.length<=2?n===a.length:n>=Math.ceil(a.length*2/3)}
+const secId=t=>'sec-'+norm(t).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
+function guia(t,slug){
+ const L=String(t||'').split(/\n+/).map(x=>x.trim()).filter(Boolean),i=L.findIndex(l=>/^contenido de esta gu[ií]a:?$/i.test(l));
+ if(i<0)return para(t);
+ let j=i+1;const items=[];while(j<L.length&&L[j].startsWith('- ')){items.push(L[j].slice(2).trim());j++}
+ if(!items.length)return para(t);
+ // Cada punto busca, en orden, la primera línea corta que empieza igual (p. ej. «De qué trata» → «De qué trata Aliéntame»).
+ const B2=L.slice(j),at=new Map(),hit=new Set(),cl=x=>norm(x).replace(/[^a-z0-9ñ ]+/g,' ').replace(/\s+/g,' ').trim();let k=0;
+ for(const x of items){const w=cl(x);if(!w)continue;for(let q=k;q<B2.length;q++){const l=B2[q];if(l.startsWith('- ')||l.length>140||/[.:!]$/.test(l)||(!/^¿/.test(x)&&(/[?]$/.test(l)||/^[¿¡]/.test(l))))continue;const c=cl(l);if(c===w||c.startsWith(w+' ')||parec(w,c)){at.set(q,secId(x));hit.add(secId(x));k=q+1;break}}}
+ const rest=[];let ul=[];const flush=()=>{if(ul.length){rest.push(`<ul>${ul.join('')}</ul>`);ul=[]}};
+ B2.forEach((l,q)=>{if(l.startsWith('- ')){ul.push(`<li>${esc(l.slice(2))}</li>`);return}flush();
+  rest.push(at.has(q)?`<h1 class="sec" id="${at.get(q)}">${esc(l)}</h1>`:`<p>${esc(l)}</p>`)});
+ flush();
+ const lis=items.map(x=>{const id=secId(x);const to=hit.has(id)?id:(/^(libros relacionados|relacionados|seguir leyendo|para seguir leyendo|otros libros|lecturas relacionadas|mas libros|libros parecidos|si te gusto este libro)$/.test(norm(x))?'relh':'');
+  return to?`<li><a class="toc-a" href="#${esc(slug)}" data-sec="${to}">${esc(x)}</a></li>`:`<li>${esc(x)}</li>`}).join('');
+ return para(L.slice(0,i).join('\n'))+`<nav class="toc" aria-label="Contenido de esta guía"><p class="toc-t">${esc(L[i].replace(/:$/,''))}</p><ul>${lis}</ul></nav>`+rest.join('');
+}
 function para(t){
  const out=[];let ul=[];
  for(const line of String(t||'').split(/\n+/)){const l=line.trim();if(!l)continue;
@@ -150,13 +172,14 @@ async function book(slug){
  $('main').innerHTML=`<button class="back" id="bk">← Volver al catálogo</button><article class="book"><div>${b.portada?`<img src="${esc(coverSrc(b.portada))}" alt="Portada de ${esc(b.titulo)}">`:''}</div><div>
  <h2>${esc(b.titulo)}</h2>${(b.autores||[]).length?`<p class="by">de ${(b.autores||[]).map(a=>`<button class="au" data-a="${esc(a)}">${esc(a)}</button>`).join(', ')}</p>`:''}
  <div class="tags">${(b.categorias||[]).map(c=>`<button class="chip" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}</div>
- ${para(b.resumen)}${b.descripcion?para(b.descripcion):''}
+ ${para(b.resumen)}${b.descripcion?guia(b.descripcion,slug):''}
  <div class="join"><h3>¿Quieres este libro?</h3><p>${okPdf(pdfDe(b))?'Descárgalo directo o pídelo en nuestros grupos.':'Pídelo y recibe los nuevos títulos en nuestros grupos.'}</p><div class="groups">${okPdf(pdfDe(b))?`<a class="btn dl" role="button" tabindex="0" rel="nofollow noopener" data-k="${esc(btoa(pdfDe(b).split('').reverse().join('')))}">${ic.dl}Descargar directo${b.pdf_mb?` (PDF, ${esc(String(b.pdf_mb).replace('.',','))} MB)`:' (PDF)'}</a>`:''}${groups}</div></div></div></article>`;
  $('bk').onclick=()=>{location.hash=''};
  const dl=document.querySelector('.book .dl');if(dl){const go=()=>{const u=atob(dl.dataset.k).split('').reverse().join('');if(okPdf(u))location.href=u};dl.onclick=e=>{e.preventDefault();go()};dl.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}}
  document.querySelectorAll('.au').forEach(x=>x.onclick=()=>{st={q:'',cat:'',aut:x.dataset.a};$('q').value='';location.hash=''});
  document.querySelectorAll('.tags .chip').forEach(x=>x.onclick=()=>{st={q:'',cat:x.dataset.cat,aut:''};$('q').value='';location.hash=''});
  try{pintarRel(b,slug)}catch(e){}
+ document.querySelectorAll('.toc-a').forEach(a=>a.onclick=e=>{e.preventDefault();const el=document.getElementById(a.dataset.sec);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})});
 }
 /* Libros relacionados: puntúa por marca (autor), categorías y palabras del título/descripción; elige 6 al azar entre los más parecidos. */
 const RSTOP=new Set('para como sobre desde entre este esta estos estas todo todos toda todas cristiano cristiana cristianos libro libros autor edicion version volumen tomo parte nuestro nuestra nuestros cuando donde porque tambien puede pueden hacer tiene tienen ser sera fueron segun mismo misma cada otros otras sus que los las del una uno unos unas con por sin mas muy pero este ellos ellas dios'.split(' '));
