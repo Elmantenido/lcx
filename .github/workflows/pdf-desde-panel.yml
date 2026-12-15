@@ -2,7 +2,7 @@ name: PDF desde el panel
 on:
   workflow_dispatch:
     inputs:
-      blob: {description: "SHA del archivo enviado por el panel", required: true}
+      blob: {description: "SHA de las partes del archivo enviadas por el panel, separadas por comas", required: true}
       slug: {description: "Slug del libro", required: true}
 permissions:
   contents: write
