@@ -1,1 +1,7 @@
-{"slug":"prueba-cola-inexistente","blobs":["734cfbbdaf184f3fbe8cd0f507d3f6f7ec73df79"]}
+{
+ "slug": "prueba-cola-inexistente",
+ "blobs": [
+  "734cfbbdaf184f3fbe8cd0f507d3f6f7ec73df79"
+ ],
+ "error": "No existe content/libros/prueba-cola-inexistente.json."
+}
