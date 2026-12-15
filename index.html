@@ -95,9 +95,10 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mut);font-siz
 @media (max-width:360px){.atop{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.book{grid-template-columns:1fr}.book img{max-width:220px;margin:0 auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.card img{transition:none}}
+.top{position:relative}.don{position:absolute;right:0;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 16px 0 13px;border-radius:999px;background:#fbbf77;color:#3a2405;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 2px 10px rgb(0 0 0/.18);transition:background .15s,transform .15s}.don svg{width:17px;height:17px;fill:#c2410c;flex:none}.don:hover{background:#fcd09a;transform:translateY(calc(-50% - 1px))}.don:focus-visible{outline:3px solid #fff;outline-offset:2px}@media(max-width:560px){.top{justify-content:flex-start;padding-right:96px}.don{height:34px;padding:0 13px 0 11px;font-size:13px}}
 </style></head><body>
 <header><div class="wrap">
-<div class="top"><a class="logo" href="#" id="logo">Libros Cristianos X</a></div>
+<div class="top"><a class="logo" href="#" id="logo">Libros Cristianos X</a><a class="don" href="https://libroscristianosx.com/dona-y-ayuda-a-mantener-el-sitio-web/" target="_blank" rel="noopener" aria-label="Donar para mantener el sitio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.3 2.4.7-1.3 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>Donar</a></div>
 <div class="hero" id="hero"><h1 id="h1">Libros cristianos en español</h1><p id="intro"></p>
 <label class="search"><svg viewBox="0 0 24 24"><path d="M10 2a8 8 0 1 0 4.9 14.3l5.4 5.4 1.4-1.4-5.4-5.4A8 8 0 0 0 10 2zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/></svg><input id="q" type="search" placeholder="Buscar por título, autor o tema" aria-label="Buscar libros" autocomplete="off"><button type="button" class="clr" id="qx" aria-label="Borrar búsqueda" hidden><svg viewBox="0 0 24 24"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z"/></svg></button></label></div>
 </div></header>

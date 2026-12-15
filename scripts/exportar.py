@@ -68,6 +68,8 @@ def pick(img):
 
 sin_portada, sin_desc = [], []
 for n, p in enumerate(prods, 1):
+    if p["slug"] == "dona-y-ayuda-a-mantener-el-sitio-web":
+        continue  # la donación va como botón arriba, no como ficha
     slug = p["slug"]; f = f"{OUT}/{slug}.json"
     corto, largo = txt(p.get("short_description")), txt(p.get("description"))
     portada = ""
