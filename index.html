@@ -30,6 +30,12 @@ header{background:var(--band);color:#f1f7f3;padding:22px 0 26px}
 .chip[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
 select{min-height:44px;font:inherit;font-size:16px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .count{color:var(--mut);font-size:14px;margin:8px 0 14px}
+.sh{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin:16px 0 6px}
+#main .chips{flex-wrap:wrap;overflow:visible}
+.chip small{color:var(--mut);font-size:12px}
+.fx{color:var(--mut);font-size:14px;margin:16px 0 0}
+.pedir{background:var(--soft);border-radius:14px;padding:16px 18px;margin:18px auto;max-width:640px;text-align:center}
+.pedir p{margin:0 0 8px}.pedir .groups{justify-content:center;margin:10px 0 6px}.pedir small{color:var(--mut)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 18px;padding-bottom:40px}
 .card{cursor:pointer;text-decoration:none;display:block;text-align:center}
 .card img{width:100%;height:auto;margin:0 auto;aspect-ratio:2/3;object-fit:cover;border-radius:8px;box-shadow:0 6px 18px rgb(0 0 0/.18);display:block;transition:transform .15s}
@@ -80,4 +86,4 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mut);font-siz
 <nav class="menu" aria-label="Secciones"><div class="wrap nav1" id="nav1"></div></nav>
 <main class="wrap" id="main"><p class="load">Cargando libros…</p></main>
 <footer><div class="wrap" id="foot"></div></footer>
-<script src="app.js?v=3"></script><script src="extras.js" defer></script></body></html>
+<script src="app.js?v=4"></script><script src="extras.js" defer></script></body></html>

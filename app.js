@@ -30,46 +30,84 @@ function pick(kind){
   document.querySelectorAll('.pi').forEach(b=>b.onclick=()=>{st={q:'',cat:isC?b.dataset.v:'',aut:isC?'':b.dataset.v};$('q').value='';history.pushState(null,'',location.pathname);route();scrollTo(0,0)});};
  $('pf').oninput=draw;draw();scrollTo(0,0);
 }
-function hi(t){const w=norm(st.q).trim();if(!w)return esc(t);const n=norm(t),i=n.indexOf(w);if(i<0)return esc(t);return esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+w.length))+'</mark>'+esc(t.slice(i+w.length))}
-function results(){
- const words=norm(st.q).split(/\s+/).filter(Boolean);
- if(!words.length) return B.filter(b=>(!st.cat||b.c.includes(st.cat))&&(!st.aut||b.a.includes(st.aut)));
- const sc=[];
- for(const b of B){
-  if(st.cat&&!b.c.includes(st.cat))continue; if(st.aut&&!b.a.includes(st.aut))continue;
-  if(!words.every(w=>b.x.includes(w)))continue;
-  let s=0;for(const w of words){if(b.nt.includes(w))s+=3;if(b.na.includes(w))s+=2}
-  sc.push([s,b]);
- }
- return sc.sort((x,y)=>y[0]-x[0]).map(x=>x[1]);
-}
-// Pagefind busca también dentro de las descripciones completas. Mientras carga,
-// o si falla, se usa la búsqueda local (título, autor, categoría y resumen).
-let PF,pfTok=0;
+// Buscador: misma lógica que el buscador instantáneo de libroscristianosx.com (v1.1).
+// Título > autor > categoría > palabras clave de la descripción; todas las palabras deben estar;
+// ignora palabras vacías; corrige errores de escritura; si no hay nada, muestra libros parecidos.
+// Pagefind hace de "búsqueda en la descripción completa": sus libros se suman al final.
+const nw=s=>norm(s).replace(/[^a-z0-9]+/g,' ').trim();
+const SW={de:1,del:1,la:1,las:1,el:1,los:1,en:1,y:1,e:1,o:1,a:1,al:1,con:1,por:1,para:1,un:1,una:1,que:1,lo:1};
+let V=[],DS=null,TERM={C:[],A:[]};
+function wordAt(t,k){let i=t.indexOf(k),best=0;while(i>-1){const s=i===0||t[i-1]===' ',e=i+k.length===t.length||t[i+k.length]===' ';if(s&&e)return 3;if(s)best=2;else if(!best)best=1;i=t.indexOf(k,i+1)}return best}
+function dist(a,b,max){const la=a.length,lb=b.length;if(Math.abs(la-lb)>max)return max+1;let prev=[],prev2=null;for(let j=0;j<=lb;j++)prev[j]=j;
+ for(let i=1;i<=la;i++){const cur=[i];let min=i;for(let j=1;j<=lb;j++){let t=prev[j-1]+(a[i-1]===b[j-1]?0:1);if(prev[j]+1<t)t=prev[j]+1;if(cur[j-1]+1<t)t=cur[j-1]+1;
+  if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]&&prev2[j-2]+1<t)t=prev2[j-2]+1;cur[j]=t;if(t<min)min=t}if(min>max)return max+1;prev2=prev;prev=cur}return prev[lb]}
+function pool(){return B.filter(b=>(!st.cat||b.c.includes(st.cat))&&(!st.aut||b.a.includes(st.aut)))}
+function scoreAll(P,tk,nq,any){const out=[];
+ for(const p of P){let s=0,hit=0,ok=true;
+  for(const k of tk){let b=0,m=wordAt(p.nt,k);if(m===3)b=14;else if(m===2)b=10;else if(m===1&&k.length>2)b=4;
+   m=wordAt(p.na,k);if(m===3&&b<9)b=9;else if(m===2&&b<7)b=7;else if(m===1&&k.length>2&&b<3)b=3;
+   if(!b){m=wordAt(p.nc,k);if(m>1)b=2}
+   if(!b&&p.nd&&k.length>3){m=wordAt(p.nd,k);if(m===3)b=1.5;else if(m===2)b=1}
+   if(b){s+=b;hit++}else if(!any){ok=false;break}}
+  if(!ok||!hit)continue;if(any)s+=hit*20;
+  if(tk.length>1){if(p.nt.indexOf(nq)===0)s+=30;else if(wordAt(p.nt,nq)>1)s+=15}else if(p.nt.indexOf(nq)===0)s+=6;
+  if(p.nt===nq)s+=25;if(p.na===nq)s+=12;s-=p.nt.length/400;out.push({p,s})}
+ return out.sort((a,b)=>b.s-a.s||(a.p.t<b.p.t?-1:1))}
+function fix(k){if(k.length<4)return k;const max=k.length>7?2:1;let best=k,bd=max+1;
+ for(const v of V){if(v.indexOf(k)===0)return k;if(v[0]!==k[0])continue;const d=dist(k,v,max);if(d<bd){bd=d;best=v}}return best}
+function termHits(list,tk,lim){return list.filter(x=>tk.every(k=>wordAt(x.x,k)>1)).sort((a,b)=>b.c-a.c).slice(0,lim)}
+function search(q){let nq=nw(q),tk=nq?nq.split(' '):[];if(!tk.length)return null;
+ const keep=tk.filter(w=>!SW[w]);if(keep.length&&keep.length<tk.length){tk=keep;nq=tk.join(' ')}
+ const P=pool();let res=scoreAll(P,tk,nq,false),fx='';
+ if(!res.length){const t2=tk.map(fix);if(t2.some((w,i)=>w!==tk[i])){const r2=scoreAll(P,t2,t2.join(' '),false);if(r2.length){res=r2;fx=t2.join(' ');tk=t2;nq=fx}}}
+ let any=false;if(!res.length&&tk.length>1){res=scoreAll(P,tk,nq,true);any=res.length>0}
+ return {r:res.map(x=>x.p),any,tk,nq,fx,au:st.aut?[]:termHits(TERM.A,tk,3),ca:st.cat?[]:termHits(TERM.C,tk,3)}}
+function mark(title,tk){let s='',i;for(i=0;i<title.length;i++){const c=norm(title[i]);s+=c.length===1&&/[a-z0-9]/.test(c)?c:' '}
+ const hit=[];for(const k of tk||[]){if(!k||k.length<2)continue;let p=s.indexOf(k);while(p>-1){if(p===0||s[p-1]===' '||k.length>2)for(i=p;i<p+k.length;i++)hit[i]=1;p=s.indexOf(k,p+1)}}
+ let out='',on=false;for(i=0;i<title.length;i++){if(hit[i]&&!on){out+='<mark>';on=true}else if(!hit[i]&&on){out+='</mark>';on=false}out+=esc(title[i])}return out+(on?'</mark>':'')}
+function results(){const R=search(st.q);return R?R.r:pool()}
+// Pagefind: busca en la descripción completa y suma al final los libros que la búsqueda rápida no encontró.
+let PF,pfTok=0,PFR={};
 async function pfLoad(){if(PF===undefined){try{PF=await import('./pagefind/pagefind.js');await PF.options({basePath:new URL('pagefind/',location.href.split('#')[0]).href,excerptLength:0});await PF.init()}catch(e){PF=null}}return PF}
+function loadDescr(){if(DS)return DS;DS=fetch('descr.json').then(r=>r.ok?r.json():null).then(e=>{if(e&&e.d&&e.d.length===B.length){B.forEach((b,i)=>b.nd=e.d[i]||'');if(st.q.trim()&&!location.hash.slice(1))list(true)}}).catch(()=>{});return DS}
 function list(keep){
  $('hero').hidden=false; $('qx').hidden=!$('q').value; if(!keep) shown=48;
  const tok=++pfTok;
- const r=results();
- paint(r.slice(0,shown),r.length);
- if(!st.q.trim())return;
+ const R=search(st.q);
+ if(!R){paint(null,pool());return}
+ loadDescr();
+ const key=(st.cat||'')+'|'+(st.aut||'')+'|'+R.nq;
+ const long=/(^| )[a-z0-9]{4,}/.test(R.nq);
+ const add=PFR[key]; let r=R.r;
+ if(add&&add.length){const seen=new Set(r.map(b=>b.s));r=r.concat(add.filter(b=>!seen.has(b.s)))}
+ paint(R,r,long&&!add);
+ if(!long||add)return;
  (async()=>{try{
-  const pf=await pfLoad(); if(!pf||tok!==pfTok)return;
+  const pf=await pfLoad(); if(!pf){PFR[key]=[];if(tok===pfTok)list(true);return}
   const f={}; if(st.cat)f.categoria=st.cat; if(st.aut)f.autor=st.aut;
-  const res=await pf.search(st.q,{filters:f}); if(tok!==pfTok||!res||res.results.length<r.length)return;
-  const ds=await Promise.all(res.results.slice(0,shown).map(x=>x.data())); if(tok!==pfTok)return;
-  const items=ds.map(d=>BS[d.meta&&d.meta.s]).filter(Boolean);
-  if(items.length)paint(items,res.results.length);
- }catch(e){}})();
+  const res=await pf.search(R.nq,{filters:f});
+  const ds=await Promise.all((res&&res.results||[]).slice(0,30).map(x=>x.data()));
+  PFR[key]=ds.map(d=>BS[d.meta&&d.meta.s]).filter(Boolean);
+  if(tok===pfTok)list(true);
+ }catch(e){PFR[key]=[];if(tok===pfTok)list(true)}})();
 }
-function paint(items,total){
- const r=items;
+function chips(title,L,k){return L.length?`<div class="sh">${title}</div><div class="chips">${L.map(x=>`<button class="chip" data-${k}="${esc(x.n)}">${esc(x.n)} <small>${x.c}</small></button>`).join('')}</div>`:''}
+function pedir(t,extra){t=String(t||'').replace(/\s+/g,' ').trim().slice(0,120);
+ return `<div class="pedir">${extra?'<p><b>¿No está el libro que buscas?</b></p>':`<p><b>No tenemos este libro:</b> ${esc(t)}</p>`}<p>Pídelo en nuestros grupos y lo buscamos para ti.</p><div class="groups">${groups}</div>${extra?'':'<small>También puedes probar con menos palabras o con el apellido del autor.</small>'}</div>`}
+function paint(R,r,pend){
+ const total=r.length, items=r.slice(0,shown), tk=R?R.tk:[];
  const label=st.aut?`Libros de ${esc(st.aut)}`:st.cat?`Categoría: ${esc(st.cat)}`:'';
- $('main').innerHTML=`${st.cat||st.aut?'<div class="filters"><button class="chip" id="clr">Quitar filtros</button></div>':''}
- <div class="count">${label?label+' · ':''}${total.toLocaleString('es')} ${total===1?'libro':'libros'}</div>
- ${total?`<div class="grid">${items.map(b=>`<a class="card" href="#${esc(b.s)}">${b.p?`<img src="${esc(coverSrc(b.p))}" alt="Portada de ${esc(b.t)}" loading="lazy" width="320" height="480">`:'<div style="aspect-ratio:2/3;border-radius:8px;background:var(--soft)"></div>'}<h3>${hi(b.t)}</h3><span>${hi(b.a.join(', '))}</span></a>`).join('')}</div>${total>shown?'<button class="more" id="more">Cargar más libros</button>':''}`:'<p class="empty">No hay libros con esa búsqueda. Prueba con otra palabra.</p>'}`;
+ let top='';
+ if(R){
+  if(R.fx)top+=`<div class="fx">Mostrando resultados para <b>${esc(R.fx)}</b></div>`;
+  if(R.any||(!total&&!R.au.length&&!R.ca.length))top+=(!total&&pend)?'<p class="empty">Buscando también en las descripciones…</p>':pedir(st.q);
+  top+=chips('Autores',R.au,'aut')+chips('Categorías',R.ca,'cat');
+ }
+ $('main').innerHTML=`${st.cat||st.aut?'<div class="filters"><button class="chip" id="clr">Quitar filtros</button></div>':''}${top}
+ ${total?`<div class="count">${R&&R.any?'Libros parecidos · ':label?label+' · ':''}${total.toLocaleString('es')} ${total===1?'libro':'libros'}</div><div class="grid">${items.map(b=>`<a class="card" href="#${esc(b.s)}">${b.p?`<img src="${esc(coverSrc(b.p))}" alt="Portada de ${esc(b.t)}" loading="lazy" width="320" height="480">`:'<div style="aspect-ratio:2/3;border-radius:8px;background:var(--soft)"></div>'}<h3>${mark(b.t,tk)}</h3><span>${esc(b.a.join(', '))}</span></a>`).join('')}</div>${total>shown?'<button class="more" id="more">Cargar más libros</button>':''}${R&&!R.any?pedir(st.q,true):''}`:(R?'':'<p class="empty">No hay libros en este filtro.</p>')}`;
  if($('clr'))$('clr').onclick=()=>{st.cat='';st.aut='';list()};
  if($('more'))$('more').onclick=()=>{shown+=48;list(true)};
+ document.querySelectorAll('#main [data-aut],#main [data-cat]').forEach(x=>x.onclick=()=>{st={q:'',cat:x.dataset.cat||'',aut:x.dataset.aut||''};$('q').value='';list();scrollTo(0,0)});
 }
 function pdfDe(b){if(b.k){try{return atob(b.k).split('').reverse().join('')}catch(e){return ''}}return b.pdf||''}
 function okPdf(u){return typeof u==='string'&&/^https:\/\/github\.com\/[^/]+\/[^/]+\/releases\/download\//.test(u)}
@@ -108,10 +146,11 @@ addEventListener('hashchange',route);
  $('logo').textContent=cfg.nombre||'Libros Cristianos X';if(cfg.titular)$('h1').textContent=cfg.titular;$('intro').textContent=cfg.texto||'';
  render_groups();
  const d=await (await fetch('data.json')).json();
- B=d.libros;B.forEach(b=>{BS[b.s]=b;b.nt=norm(b.t);b.na=norm(b.a.join(' '));b.x=norm([b.t,b.a.join(' '),b.c.join(' '),b.r].join(' '))});
+ B=d.libros;const VV={};B.forEach(b=>{BS[b.s]=b;b.nt=nw(b.t);b.na=nw(b.a.join(' '));b.nc=nw(b.c.join(' '));(b.nt+' '+b.na).split(' ').forEach(w=>{if(w.length>2)VV[w]=1})});V=Object.keys(VV);
  const cnt={};B.forEach(b=>b.c.forEach(c=>cnt[c]=(cnt[c]||0)+1));
  CATS=Object.keys(cnt).sort((x,y)=>x.localeCompare(y,'es')).map(n=>({nombre:n,libros:cnt[n]}));
  const ca={};B.forEach(b=>b.a.forEach(a=>ca[a]=(ca[a]||0)+1));AUTS=Object.keys(ca).sort((x,y)=>x.localeCompare(y,'es')).map(n=>({nombre:n,libros:ca[n]}));
+ TERM={C:CATS.map(x=>({n:x.nombre,c:x.libros,x:nw(x.nombre)})),A:AUTS.map(x=>({n:x.nombre,c:x.libros,x:nw(x.nombre)}))};
  $('foot').textContent=`${B.length.toLocaleString('es')} libros · ${cfg.nombre||''}`;
  route();
 })();

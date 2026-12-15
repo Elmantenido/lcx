@@ -21,7 +21,7 @@ jobs:
       - run: |
           git config user.name "catalogo-bot"
           git config user.email "catalogo-bot@users.noreply.github.com"
-          git add data.json pagefind
+          git add data.json descr.json pagefind
           git commit -m "Actualizar índice del buscador" || echo "sin cambios"
           git pull --rebase
           git push
