@@ -8,6 +8,11 @@ tg:'<svg viewBox="0 0 24 24"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+/* Enlaces propios de categoría y marca (autor): #categoria/<nombre> y #autor/<nombre>. */
+const slug=x=>norm(x).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+function ir(cat,aut){$('q').value='';st={q:'',cat:cat||'',aut:aut||''};const h=cat?'categoria/'+slug(cat):aut?'autor/'+slug(aut):'';if(location.hash.slice(1)===h)route();else location.hash=h;scrollTo(0,0)}
+function filtroDe(s){const m=/^(categoria|autor)\/(.+)$/.exec(s);if(!m)return null;const k=m[1]==='categoria',L=k?CATS:AUTS,x=L.find(y=>slug(y.nombre)===slug(m[2]));return x?{cat:k?x.nombre:'',aut:k?'':x.nombre}:{cat:'',aut:''}}
+function compartirFiltro(){const u=location.href,t=st.aut?'Libros de '+st.aut:'Categoría: '+st.cat;if(navigator.share)navigator.share({title:t,url:u}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>{const b=$('shf');if(b){b.textContent='Enlace copiado';setTimeout(()=>{if($('shf'))$('shf').textContent='Compartir enlace'},2000)}}).catch(()=>prompt('Copia el enlace:',u));else prompt('Copia el enlace:',u)}
 const okUrl=u=>/^https:\/\//.test(u||'')?u:'#';
 const coverSrc=p=>p&&!/^(https?:|\/|data:)/.test(p)?p:(p&&/^https:/.test(p)?p:(p||'').replace(/^\//,''));
 let B=[],BS={},CATS=[],AUTS=[],cfg={},groups='',shown=48;
@@ -35,7 +40,7 @@ function pick(kind){
  $('main').innerHTML=`<h2 class="ptitle">${isC?'Categorías':'Autores'}</h2>
  <label class="search small"><input id="pf" type="search" placeholder="${isC?'Buscar categoría':'Buscar autor'}" aria-label="${isC?'Buscar categoría':'Buscar autor'}" autocomplete="off"></label>
  ${isC?'':topAut()+'<nav class="abc" id="abc" aria-label="Índice alfabético" hidden></nav>'}<ul class="plist" id="pl"></ul>`;
- document.querySelectorAll('.atop a').forEach(a=>a.onclick=e=>{e.preventDefault();st={q:'',cat:'',aut:a.dataset.v};$('q').value='';history.pushState(null,'',location.pathname);route();scrollTo(0,0)});
+ document.querySelectorAll('.atop a').forEach(a=>a.onclick=e=>{e.preventDefault();ir('',a.dataset.v)});
  const draw=()=>{const w=norm($('pf').value).trim();if($('atop'))$('atop').hidden=!!w;
   const it=x=>`<li><button class="pi" data-v="${esc(x.nombre)}"><span>${esc(x.nombre)}</span><b>${x.libros}</b></button></li>`;
   if(!isC&&!w){const G={};items.forEach(x=>{let l=norm(x.nombre).replace(/[^a-z0-9]/g,'')[0]||'#';l=/[a-z]/.test(l)?l.toUpperCase():'#';(G[l]=G[l]||[]).push(x)});const L=Object.keys(G).sort((a,b)=>a==='#'?1:b==='#'?-1:a.localeCompare(b));
@@ -43,7 +48,7 @@ function pick(kind){
    $('pl').className='alist';$('pl').innerHTML=L.map(l=>`<li class="alet" id="letra-${l==='#'?'num':l}"><h3>${l}</h3><ul class="plist">${G[l].map(it).join('')}</ul></li>`).join('');
    $('abc').querySelectorAll('button').forEach(b=>b.onclick=()=>{const t=$('letra-'+(b.dataset.l==='#'?'num':b.dataset.l));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
   }else{if($('abc'))$('abc').hidden=true;$('pl').className='plist';$('pl').innerHTML=items.filter(x=>!w||norm(x.nombre).includes(w)).map(it).join('')||'<li class="empty">Sin resultados.</li>'}
-  document.querySelectorAll('.pi').forEach(b=>b.onclick=()=>{st={q:'',cat:isC?b.dataset.v:'',aut:isC?'':b.dataset.v};$('q').value='';history.pushState(null,'',location.pathname);route();scrollTo(0,0)});};
+  document.querySelectorAll('.pi').forEach(b=>b.onclick=()=>ir(isC?b.dataset.v:'',isC?'':b.dataset.v));};
  $('pf').oninput=draw;draw();scrollTo(0,0);
 }
 // Buscador: misma lógica que el buscador instantáneo de libroscristianosx.com (v1.1).
@@ -124,11 +129,12 @@ function paint(R,r,pend){
   if(R.any||(!total&&!R.au.length&&!R.ca.length))top+=(!total&&pend)?'<p class="empty">Buscando también en las descripciones…</p>':pedir(st.q);
   top+=chips('Autores',R.au,'aut')+chips('Categorías',R.ca,'cat');
  }
- $('main').innerHTML=`${st.cat||st.aut?'<div class="filters"><button class="chip" id="clr">Quitar filtros</button></div>':''}${top}
+ $('main').innerHTML=`${st.cat||st.aut?'<div class="filters"><button class="chip" id="clr">Quitar filtros</button> <button class="chip" id="shf">Compartir enlace</button></div>':''}${top}
  ${total?`<div class="count">${R&&R.any?'Libros parecidos · ':label?label+' · ':''}${total.toLocaleString('es')} ${total===1?'libro':'libros'}</div><div class="grid">${items.map(b=>`<a class="card" href="#${esc(b.s)}">${b.p?`<img src="${esc(coverSrc(b.p))}" alt="Portada de ${esc(b.t)}" loading="lazy" width="320" height="480">`:'<div style="aspect-ratio:2/3;border-radius:8px;background:var(--soft)"></div>'}<h3>${mark(b.t,tk)}</h3><span>${esc(b.a.join(', '))}</span></a>`).join('')}</div>${total>shown?'<button class="more" id="more">Cargar más libros</button>':''}${R&&!R.any?pedir(st.q,true):''}`:(R?'':'<p class="empty">No hay libros en este filtro.</p>')}`;
- if($('clr'))$('clr').onclick=()=>{st.cat='';st.aut='';list()};
+ if($('clr'))$('clr').onclick=()=>{st.cat='';st.aut='';if(filtroDe(decodeURIComponent(location.hash.slice(1))))location.hash='';else list()};
+ if($('shf'))$('shf').onclick=compartirFiltro;
  if($('more'))$('more').onclick=()=>{shown+=48;list(true)};
- document.querySelectorAll('#main [data-aut],#main [data-cat]').forEach(x=>x.onclick=()=>{st={q:'',cat:x.dataset.cat||'',aut:x.dataset.aut||''};$('q').value='';list();scrollTo(0,0)});
+ document.querySelectorAll('#main [data-aut],#main [data-cat]').forEach(x=>x.onclick=()=>ir(x.dataset.cat||'',x.dataset.aut||''));
 }
 function pdfDe(b){if(b.k){try{return atob(b.k).split('').reverse().join('')}catch(e){return ''}}return b.pdf||''}
 function okPdf(u){return typeof u==='string'&&/^https:\/\/github\.com\/[^/]+\/[^/]+\/releases\/download\//.test(u)}
@@ -176,8 +182,8 @@ async function book(slug){
  <div class="join"><h3>¿Quieres este libro?</h3><p>${okPdf(pdfDe(b))?'Descárgalo directo o pídelo en nuestros grupos.':'Pídelo y recibe los nuevos títulos en nuestros grupos.'}</p><div class="groups">${okPdf(pdfDe(b))?`<a class="btn dl" role="button" tabindex="0" rel="nofollow noopener" data-k="${esc(btoa(pdfDe(b).split('').reverse().join('')))}">${ic.dl}Descargar directo${b.pdf_mb?` (PDF, ${esc(String(b.pdf_mb).replace('.',','))} MB)`:' (PDF)'}</a>`:''}${groups}</div></div></div></article>`;
  $('bk').onclick=()=>{location.hash=''};
  const dl=document.querySelector('.book .dl');if(dl){const go=()=>{const u=atob(dl.dataset.k).split('').reverse().join('');if(okPdf(u))location.href=u};dl.onclick=e=>{e.preventDefault();go()};dl.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}}
- document.querySelectorAll('.au').forEach(x=>x.onclick=()=>{st={q:'',cat:'',aut:x.dataset.a};$('q').value='';location.hash=''});
- document.querySelectorAll('.tags .chip').forEach(x=>x.onclick=()=>{st={q:'',cat:x.dataset.cat,aut:''};$('q').value='';location.hash=''});
+ document.querySelectorAll('.au').forEach(x=>x.onclick=()=>ir('',x.dataset.a));
+ document.querySelectorAll('.tags .chip').forEach(x=>x.onclick=()=>ir(x.dataset.cat,''));
  try{pintarRel(b,slug)}catch(e){}
  document.querySelectorAll('.toc-a').forEach(a=>a.onclick=e=>{e.preventDefault();const el=document.getElementById(a.dataset.sec);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})});
 }
@@ -198,9 +204,9 @@ function relacionados(b,slug,n){if(!RIDX)RIDX=B.map(x=>({x,w:rpal(x.t+' '+(x.r||
 function pintarRel(b,slug){const r=relacionados(b,slug,6);if(!r.length)return;const sec=document.createElement('section');sec.className='rel';sec.setAttribute('aria-labelledby','relh');
  sec.innerHTML=`<h3 id="relh">Libros relacionados</h3><div class="grid">${r.map(x=>`<a class="card" href="#${esc(x.s)}">${x.p?`<img src="${esc(coverSrc(x.p))}" alt="Portada de ${esc(x.t)}" loading="lazy" decoding="async" width="320" height="480">`:'<div style="aspect-ratio:2/3;border-radius:8px;background:var(--soft)"></div>'}<h3>${esc(x.t)}</h3><span>${esc(x.a.join(', '))}</span></a>`).join('')}</div>`;
  $('main').appendChild(sec)}
-function route(){const s=decodeURIComponent(location.hash.slice(1));nav(s==='categorias'||s==='autores'?s:s?'x':'');if(s==='categorias'||s==='autores')pick(s);else if(s)book(s);else{document.title=`${cfg.nombre||'Libros'}: catálogo de libros cristianos`;list(true)}}
+function route(){const s=decodeURIComponent(location.hash.slice(1));const F=filtroDe(s);if(F){nav(F.aut?'autores':'categorias');if(F.cat!==st.cat||F.aut!==st.aut){st={q:'',cat:F.cat,aut:F.aut};$('q').value=''}document.title=`${F.aut?'Libros de '+F.aut:F.cat?'Categoría: '+F.cat:'Catálogo'} | ${cfg.nombre||'Libros Cristianos X'}`;list(true);return}nav(s==='categorias'||s==='autores'?s:s?'x':'');if(s==='categorias'||s==='autores')pick(s);else if(s)book(s);else{st.cat='';st.aut='';document.title=`${cfg.nombre||'Libros'}: catálogo de libros cristianos`;list(true)}}
 $('qx').onclick=()=>{$('q').value='';st.q='';$('qx').hidden=true;list();$('q').focus()};
-$('q').addEventListener('input',()=>{st.q=$('q').value;$('qx').hidden=!st.q;if(location.hash.length>1)history.replaceState(null,'',location.pathname);list()});
+$('q').addEventListener('input',()=>{st.q=$('q').value;$('qx').hidden=!st.q;if(location.hash.length>1&&!filtroDe(decodeURIComponent(location.hash.slice(1))))history.replaceState(null,'',location.pathname);list()});
 $('logo').onclick=e=>{e.preventDefault();st={q:'',cat:'',aut:''};$('q').value='';history.replaceState(null,'',location.pathname);list()};
 addEventListener('hashchange',route);
 (async()=>{
