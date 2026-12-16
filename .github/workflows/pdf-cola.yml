@@ -35,6 +35,11 @@ jobs:
             fi
             hay=1
           done
+          # ramas temporales tmp-pdf-* (las crea la sesión de Claude para pasar el PDF): borrar las que ya no estén en cola
+          pend=$(cat admin/cola/*.json 2>/dev/null | grep -o 'tmp-pdf-[a-z0-9-]*' || true)
+          for r in $(git ls-remote origin 'refs/heads/tmp-pdf-*' | sed 's#.*refs/heads/##'); do
+            echo "$pend" | grep -qx "$r" || git push -q origin --delete "$r" || true
+          done
           [ "$hay" = 1 ] || exit 0
           python3 scripts/construir.py
           git add -A admin/cola content/libros data.json
