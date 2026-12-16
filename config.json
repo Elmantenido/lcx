@@ -4,5 +4,9 @@
  "texto": "Busca un título, un autor o un tema.",
  "whatsapp": "https://chat.whatsapp.com/HsKQGds1BWDEt5dA6TEqeI",
  "telegram": "https://t.me/libroscristianosx",
- "web3forms": "154262f4-a10f-4a2f-8e22-783935e505a8"
+ "web3forms": "154262f4-a10f-4a2f-8e22-783935e505a8",
+ "kofi": {
+  "usuario": "libroscristianos",
+  "modo": "ventana"
+ }
 }
