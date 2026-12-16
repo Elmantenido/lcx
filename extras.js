@@ -1,11 +1,11 @@
-/* Pedir un libro + métricas anónimas. Peticiones: si config.json tiene peticiones_url. Visitas, descargas y clics: GoatCounter si tiene goatcounter; si no, la hoja. */
+/* Pedir un libro + métricas anónimas. Visitas, descargas y clics: Umami (script en index.html). Pedidos: correo con Web3Forms (web3forms en config.json) + evento «pedido» en Umami. */
 (()=>{
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const rid=()=>Math.random().toString(36).slice(2,12)+Date.now().toString(36);
 const movil=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'mobile':'desktop';
-let URL_='',GC='',B=null,EST={},FILAS=null;
+let URL_='',W3='',B=null,EST={},FILAS=null;
 const store=(k,n)=>{try{const s=window[n];let v=s.getItem(k);if(!v){v=rid();s.setItem(k,v);}return v;}catch(e){return rid();}};
 const VIS=store('lcx_u','localStorage'),SES=store('lcx_s','sessionStorage');
 const ss=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){return null;}};
@@ -13,7 +13,7 @@ const slugActual=()=>{const s=decodeURIComponent(location.hash.slice(1));return 
 
 /* ---------- Métricas ---------- */
 let activo=0,desde=document.visibilityState==='visible'?Date.now():0,ultima='';
-function enviar(o,beacon){if(GC){gcEvento(o);return;}if(!URL_)return;const body=JSON.stringify({k:'m',s:SES,u:VIS,dv:movil,...o});
+function enviar(o,beacon){umEvento(o);if(!URL_)return;const body=JSON.stringify({k:'m',s:SES,u:VIS,dv:movil,...o});
  try{if(beacon&&navigator.sendBeacon){navigator.sendBeacon(URL_,new Blob([body],{type:'text/plain'}));return;}
   fetch(URL_,{method:'POST',body,headers:{'Content-Type':'text/plain'},keepalive:true,mode:'no-cors'}).catch(()=>{});}catch(e){}}
 function vista(){const p=slugActual()||'/';if(p===ultima)return;ultima=p;
@@ -30,16 +30,10 @@ document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return
  const tipo=a.classList.contains('dl')?'d':a.classList.contains('wa')?'w':a.classList.contains('tg')?'t':'';
  if(tipo)enviar({e:tipo,p:s&&s[0]!=='/'?s:''},true);},true);
 
-/* ---------- GoatCounter (si config.json tiene goatcounter) ---------- */
-const gcRuta=()=>{const s=slugActual();return !s?'/':s[0]==='/'?s:'/libro/'+s;};
-function gcContar(o){const g=window.goatcounter;if(g&&g.count)try{g.count(o);}catch(e){}}
-function gcVista(){gcContar({path:gcRuta(),title:document.title});}
-function gcEvento(o){const n={d:'descarga',t:'telegram',w:'whatsapp',k:'donar'}[o.e];if(!n)return;
- gcContar({path:n+'/'+(o.p||'sin-libro'),title:n[0].toUpperCase()+n.slice(1)+': '+(o.p||'sin libro'),event:true});}
-function gcIniciar(){const sc=document.createElement('script');sc.async=true;sc.src='https://gc.zgo.at/count.js';
- sc.dataset.goatcounter='https://'+GC+'.goatcounter.com/count';sc.dataset.goatcounterSettings='{"no_onload":true}';
- sc.onload=()=>{gcVista();addEventListener('hashchange',()=>{if(gcRuta()!==gcIniciar.u){gcIniciar.u=gcRuta();gcVista();}});};gcIniciar.u=gcRuta();
- document.head.appendChild(sc);}
+/* ---------- Umami (visitas automáticas; aquí, cambios de libro y eventos) ---------- */
+function umTrack(...x){const u=window.umami;if(u&&u.track)try{u.track(...x);}catch(e){}}
+function umEvento(o){const n={d:'descarga',t:'telegram',w:'whatsapp',k:'donar'}[o.e];if(n)umTrack(n,{libro:o.p||'sin libro'});}
+addEventListener('hashchange',()=>umTrack());
 
 /* ---------- Pedir un libro ---------- */
 const STOP=new Set('libro libros pdf descargar gratis para como sobre desde entre este esta todo todos cristiano cristianos edicion version completo tomo volumen quiero necesito busco'.split(' '));
@@ -95,9 +89,15 @@ async function abrir(pre){
   if(norm(t).length<3){m.className='lcxp-msg lcxp-err';m.textContent='Escribe el título del libro.';return;}
   const ya=EST[norm(t)];if(ya&&ya.estado==='subido'&&ya.slug){m.className='lcxp-msg lcxp-ok';m.innerHTML=`¡Ya lo tenemos! <a href="#${esc(ya.slug)}">Ver y descargar gratis</a>`;m.querySelector('a').onclick=()=>cerrar();return;}
   bt.disabled=true;bt.textContent='Enviando…';
-  if(!URL_){/* Sin hoja: el pedido va como evento a GoatCounter (sin claves) y el repositorio lo copia a peticiones.json. */
-   if(ov.querySelector('[name=web]').value||!window.goatcounter||!window.goatcounter.count){m.className='lcxp-msg lcxp-err';m.textContent='No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.';bt.disabled=false;bt.textContent='Enviar pedido';return;}
-   gcContar({path:'peticion/'+(movil==='mobile'?'m':'d')+'-'+Date.now().toString(36)+'-'+rid().slice(0,6),title:t.slice(0,150),event:true});
+  if(!URL_){/* Pedido: correo con Web3Forms (si hay clave) y evento «pedido» en Umami. */
+   const fallo=()=>{m.className='lcxp-msg lcxp-err';m.textContent='No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.';bt.disabled=false;bt.textContent='Enviar pedido';};
+   if(ov.querySelector('[name=web]').value)return fallo();
+   const q=(($('q')||{}).value||'').slice(0,120);let ok=false;
+   if(W3){try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+     body:JSON.stringify({access_key:W3,subject:'Pedido de libro: '+t.slice(0,90),from_name:'Catálogo Libros Cristianos X',libro:t.slice(0,150),busqueda:q,dispositivo:movil==='mobile'?'celular':'computadora',pagina:location.href,botcheck:''})});
+     ok=!!(await r.json()).success;}catch(e){}}
+   if(window.umami&&window.umami.track){umTrack('pedido',{titulo:t.slice(0,150),dispositivo:movil});if(!W3)ok=true;}
+   if(!ok)return fallo();
    const n=(await filas()).filter(r=>r[2]===norm(t)).length;
    m.className='lcxp-msg lcxp-ok';m.textContent='¡Pedido recibido! Gracias. '+(n?`Con el tuyo ya son ${n+1} pedidos de este libro.`:'Te avisaremos en nuestros grupos cuando lo subamos.');
    inp.value='';$('lcxp-s').innerHTML='';bt.textContent='Enviar otro pedido';bt.disabled=false;return;}
@@ -135,10 +135,8 @@ function ventana(u,titulo){if($('lcxk'))return;const st=document.createElement('
 (async()=>{
  let cfg={};try{cfg=await (await fetch('config.json',{cache:'no-cache'})).json();}catch(e){}
  URL_=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(cfg.peticiones_url||'')?cfg.peticiones_url:'';
- GC=/^[a-z0-9][a-z0-9-]{1,49}$/.test(cfg.goatcounter||'')?cfg.goatcounter:'';
- if(GC)gcIniciar();
+ W3=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(cfg.web3forms||'')?cfg.web3forms:'';
  if(cfg.kofi)kofi(cfg.kofi);
- if(!URL_&&!GC)return;
  try{EST=((await (await fetch('peticiones.json',{cache:'no-cache'})).json()).estados)||{};}catch(e){}
  css();puntos();new MutationObserver(puntos).observe(document.body,{childList:true,subtree:true});
  if(!URL_)return;

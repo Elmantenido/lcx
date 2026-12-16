@@ -161,7 +161,7 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
 <p class="hint" id="kfm-msg" role="status"></p><p class="hint" id="kfa"></p></div>
 <div class="card" style="margin-top:14px"><h2>Aportes recibidos</h2>
 <p>Los aportes, los mensajes y los pagos los ves en tu panel de Ko-fi: <a href="https://ko-fi.com/manage/supportreceived" target="_blank" rel="noopener">abrir mis aportes en Ko-fi</a>.</p>
-<p class="hint">El catálogo no puede guardar los avisos automáticos de Ko-fi porque GitHub Pages no tiene servidor que los reciba. Lo que sí cuenta el panel son los clics en «Donar»: aparecen en GoatCounter como <code>donar/…</code> (pestaña Descargas y clics).</p></div>
+<p class="hint">El catálogo no puede guardar los avisos automáticos de Ko-fi porque GitHub Pages no tiene servidor que los reciba. Lo que sí cuenta el panel son los clics en «Donar»: aparecen en Umami como el evento <code>donar</code> (pestaña Descargas y clics).</p></div>
 </section>
 <section id="v-ajustes" hidden>
 <div class="card"><h2>Peticiones</h2>
@@ -170,10 +170,12 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
 <div class="row" style="margin-top:12px"><button class="b" id="aguardar" style="flex:0 0 auto">Guardar</button><span id="amsg"></span></div>
 <details style="margin-top:16px"><summary><b>Cómo crear la hoja de peticiones (gratis, una sola vez)</b></summary><div id="pasos"></div></details>
 </div>
-<div class="card"><h2>Visitas (GoatCounter)</h2>
-<p>Código de tu sitio en GoatCounter: lo que va antes de <b>.goatcounter.com</b>. Déjalo vacío para volver a contar en la hoja.</p>
-<label class="l" for="agc">Código de GoatCounter</label><input id="agc" type="text" placeholder="libroscristianosx" autocomplete="off">
-<div class="row" style="margin-top:12px"><button class="b" id="agcg" style="flex:0 0 auto">Guardar</button><span id="agcm"></span></div></div>
+<div class="card"><h2>Pedidos por correo (Web3Forms)</h2>
+<p>Cada pedido de «Pedir un libro» te llega al correo con que te registraste en Web3Forms. Pega aquí tu <b>Access Key</b> (se ve así: 8-4-4-4-12 letras y números).</p>
+<p class="hint">Esta clave va dentro de la página a propósito: Web3Forms la hace así y solo sirve para mandarte correos a ti. No es una contraseña.</p>
+<label class="l" for="aw3">Access Key de Web3Forms</label><input id="aw3" type="text" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" autocomplete="off" autocapitalize="off" spellcheck="false">
+<div class="row" style="margin-top:12px"><button class="b" id="aw3g" style="flex:0 0 auto">Guardar</button><span id="aw3m"></span></div></div>
+<div class="card"><h2>Visitas (Umami)</h2><p>Visitas, descargas, clics y pedidos se cuentan en Umami. <a href="https://cloud.umami.is/" target="_blank" rel="noopener">Abrir Umami</a>.</p></div>
 <div class="card"><h2>Tu acceso</h2><p id="quien"></p>
 <h3>Cambiar usuario o contraseña</h3>
 <label class="l" for="apa">Contraseña actual</label><input id="apa" type="password" autocomplete="current-password">
@@ -280,7 +282,7 @@ async function iniciar(){
  $('laut').innerHTML='<option value="">Todas las marcas</option>'+AUTS.map(x=>`<option>${esc(x)}</option>`).join('');
  document.body.insertAdjacentHTML('beforeend',`<datalist id="dl-cat">${CATS.map(x=>`<option value="${esc(x)}">`).join('')}</datalist><datalist id="dl-aut">${AUTS.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`);
  libros();const h=location.hash.slice(1);vista(['peticiones','metricas','clics','donar','ajustes'].includes(h)?h:'libros');
- if(CFG.peticiones_url||CFG.goatcounter)cargarFilas().then(()=>contarPend()).catch(()=>{});
+ cargarFilas().then(()=>contarPend()).catch(()=>{});
 }
 
 /* ---------- Libros ---------- */
@@ -417,7 +419,7 @@ function coinciden(t,max){const w=palabras(t);if(!w.length)return [];const tn=no
   if(r.length)return r.sort((a,b)=>(b.nt===tn)-(a.nt===tn)||(b.nt.includes(tn))-(a.nt.includes(tn))||a.t.length-b.t.length).slice(0,max);
   if(ws.length<=2)break;}return [];}
 const crd=iso=>{const d=new Date(iso);return isNaN(d)?iso:d.toLocaleString('es-CR',{timeZone:'America/Costa_Rica',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});};
-/* Sin hoja: los pedidos llegan a GoatCounter y el flujo «Peticiones desde GoatCounter» los copia a peticiones.json (cada 30 min). */
+/* Sin hoja: los pedidos nuevos llegan por correo (Web3Forms) y a Umami; peticiones.json guarda los anteriores y los estados. */
 let PREPO={};
 async function cargarFilas(){if(!CFG.peticiones_url){const e=await leer('peticiones.json');PREPO=e.data||{};EST=PREPO.estados||{};
   FILAS=(PREPO.lista||[]).map(x=>[x.fecha,x.titulo,norm(x.titulo),'',x.dv]);return FILAS;}
@@ -436,14 +438,10 @@ function pasosHTML(){return `<ol>
 <div class="row"><b style="flex:1 1 auto">Código para pegar</b><button class="b3 sm" style="flex:0 0 auto" id="copiar">Copiar código</button></div><pre id="codigo">Cargando…</pre>`;}
 async function mostrarCodigo(){try{const t=await (await fetch('peticiones-apps-script.gs',{cache:'no-store'})).text();$('codigo').textContent=t;$('copiar').onclick=()=>navigator.clipboard.writeText(t).then(()=>toast('Código copiado'));}catch(e){$('codigo').textContent='No se pudo cargar el código.';}}
 async function peticiones(){
- if(!CFG.peticiones_url&&!CFG.goatcounter){$('p-main').hidden=true;$('p-setup').hidden=false;$('p-setup').innerHTML='<h2>Falta activar GoatCounter</h2><p>Los pedidos de los lectores llegan por GoatCounter. Pon tu código en <b>Ajustes</b>.</p>';return;}
+ 
  $('p-main').hidden=false;
  if(!FILAS){$('ptb').innerHTML='<tr><td colspan="7">Cargando pedidos…</td></tr>';try{await cargarFilas();}catch(e){$('ptb').innerHTML=`<tr><td colspan="7" class="err">No se pudieron leer las peticiones: ${esc(e.message)}</td></tr>`;return;}}
- const ge=PREPO.gc_estado,aviso=CFG.peticiones_url?'':ge==='ok'?'':ge==='clave_invalida'||ge==='clave_sin_permiso'?'GoatCounter rechazó la clave guardada en GitHub. Crea una clave nueva con el permiso «Read statistics» y reemplaza el secreto GOATCOUNTER_API (pasos abajo).':'Falta un paso, una sola vez, para que los pedidos lleguen aquí:';
- $('p-setup').hidden=!aviso;if(aviso)$('p-setup').innerHTML=`<h2>Conectar los pedidos</h2><p>${esc(aviso)}</p><ol>
-<li>En GoatCounter, abre <a href="https://${esc(CFG.goatcounter)}.goatcounter.com/user/api" target="_blank" rel="noopener">tu página de claves de API</a>, pulsa <b>New API key</b>, marca solo <b>Read statistics</b> y guárdala. Copia la clave.</li>
-<li>En GitHub, abre <a href="https://github.com/libroscristianosx/libroscristianosx.github.io/settings/secrets/actions/new" target="_blank" rel="noopener">los secretos del repositorio</a>. En <b>Name</b> escribe <code>GOATCOUNTER_API</code>, en <b>Secret</b> pega la clave y pulsa <b>Add secret</b>.</li>
-<li>Vuelve aquí y pulsa <b>Actualizar</b>. La clave queda guardada solo en GitHub; no aparece en el catálogo ni en este panel.</li></ol>`;
+ $('p-setup').hidden=!!CFG.peticiones_url;if(!CFG.peticiones_url)$('p-setup').innerHTML=`<h2>Dónde llegan los pedidos nuevos</h2><p>${CFG.web3forms?'A tu correo (Web3Forms), con el asunto «Pedido de libro: …».':'<b>Falta tu clave de Web3Forms</b> en <b>Ajustes</b> para recibirlos por correo.'} También quedan en Umami como el evento <b>pedido</b>, con el título: <a href="https://cloud.umami.is/" target="_blank" rel="noopener">ver pedidos en Umami</a>.</p><p class="hint">La lista de abajo son los pedidos guardados antes del cambio; ahí puedes seguir marcando «Ya está».</p>`;
  const dias=+$('pdias').value,desde=Date.now()-dias*864e5,G=grupos(dias),en=FILAS.filter(r=>Date.parse(r[0])>=desde&&estadoDe(r[2])!=='borrado');
  const hoy=new Date().toLocaleDateString('en-CA',{timeZone:'America/Costa_Rica'}),ddia=iso=>new Date(iso).toLocaleDateString('en-CA',{timeZone:'America/Costa_Rica'});
  const tot=Math.max(1,en.length),mov=en.filter(r=>r[4]==='mobile').length;
@@ -484,13 +482,6 @@ async function marcar(tns,estado,slug){
  catch(e){toast('No se pudo guardar: '+e.message);}}
 $('pdias').onchange=()=>peticiones();
 $('precarga').onclick=async()=>{
- if(!CFG.peticiones_url){const b=$('precarga');b.disabled=true;const antes=PREPO.gc_actualizado||'',tm=Date.now();
-  try{toast('Buscando pedidos nuevos… tarda uno o dos minutos.');
-   await gh('admin/actualizar-peticiones.txt','PUT',{message:'Panel: buscar pedidos nuevos',content:enc(new Date().toISOString()+'\n'),sha:(await leer_sha('admin/actualizar-peticiones.txt'))||undefined});
-   for(let i=0;i<20;i++){await new Promise(r=>setTimeout(r,8000));const e=await leer('peticiones.json');const d=e.data||{};
-    if((d.gc_actualizado||'')!==antes||(d.gc_estado&&d.gc_estado!==PREPO.gc_estado)||Date.now()-tm>150000)break;}}
-  catch(e){toast('No se pudo pedir la actualización: '+e.message);}
-  finally{b.disabled=false;}}
  FILAS=null;try{const e=await leer('peticiones.json');EST=(e.data&&e.data.estados)||{};}catch(_){}peticiones();};
 async function leer_sha(path){try{return (await ghf('/contents/'+path+'?ref=main')).sha;}catch(e){if(e.status===404)return null;throw e;}}
 
@@ -507,9 +498,9 @@ async function cargarMet(d,forzar){if(!forzar&&MET[d])return MET[d];const u=CFG.
  const j=await (await fetch(u,{cache:'no-store'})).json();if(!j.ok)throw new Error('La hoja no respondió bien.');if(j.vistas==null)throw new Error('La hoja tiene el código viejo. Pega el código nuevo y crea una nueva versión de la implementación.');return MET[d]=j;}
 async function metricas(t,forzar){
  const body=$(t==='metricas'?'m-body':'c-body');
- if(CFG.goatcounter){const gu='https://'+encodeURIComponent(CFG.goatcounter)+'.goatcounter.com';document.querySelectorAll('.mdias,.mrec').forEach(x=>x.hidden=true);
-  body.innerHTML=t==='metricas'?`<div class="card"><h2>Tus visitas están en GoatCounter</h2><p>Ahí ves visitas, páginas, país, ciudad, dispositivo y de dónde llegan.</p><p><a class="b" style="display:inline-block;text-decoration:none" href="${gu}" target="_blank" rel="noopener">Abrir GoatCounter</a></p></div>`
-  :`<div class="card"><h2>Descargas y clics en GoatCounter</h2><p>Cada descarga y cada clic se cuenta como un evento con el libro: <b>descarga/…</b>, <b>telegram/…</b> y <b>whatsapp/…</b>. En GoatCounter, búscalos en la lista de páginas.</p><p><a class="b" style="display:inline-block;text-decoration:none" href="${gu}" target="_blank" rel="noopener">Abrir GoatCounter</a></p></div>`;return;}
+ if(!CFG.peticiones_url){document.querySelectorAll('.mdias,.mrec').forEach(x=>x.hidden=true);const um='https://cloud.umami.is/';
+  body.innerHTML=t==='metricas'?`<div class="card"><h2>Tus visitas están en Umami</h2><p>Ahí ves visitas, visitantes, duración, páginas y libros vistos, país, ciudad, dispositivo y de dónde llegan.</p><p><a class="b" style="display:inline-block;text-decoration:none" href="${um}" target="_blank" rel="noopener">Abrir Umami</a></p></div>`
+  :`<div class="card"><h2>Descargas y clics en Umami</h2><p>Cada clic se cuenta como un evento con el libro: <b>descarga</b>, <b>whatsapp</b>, <b>telegram</b> y <b>donar</b>; los pedidos como <b>pedido</b>. En Umami, abre <b>Eventos</b> y elige el evento para ver los libros.</p><p><a class="b" style="display:inline-block;text-decoration:none" href="${um}" target="_blank" rel="noopener">Abrir eventos en Umami</a></p></div>`;return;}
  document.querySelectorAll('.mdias,.mrec').forEach(x=>x.hidden=false);
  if(!CFG.peticiones_url){body.innerHTML='<div class="card"><h2>Falta conectar la hoja</h2><p>Las métricas se guardan en la misma hoja de Google que las peticiones. Conéctala una vez en <b>Ajustes</b>.</p></div>';return;}
  document.querySelectorAll('.mdias').forEach(s=>s.value=String(mdias));
@@ -561,7 +552,7 @@ $('kfq').onclick=async()=>{const m=$('kfm-msg');if(!CFG.kofi){m.textContent='Ko-
  catch(e){m.innerHTML=`<span class="err">No se pudo: ${esc(e.message)}</span>`;}finally{$('kfq').disabled=false;}};
 
 /* ---------- Ajustes ---------- */
-function ajustes(){$('aurl').value=CFG.peticiones_url||'';$('agc').value=CFG.goatcounter||'';$('pasos').innerHTML=pasosHTML();mostrarCodigo();$('quien').textContent='Entras con tu usuario y contraseña desde cualquier equipo. Tu clave de GitHub está guardada cifrada con tu contraseña.';$('anu').value='';;}
+function ajustes(){$('aurl').value=CFG.peticiones_url||'';$('aw3').value=CFG.web3forms||'';$('pasos').innerHTML=pasosHTML();mostrarCodigo();$('quien').textContent='Entras con tu usuario y contraseña desde cualquier equipo. Tu clave de GitHub está guardada cifrada con tu contraseña.';$('anu').value='';;}
 $('aguardar').onclick=async()=>{const u=$('aurl').value.trim();
  if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)){$('amsg').innerHTML='<span class="err">La dirección debe empezar con https://script.google.com/macros/s/ y terminar en /exec.</span>';return;}
  $('aguardar').disabled=true;$('amsg').textContent='Probando y guardando…';
@@ -571,12 +562,12 @@ $('aguardar').onclick=async()=>{const u=$('aurl').value.trim();
  catch(e){$('amsg').innerHTML=`<span class="err">No se pudo: ${esc(e.message==='Failed to fetch'?'la dirección no respondió. Revisa que la implementación diga «Cualquier usuario».':e.message)}</span>`;}
  finally{$('aguardar').disabled=false;}};
 
-$('agcg').onclick=async()=>{let c=$('agc').value.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/\.goatcounter\.com.*$/,'');
- if(c&&!/^[a-z0-9][a-z0-9-]{1,49}$/.test(c)){$('agcm').innerHTML='<span class="err">Usa solo letras, números y guiones, como aparece antes de .goatcounter.com.</span>';return;}
- $('agcg').disabled=true;$('agcm').textContent='Guardando…';
- try{CFG=await cambiar('config.json',x=>{x=x||{};if(c)x.goatcounter=c;else delete x.goatcounter;return x;},'Panel: código de GoatCounter',1,{});$('agc').value=c;
-  $('agcm').innerHTML='<span class="ok">Guardado. El catálogo empieza a contar en uno o dos minutos.</span>';}
- catch(e){$('agcm').innerHTML=`<span class="err">No se pudo: ${esc(e.message)}</span>`;}finally{$('agcg').disabled=false;}};
+$('aw3g').onclick=async()=>{const c=$('aw3').value.trim().toLowerCase();
+ if(c&&!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(c)){$('aw3m').innerHTML='<span class="err">Pega la Access Key tal como te la mandó Web3Forms (8-4-4-4-12).</span>';return;}
+ $('aw3g').disabled=true;$('aw3m').textContent='Guardando…';
+ try{CFG=await cambiar('config.json',x=>{x=x||{};delete x.goatcounter;if(c)x.web3forms=c;else delete x.web3forms;return x;},'Panel: clave de Web3Forms',1,{});$('aw3').value=c;
+  $('aw3m').innerHTML='<span class="ok">Guardado. Los pedidos empiezan a llegar a tu correo en uno o dos minutos.</span>';}
+ catch(e){$('aw3m').innerHTML=`<span class="err">No se pudo: ${esc(e.message)}</span>`;}finally{$('aw3g').disabled=false;}};
 
 $('acambiar').onclick=async()=>{const m=$('acm'),pa=$('apa').value,u=$('anu').value,p1=$('anp').value,p2=$('anp2').value;
  if(!pa){m.innerHTML='<span class="err">Escribe tu contraseña actual.</span>';return;}const x=okNueva(u,p1,p2);if(x){m.innerHTML=`<span class="err">${esc(x)}</span>`;return;}
