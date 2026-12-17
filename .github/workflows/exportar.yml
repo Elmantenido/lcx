@@ -13,9 +13,10 @@ jobs:
       - run: pip install pillow==11.0.0
       - run: python scripts/exportar.py
       - run: python scripts/construir.py
+      - run: python scripts/paginas_compartir.py
       - run: |
           git config user.name "catalogo-bot"
           git config user.email "catalogo-bot@users.noreply.github.com"
-          git add -A content covers data.json
+          git add -A content covers data.json libro categoria autor
           git commit -m "Exportación de libros del sitio" || echo "sin cambios"
           git push

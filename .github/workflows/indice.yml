@@ -12,6 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/construir.py
+      - run: pip install pillow==11.0.0 && python3 scripts/paginas_compartir.py
       - uses: actions/setup-node@v4
         with: {node-version: "20"}
       - name: Índice de Pagefind (busca dentro de las descripciones)
@@ -21,7 +22,7 @@ jobs:
       - run: |
           git config user.name "catalogo-bot"
           git config user.email "catalogo-bot@users.noreply.github.com"
-          git add data.json descr.json pagefind
+          git add data.json descr.json pagefind libro categoria autor
           git commit -m "Actualizar índice del buscador" || echo "sin cambios"
           git pull --rebase
           git push

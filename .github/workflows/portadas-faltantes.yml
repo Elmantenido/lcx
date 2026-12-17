@@ -11,10 +11,11 @@ jobs:
       - run: pip install pillow
       - run: python3 scripts/portadas_faltantes.py
       - run: python3 scripts/construir.py
+      - run: python3 scripts/paginas_compartir.py
       - run: |
           git config user.name "catalogo-bot"
           git config user.email "catalogo-bot@users.noreply.github.com"
-          git add covers content data.json descr.json
+          git add covers content data.json descr.json libro categoria autor
           git commit -m "Portadas que faltaban" || echo "sin cambios"
           git pull --rebase
           git push

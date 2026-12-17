@@ -12,7 +12,8 @@ const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(
 const slug=x=>norm(x).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 function ir(cat,aut){$('q').value='';st={q:'',cat:cat||'',aut:aut||''};const h=cat?'categoria/'+slug(cat):aut?'autor/'+slug(aut):'';if(location.hash.slice(1)===h)route();else location.hash=h;scrollTo(0,0)}
 function filtroDe(s){const m=/^(categoria|autor)\/(.+)$/.exec(s);if(!m)return null;const k=m[1]==='categoria',L=k?CATS:AUTS,x=L.find(y=>slug(y.nombre)===slug(m[2]));return x?{cat:k?x.nombre:'',aut:k?'':x.nombre}:{cat:'',aut:''}}
-function compartirFiltro(){const u=location.href,t=st.aut?'Libros de '+st.aut:'Categoría: '+st.cat;if(navigator.share)navigator.share({title:t,url:u}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>{const b=$('shf');if(b){b.textContent='Enlace copiado';setTimeout(()=>{if($('shf'))$('shf').textContent='Compartir enlace'},2000)}}).catch(()=>prompt('Copia el enlace:',u));else prompt('Copia el enlace:',u)}
+function compartirFiltro(){const u=location.origin+'/'+(st.aut?'autor/'+slug(st.aut):'categoria/'+slug(st.cat))+'/',t=st.aut?'Libros de '+st.aut:'Categoría: '+st.cat;if(navigator.share)navigator.share({title:t,url:u}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>{const b=$('shf');if(b){b.textContent='Enlace copiado';setTimeout(()=>{if($('shf'))$('shf').textContent='Compartir enlace'},2000)}}).catch(()=>prompt('Copia el enlace:',u));else prompt('Copia el enlace:',u)}
+function compartirLibro(sl,tit,btn){const u=location.origin+'/libro/'+sl+'/';if(navigator.share)navigator.share({title:tit,url:u}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>{btn.textContent='Enlace copiado';setTimeout(()=>{btn.textContent='Compartir libro'},2000)}).catch(()=>prompt('Copia el enlace:',u));else prompt('Copia el enlace:',u)}
 const okUrl=u=>/^https:\/\//.test(u||'')?u:'#';
 const coverSrc=p=>p&&!/^(https?:|\/|data:)/.test(p)?p:(p&&/^https:/.test(p)?p:(p||'').replace(/^\//,''));
 let B=[],BS={},CATS=[],AUTS=[],cfg={},groups='',shown=48;
@@ -175,12 +176,13 @@ async function book(slug){
  if(!b&&!s){list();return}
  b=b||{titulo:s.t,portada:s.p,autores:s.a,categorias:s.c,resumen:s.r};
  document.title=`${b.titulo} | ${cfg.nombre||'Catálogo'}`;
- $('main').innerHTML=`<button class="back" id="bk">← Volver al catálogo</button><article class="book"><div>${b.portada?`<img src="${esc(coverSrc(b.portada))}" alt="Portada de ${esc(b.titulo)}">`:''}</div><div>
+ $('main').innerHTML=`<button class="back" id="bk">← Volver al catálogo</button> <button class="chip" id="shb">Compartir libro</button><article class="book"><div>${b.portada?`<img src="${esc(coverSrc(b.portada))}" alt="Portada de ${esc(b.titulo)}">`:''}</div><div>
  <h2>${esc(b.titulo)}</h2>${(b.autores||[]).length?`<p class="by">de ${(b.autores||[]).map(a=>`<button class="au" data-a="${esc(a)}">${esc(a)}</button>`).join(', ')}</p>`:''}
  <div class="tags">${(b.categorias||[]).map(c=>`<button class="chip" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}</div>
  ${para(b.resumen)}${b.descripcion?guia(b.descripcion,slug):''}
  <div class="join"><h3>¿Quieres este libro?</h3><p>${okPdf(pdfDe(b))?'Descárgalo directo o pídelo en nuestros grupos.':'Pídelo y recibe los nuevos títulos en nuestros grupos.'}</p><div class="groups">${okPdf(pdfDe(b))?`<a class="btn dl" role="button" tabindex="0" rel="nofollow noopener" data-k="${esc(btoa(pdfDe(b).split('').reverse().join('')))}">${ic.dl}Descargar directo${b.pdf_mb?` (PDF, ${esc(String(b.pdf_mb).replace('.',','))} MB)`:' (PDF)'}</a>`:''}${groups}</div></div></div></article>`;
  $('bk').onclick=()=>{location.hash=''};
+ $('shb').onclick=()=>compartirLibro(slug,b.titulo,$('shb'));
  const dl=document.querySelector('.book .dl');if(dl){const go=()=>{const u=atob(dl.dataset.k).split('').reverse().join('');if(okPdf(u))location.href=u};dl.onclick=e=>{e.preventDefault();go()};dl.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}}
  document.querySelectorAll('.au').forEach(x=>x.onclick=()=>ir('',x.dataset.a));
  document.querySelectorAll('.tags .chip').forEach(x=>x.onclick=()=>ir(x.dataset.cat,''));

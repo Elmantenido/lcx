@@ -11,6 +11,19 @@ User-agent: Bingbot
 Disallow: /admin/
 Allow: /
 
+# Vistas previas al compartir enlaces (no son rastreadores de entrenamiento)
+User-agent: facebookexternalhit
+User-agent: Facebot
+User-agent: meta-externalhit
+User-agent: WhatsApp
+User-agent: TelegramBot
+User-agent: Twitterbot
+User-agent: LinkedInBot
+User-agent: Slackbot
+User-agent: Discordbot
+Disallow: /admin/
+Allow: /
+
 # Rastreadores de entrenamiento y copia masiva: bloqueados
 User-agent: GPTBot
 User-agent: CCBot
