@@ -13,7 +13,7 @@ const slug=x=>norm(x).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 function ir(cat,aut){$('q').value='';st={q:'',cat:cat||'',aut:aut||''};const h=cat?'categoria/'+slug(cat):aut?'autor/'+slug(aut):'';if(location.hash.slice(1)===h)route();else location.hash=h;scrollTo(0,0)}
 function filtroDe(s){const m=/^(categoria|autor)\/(.+)$/.exec(s);if(!m)return null;const k=m[1]==='categoria',L=k?CATS:AUTS,x=L.find(y=>slug(y.nombre)===slug(m[2]));return x?{cat:k?x.nombre:'',aut:k?'':x.nombre}:{cat:'',aut:''}}
 function compartirFiltro(){const u=location.origin+'/'+(st.aut?'autor/'+slug(st.aut):'categoria/'+slug(st.cat))+'/',t=st.aut?'Libros de '+st.aut:'Categoría: '+st.cat;if(navigator.share)navigator.share({title:t,url:u}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>{const b=$('shf');if(b){b.textContent='Enlace copiado';setTimeout(()=>{if($('shf'))$('shf').textContent='Compartir enlace'},2000)}}).catch(()=>prompt('Copia el enlace:',u));else prompt('Copia el enlace:',u)}
-function compartirLibro(sl,tit,btn){const u=location.origin+'/libro/'+sl+'/';if(navigator.share)navigator.share({title:tit,url:u}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>{btn.textContent='Enlace copiado';setTimeout(()=>{btn.textContent='Compartir libro'},2000)}).catch(()=>prompt('Copia el enlace:',u));else prompt('Copia el enlace:',u)}
+function compartirLibro(sl,tit,btn){const u=location.origin+'/libro/'+sl+'/';if(navigator.share)navigator.share({title:tit,url:u}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>{const t=btn.querySelector('span');t.textContent='Enlace copiado';setTimeout(()=>{t.textContent='Compartir libro'},2000)}).catch(()=>prompt('Copia el enlace:',u));else prompt('Copia el enlace:',u)}
 const okUrl=u=>/^https:\/\//.test(u||'')?u:'#';
 const coverSrc=p=>p&&!/^(https?:|\/|data:)/.test(p)?p:(p&&/^https:/.test(p)?p:(p||'').replace(/^\//,''));
 let B=[],BS={},CATS=[],AUTS=[],cfg={},groups='',shown=48;
@@ -176,7 +176,7 @@ async function book(slug){
  if(!b&&!s){list();return}
  b=b||{titulo:s.t,portada:s.p,autores:s.a,categorias:s.c,resumen:s.r};
  document.title=`${b.titulo} | ${cfg.nombre||'Catálogo'}`;
- $('main').innerHTML=`<button class="back" id="bk">← Volver al catálogo</button> <button class="chip" id="shb">Compartir libro</button><article class="book"><div>${b.portada?`<img src="${esc(coverSrc(b.portada))}" alt="Portada de ${esc(b.titulo)}">`:''}</div><div>
+ $('main').innerHTML=`<button class="back" id="bk">← Volver al catálogo</button><article class="book"><div>${b.portada?`<img src="${esc(coverSrc(b.portada))}" alt="Portada de ${esc(b.titulo)}">`:''}<button type="button" class="shr" id="shb"><svg viewBox="0 0 24 24" class="ln" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>Compartir libro</span></button></div><div>
  <h2>${esc(b.titulo)}</h2>${(b.autores||[]).length?`<p class="by">de ${(b.autores||[]).map(a=>`<button class="au" data-a="${esc(a)}">${esc(a)}</button>`).join(', ')}</p>`:''}
  <div class="tags">${(b.categorias||[]).map(c=>`<button class="chip" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}</div>
  ${para(b.resumen)}${b.descripcion?guia(b.descripcion,slug):''}
