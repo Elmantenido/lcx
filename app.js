@@ -154,7 +154,7 @@ function guia(t,slug){
  const B2=L.slice(j),at=new Map(),hit=new Set(),cl=x=>norm(x).replace(/[^a-z0-9ñ ]+/g,' ').replace(/\s+/g,' ').trim();let k=0;
  for(const x of items){const w=cl(x);if(!w)continue;for(let q=k;q<B2.length;q++){const l=B2[q];if(l.startsWith('- ')||l.length>140||/[.:!]$/.test(l)||(!/^¿/.test(x)&&(/[?]$/.test(l)||/^[¿¡]/.test(l))))continue;const c=cl(l);if(c===w||c.startsWith(w+' ')||parec(w,c)){at.set(q,secId(x));hit.add(secId(x));k=q+1;break}}}
  const rest=[];let ul=[];const flush=()=>{if(ul.length){rest.push(`<ul>${ul.join('')}</ul>`);ul=[]}};
- B2.forEach((l,q)=>{if(l.startsWith('- ')){ul.push(`<li>${esc(l.slice(2))}</li>`);return}flush();
+ B2.forEach((l,q)=>{if(/^\[pdf_embed\b[^\]]*\]$/i.test(l))return;if(l.startsWith('- ')){ul.push(`<li>${esc(l.slice(2))}</li>`);return}flush();
   rest.push(at.has(q)?`<h1 class="sec" id="${at.get(q)}">${esc(l)}</h1>`:`<p>${esc(l)}</p>`)});
  flush();
  const lis=items.map(x=>{const id=secId(x);const to=hit.has(id)?id:(/^(libros relacionados|relacionados|seguir leyendo|para seguir leyendo|otros libros|lecturas relacionadas|mas libros|libros parecidos|si te gusto este libro)$/.test(norm(x))?'relh':'');
@@ -163,7 +163,7 @@ function guia(t,slug){
 }
 function para(t){
  const out=[];let ul=[];
- for(const line of String(t||'').split(/\n+/)){const l=line.trim();if(!l)continue;
+ for(const line of String(t||'').split(/\n+/)){const l=line.trim();if(!l||/^\[pdf_embed\b[^\]]*\]$/i.test(l))continue;
   if(l.startsWith('- ')){ul.push(`<li>${esc(l.slice(2))}</li>`);continue}
   if(ul.length){out.push(`<ul>${ul.join('')}</ul>`);ul=[]}
   out.push(`<p>${esc(l)}</p>`)}
