@@ -50,7 +50,8 @@ def pagina(titulo, desc, ruta_url, img, destino, extra_ld=None, grande=False):
     """Devuelve el HTML de una página para compartir. destino = hash del catálogo (sin '#')."""
     e = html.escape
     url = f"{BASE}/{ruta_url}"
-    m = medidas(img) if os.path.exists(img) else None
+    og = IMG_DEFECTO  # Elman (19 dic): al compartir se ve siempre la imagen por defecto, también en libros y autores
+    m = medidas(og) if os.path.exists(og) else (1200, 630)
     wh = f'<meta property="og:image:width" content="{m[0]}"><meta property="og:image:height" content="{m[1]}">' if m else ""
     ld = f'<script type="application/ld+json">{json.dumps(extra_ld, ensure_ascii=False)}</script>' if extra_ld else ""
     ir = f"{BASE}/#{destino}"
@@ -63,9 +64,9 @@ def pagina(titulo, desc, ruta_url, img, destino, extra_ld=None, grande=False):
 <link rel="canonical" href="{e(url)}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{NOMBRE}"><meta property="og:locale" content="es_ES">
 <meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}">
-<meta property="og:url" content="{e(url)}"><meta property="og:image" content="{e(url_img(img))}">{wh}
-<meta name="twitter:card" content="{'summary_large_image' if grande else 'summary'}"><meta name="twitter:title" content="{e(titulo)}">
-<meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{e(url_img(img))}">
+<meta property="og:url" content="{e(url)}"><meta property="og:image" content="{e(url_img(og))}"><meta property="og:image:type" content="image/jpeg">{wh}
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(titulo)}">
+<meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{e(url_img(og))}">
 {ld}
 <script>location.replace({json.dumps(ir)})</script>
 <style>body{{font:16px/1.55 system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 18px;color:#17201c}}img{{max-width:220px;height:auto;border-radius:8px}}a{{color:#c2410c;font-weight:600}}</style>
